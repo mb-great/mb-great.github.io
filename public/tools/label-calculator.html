@@ -331,25 +331,6 @@ footer a{color:var(--accent)}
             html += '</table>';
             resultsDiv.innerHTML = html;
         }
-
-        // Typed numbers survive a refresh, a closed tab and the next day: 50 hours, counted from the last visit.
-        // Kept in this browser only. If the browser blocks storage, the page works as before.
-        (function () {
-            const KEY = 'tk:label-calculator', HOURS = 50;
-            const ids = ['printWidth', 'printHeight', 'printUnit', 'labelWidth', 'labelHeight', 'labelUnit', 'maxOptions'];
-            const el = id => document.getElementById(id);
-            const save = () => { try { const v = {}; ids.forEach(id => { v[id] = el(id).value; }); localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), h: HOURS, v: v, shown: el('results').children.length > 0 })); } catch (e) {} };
-            try {
-                const x = JSON.parse(localStorage.getItem(KEY) || 'null');
-                if (x && x.v && Date.now() - x.t < x.h * 36e5) {
-                    ids.forEach(id => { if (x.v[id] !== undefined) el(id).value = x.v[id]; });
-                    if (x.shown) calculate();
-                    save();
-                } else localStorage.removeItem(KEY);
-            } catch (e) {}
-            ids.forEach(id => { el(id).addEventListener('input', save); el(id).addEventListener('change', save); });
-            document.querySelector('button[onclick="calculate()"]').addEventListener('click', save);
-        })();
     
 </script>
 </body>
