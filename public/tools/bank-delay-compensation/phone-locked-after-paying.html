@@ -24,7 +24,7 @@
 <header class="wrap"><p class="crumb"><a href="/tools">All tools</a> / <a href="/tools/bank-delay-compensation">What the bank owes you for a delay</a></p><h1>Phone still locked after you paid</h1><p class="lede"><b>From 1 January 2027 a lender has one hour to free your phone after you paid.</b> Every hour after that costs it ₹250.</p></header><section class="wrap" id="tool"><form id="f" novalidate><fieldset class="fieldset"><div class="grid"><div class="two"><label for="i-k">What went wrong</label><select id="i-k" name="k"><option value="upi">UPI or IMPS transfer failed, money gone</option><option value="shop">UPI at a shop, shop got nothing</option><option value="atm">ATM gave no cash</option><option value="card">Card payment failed</option><option value="wallet">Wallet payment failed</option><option value="aeps">Fingerprint withdrawal, no cash</option><option value="auto">Autopay cut after I cancelled it</option><option value="close">Credit card not closed</option><option value="cibil">Credit report not corrected</option><option value="papers">Property papers not returned</option><option value="lost">Property papers lost by the bank</option><option value="phone" selected>Phone still locked after paying</option><option value="locker">Locker claim after a death</option><option value="claim">Account claim after a death</option><option value="wrong">Sent to a wrong UPI ID</option></select></div><div><label for="i-on">Day it happened (or: request, last payment, last paper)</label><input id="i-on" name="on" type="date" value="2027-01-05" data-fix></div><div><label for="i-done">Day it was put right, empty if not yet</label><input id="i-done" name="done" type="date" value="2027-01-06" data-fix></div><div><label for="i-amt">Amount (for a phone: the loan)</label><input id="i-amt" name="amt" type="number" value="18000" step="any" inputmode="decimal" min="0"></div><div><label for="i-hrs">Hours until the phone was unlocked</label><input id="i-hrs" name="hrs" aria-describedby="h-hrs" type="number" value="30" step="any" inputmode="decimal" min="0"><p class="help" id="h-hrs">Only for a locked phone</p></div><div><label for="i-br">Bank Rate, %</label><input id="i-br" name="br" aria-describedby="h-br" type="number" value="6.25" step="any" inputmode="decimal" min="0" max="30"><p class="help" id="h-br">Only for an account after a death</p></div></div></fieldset><fieldset class="fieldset"><legend class="rule">For the letter, if you like</legend><div class="grid"><div><label for="i-n">Your name</label><input id="i-n" name="n" type="text" value="" autocomplete="off"></div><div><label for="i-bank">Bank or company</label><input id="i-bank" name="bank" type="text" value="" autocomplete="off"></div><div><label for="i-ref">Reference or complaint number</label><input id="i-ref" name="ref" type="text" value="" autocomplete="off"></div><div><label for="i-acc">Last 4 digits of the account</label><input id="i-acc" name="acc" type="text" value="" autocomplete="off"></div></div></fieldset><div class="actions"><button type="submit">Show the sum and the letter</button><button type="button" class="ghost" data-act="reset">Reset</button></div></form><div id="out" aria-live="polite"><div class="tiles"><div class="tile lead"><span class="k">The bank owes you</span><strong>₹7,250</strong><small>29 hours late</small></div><div class="tile"><span class="k">Time was until</span><strong>one hour after payment</strong></div><div class="tile"><span class="k">Each further hour</span><strong>₹250</strong></div></div><div class="textout"><pre>To
 The Branch Manager and the Customer Care of [Bank]
 
-Date: 24 December 2026
+Date: 25 December 2026
 
 Subject: Compensation of ₹7,250 for the late unlocking of a phone bought on a loan
 
@@ -43,7 +43,7 @@ Yours faithfully,
 Account ending in [last 4 digits]</pre><button type="button" class="ghost" data-copy="text">Copy text</button></div><div class="sheet-preview" tabindex="0" role="group" aria-label="Preview of the print"><div style="white-space:pre-wrap;font-size:12pt;line-height:1.6;padding:12mm 6mm">To
 The Branch Manager and the Customer Care of [Bank]
 
-Date: 24 December 2026
+Date: 25 December 2026
 
 Subject: Compensation of ₹7,250 for the late unlocking of a phone bought on a loan
 
@@ -63,6 +63,6 @@ Account ending in [last 4 digits]</div></div><ul class="notes"><li>Next step aft
 </main>
 <footer class="wrap"><p>Built by Moksh Budhiraja, a full stack developer in Delhi. I build small tools like this one, and the sites they sit on.</p><a class="btn" href="mailto:mb@mokshbudhiraja.com">mb@mokshbudhiraja.com</a></footer>
 <script>if(location.protocol==='file:')addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href^="/tools"]').forEach(function(a){var p=a.getAttribute('href').split('#'),s=p[0].slice(7);a.setAttribute('href',(s||'index')+'.html'+(p[1]?'#'+p[1]:''))})})</script>
-<script src="/tools/a/l-42a71b1f.js" defer></script><script src="/tools/a/t-bank-delay-compensation-f7ba0326.js" defer></script>
+<script src="/tools/a/l-ff701217.js" defer></script><script src="/tools/a/t-bank-delay-compensation-f7ba0326.js" defer></script>
 </body>
 </html>
