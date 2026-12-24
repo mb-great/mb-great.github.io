@@ -173,9 +173,9 @@ footer a{color:var(--accent)}
   <h2>Questions people actually ask</h2>
   <ul class="faq">
     <li><h3>How many 2 &times; 1 inch labels fit on A4?</h3>
-      <p>Four across and ten down, so forty per sheet, with a strip left over. If you want no
-      waste the label has to stretch slightly &mdash; put 200 &times; 287 mm in above and the
-      calculator shows you by how much.</p></li>
+      <p>Four across and eleven down, so 44 per sheet, if each label may be 50 &times; 26&nbsp;mm in
+      place of 50.8 &times; 25.4. Put 200 &times; 287 mm in above and the calculator shows it as the
+      first line. Cut to exactly 2 &times; 1 inch, 35 fit in that area, with the labels turned.</p></li>
     <li><h3>How many round stickers fit on a sheet?</h3>
       <p>Treat a circle as its bounding square. A 50&nbsp;mm round sticker tiles like a
       50 &times; 50&nbsp;mm label. Hexagonal nesting fits more but almost no cutter supports it.</p></li>
@@ -206,7 +206,7 @@ footer a{color:var(--accent)}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How many 2 x 1 inch labels fit on A4?","acceptedAnswer":{"@type":"Answer","text":"Four across and ten down, so forty per sheet, with a strip left over. For no waste the label has to stretch slightly."}},
+{"@type":"Question","name":"How many 2 x 1 inch labels fit on A4?","acceptedAnswer":{"@type":"Answer","text":"Four across and eleven down, so 44 per sheet, if each label may be 50 x 26 mm in place of 50.8 x 25.4. Cut to exactly 2 x 1 inch, 35 fit on the 200 x 287 mm that a home printer reaches, with the labels turned."}},
 {"@type":"Question","name":"How many round stickers fit on a sheet?","acceptedAnswer":{"@type":"Answer","text":"Treat a circle as its bounding square. A 50mm round sticker tiles like a 50 x 50mm label."}},
 {"@type":"Question","name":"What does perfect tiling mean?","acceptedAnswer":{"@type":"Answer","text":"The labels fill the printable area with no leftover strip. Getting there usually means the label size moves slightly."}},
 {"@type":"Question","name":"Can I mix millimetres and inches?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sheet and label each have their own unit and they do not have to match."}},
@@ -331,6 +331,25 @@ footer a{color:var(--accent)}
             html += '</table>';
             resultsDiv.innerHTML = html;
         }
+
+        // Typed numbers survive a refresh, a closed tab and the next day: 50 hours, counted from the last visit.
+        // Kept in this browser only. If the browser blocks storage, the page works as before.
+        (function () {
+            const KEY = 'tk:label-calculator', HOURS = 50;
+            const ids = ['printWidth', 'printHeight', 'printUnit', 'labelWidth', 'labelHeight', 'labelUnit', 'maxOptions'];
+            const el = id => document.getElementById(id);
+            const save = () => { try { const v = {}; ids.forEach(id => { v[id] = el(id).value; }); localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), h: HOURS, v: v, shown: el('results').children.length > 0 })); } catch (e) {} };
+            try {
+                const x = JSON.parse(localStorage.getItem(KEY) || 'null');
+                if (x && x.v && Date.now() - x.t < x.h * 36e5) {
+                    ids.forEach(id => { if (x.v[id] !== undefined) el(id).value = x.v[id]; });
+                    if (x.shown) calculate();
+                    save();
+                } else localStorage.removeItem(KEY);
+            } catch (e) {}
+            ids.forEach(id => { el(id).addEventListener('input', save); el(id).addEventListener('change', save); });
+            document.querySelector('button[onclick="calculate()"]').addEventListener('click', save);
+        })();
     
 </script>
 </body>
