@@ -6,7 +6,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500","700","800"], variable: "--font-bricolage" });
 const mono = Martian_Mono({ subsets: ["latin"], weight: ["400","500"], variable: "--font-martian" });
 
-const SITE = "https://mokshbudhiraja.com";
+// The address that answers. The bare domain redirects to it.
+const SITE = "https://www.mokshbudhiraja.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

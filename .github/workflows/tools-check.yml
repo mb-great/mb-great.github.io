@@ -1,0 +1,93 @@
+name: Tools check
+
+# Nothing under /tools goes live unchecked, and nothing stays live broken.
+# before  every pull request that touches the tools: list, Chrome on phone and laptop, reading and reach, links
+# after   every push to main: is the real site serving what was checked? If not, the tools go back to the last good state
+# nightly the live pages once more, so a problem shows up before a visitor does
+
+on:
+  pull_request:
+    paths: ["public/tools/**", "data/tools.json", "scripts/tools/**", "app/sitemap.ts", ".github/workflows/tools-check.yml"]
+  push:
+    branches: [main]
+    paths: ["public/tools/**", "data/tools.json", "app/sitemap.ts"]
+  schedule:
+    - cron: "37 21 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: tools-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  before:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save --no-package-lock --no-audit --no-fund --prefix "$RUNNER_TEMP/check" playwright-core@1.66.1 axe-core@4.14.1
+      - run: node scripts/tools/pages.js --root public --data data/tools.json --out check.json
+        env:
+          NODE_PATH: ${{ runner.temp }}/check/node_modules
+          CHROME: /usr/bin/google-chrome
+          JOBS: 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: check
+          path: check.json
+
+  after:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: git show HEAD^:data/tools.json > "$RUNNER_TEMP/before.json" || true
+      - id: live
+        run: |
+          set +e
+          node scripts/tools/live.js --data data/tools.json --root public --before "$RUNNER_TEMP/before.json" --ping
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          exit $code
+      - name: Put the tools back to the last good state
+        if: failure() && steps.live.outputs.code == '1'
+        run: |
+          git config user.name "tools-check"
+          git config user.email "tools-check@users.noreply.github.com"
+          rm -rf public/tools data/tools.json
+          git checkout HEAD^ -- public/tools
+          git checkout HEAD^ -- data/tools.json || true
+          git checkout HEAD^ -- app/sitemap.ts
+          git add -A public/tools data app/sitemap.ts
+          git commit -m "revert(tools): live check was red, back to the last good state"
+          git push origin HEAD:main
+
+  nightly:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/tools/live.js --data data/tools.json --root public
+        env:
+          WAIT: 60
