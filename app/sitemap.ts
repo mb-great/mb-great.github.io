@@ -14,6 +14,7 @@ const SITE = tools.site;
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
+    { url: SITE + "/coupons", lastModified: "2026-12-25" },
     ...tools.pages.map((page) => ({ url: SITE + page.p, lastModified: page.d })),
   ];
 }
