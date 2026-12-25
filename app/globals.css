@@ -15,7 +15,7 @@
   --color-live: var(--live);
   --color-live-wash: var(--live-wash);
   --font-heading: var(--font-bricolage), system-ui, sans-serif;
-  --font-mono: var(--font-martian), ui-monospace, monospace;
+  --font-mono: ui-monospace, monospace;
 }
 
 @layer base {
@@ -69,4 +69,4 @@
 
 /* Unlayered on purpose: inside @layer these lost to the utility layer. */
 .font-heading{font-family:var(--font-bricolage),system-ui,sans-serif}
-.font-mono{font-family:var(--font-martian),ui-monospace,monospace}
+.font-mono{font-family:ui-monospace,monospace}

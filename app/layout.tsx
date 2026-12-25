@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Bricolage_Grotesque, Martian_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const display = Bricolage_Grotesque({ subsets: ["latin"], weight: ["500","700","800"], variable: "--font-bricolage" });
-const mono = Martian_Mono({ subsets: ["latin"], weight: ["400","500"], variable: "--font-martian" });
+// The fonts lie in this folder. A build that has to ask Google for them fails when Google does not answer,
+// and that kept a finished page off the site for an afternoon.
+const inter = localFont({ src: "./fonts/inter.woff2", weight: "100 900", variable: "--font-inter", display: "swap" });
+const display = localFont({ src: "./fonts/bricolage.woff2", weight: "200 800", variable: "--font-bricolage", display: "swap" });
 
 // The address that answers. The bare domain redirects to it.
 const SITE = "https://www.mokshbudhiraja.com";
@@ -76,8 +77,10 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
         />
+        {/* my own counter, the same one as on the tools: no cookies, see /privacy */}
+        <script async src="https://ginti.mokshbudhiraja.workers.dev/g.js" data-site="mokshbudhiraja.com" />
       </head>
-      <body className={`${inter.variable} ${display.variable} ${mono.variable} relative bg-background text-foreground min-h-screen selection:bg-accent selection:text-accent-foreground`} suppressHydrationWarning>
+      <body className={`${inter.variable} ${display.variable} relative bg-background text-foreground min-h-screen selection:bg-accent selection:text-accent-foreground`} suppressHydrationWarning>
         {children}
       </body>
     </html>

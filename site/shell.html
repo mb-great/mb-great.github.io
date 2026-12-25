@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="https://www.mokshbudhiraja.com/{{slug}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.mokshbudhiraja.com/{{slug}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader-1.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Newsreader;src:url(/fonts/newsreader-1.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:Newsreader;src:url(/fonts/newsreader-x-1.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plex-400-1.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plex-500-1.woff2) format("woff2");font-weight:500 600;font-display:swap}
+:root{color-scheme:light;--bg:#FBFAF7;--surface:#FFF;--text:#171614;--muted:#5C5A54;--accent:#C8102E;--line:#E5E2DA;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font:17px/1.6 Newsreader,Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:928px;margin:0 auto;padding-left:24px;padding-right:24px}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between}
+.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--muted);font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.top a:hover{color:var(--accent)}
+.top .home{min-width:44px;margin-left:-12px;color:var(--text);font-weight:600;letter-spacing:.14em}
+.top nav{display:flex;gap:2px;margin-right:-12px}
+h1{font-size:clamp(32px,4.8vw,46px);font-weight:600;line-height:1.1;letter-spacing:-.022em}
+h2{font-size:clamp(21px,2.6vw,25px);font-weight:600;line-height:1.2;letter-spacing:-.014em}
+p{max-width:64ch;text-wrap:pretty}
+.lead{font-size:19px;color:var(--muted);margin-top:12px}
+.open{padding-top:48px;padding-bottom:30px}
+section.wrap{padding-top:34px;padding-bottom:34px;position:relative}
+section.wrap::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:var(--line)}
+section h2+*{margin-top:10px}section p+p,section p+ul,section ul+p,section p+dl,section dl+p{margin-top:14px}
+footer{border-top:1px solid var(--line);margin-top:20px;color:var(--muted);font-size:16px}
+footer .wrap{padding-top:28px;padding-bottom:48px}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 24px;margin:10px 0 0}
+footer li a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+footer li a:hover{color:var(--accent)}
+@media(max-width:480px){.wrap{padding-left:18px;padding-right:18px}section.wrap::before{left:18px;right:18px}.top a{padding:0 8px;font-size:11px;letter-spacing:.06em}.top .home{margin-left:-8px}.top nav{margin-right:-8px}.open{padding-top:34px;padding-bottom:22px}}
+{{css}}</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="home" href="/">MB</a><nav aria-label="Site"><a href="/tools">All tools</a><a href="/">Portfolio</a><a href="mailto:mb@mokshbudhiraja.com">Hire me</a></nav></div></header>
+<main>
+{{body}}
+</main>
+<footer><div class="wrap"><p>Built by Moksh Budhiraja, a full stack developer in Delhi.</p><ul><li><a href="/">Home</a></li><li><a href="/tools">Free tools</a></li><li><a href="/coupons">Coupons</a></li><li><a href="/privacy">Privacy policy</a></li></ul></div></footer>
+{{script}}
+<script async src="https://ginti.mokshbudhiraja.workers.dev/g.js" data-site="mokshbudhiraja.com"></script>
+</body>
+</html>
