@@ -17,9 +17,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Free tools at mokshbudhiraja.com/tools: 15 euro an hour is 2,600 euro a month, a bill of 1,180 rupees holds 180 rupees GST, a plot of 30 x 40 ft is 133.3 gaj">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/newsreader-1.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Newsreader;src:url(/fonts/newsreader-1.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:Newsreader;src:url(/fonts/newsreader-x-1.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+20B9,U+15F}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plex-400-1.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plex-400-x-1.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+20B9,U+15F}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plex-500-1.woff2) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/plex-500-x-1.woff2) format("woff2");font-weight:500 600;font-display:swap;unicode-range:U+20B9,U+15F}
+.legal{max-width:none;margin-top:12px;font-size:15px;line-height:1.4}.legal a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-underline-offset:3px}</style>
 <style>
 /* TT1 PAPER - refs/THEMES.md §7. Print trade spec sheet.
    Registration red is used only for the winning result. */
@@ -95,7 +100,7 @@ footer a{color:var(--accent)}
   .promo-item:nth-child(n+2){display:none}
 }
 </style>
-<script async src="https://ginti.mokshbudhiraja.workers.dev/g.js" data-site="mokshbudhiraja.com" data-slot="[data-mb-slot]" data-click="[data-act~copy]=copy,[data-act~share]=share,[data-act~print]=print,[data-act~reset]=reset,[data-dl]=download,[data-print]=print,[data-copy]=copy,[data-do~mine]=own-data"></script>
+<script async src="https://ginti.mokshbudhiraja.workers.dev/g.js" data-site="mokshbudhiraja.com" data-click="[data-act~copy]=copy,[data-act~share]=share,[data-act~print]=print,[data-act~reset]=reset,[data-dl]=download,[data-print]=print,[data-copy]=copy,[data-do~mine]=own-data"></script>
 </head>
 <body>
 <div class="promo" aria-label="About the person who made this">
@@ -156,7 +161,7 @@ footer a{color:var(--accent)}
   </div>
   <button onclick="calculate()">Calculate layouts</button>
   <div id="results"></div>
-</section>
+<p class="legal"><a href="/privacy">Privacy: what happens to what you type</a></p></section>
 
 <section class="wrap">
   <h2>Common sheet sizes</h2>
@@ -208,7 +213,7 @@ footer a{color:var(--accent)}
   <p style="max-width:60ch">Built by Moksh Budhiraja, a full stack developer in Delhi.
   I build small tools like this one, and the sites they sit on.</p>
   <a class="contact" href="mailto:mb@mokshbudhiraja.com">mb@mokshbudhiraja.com</a>
-<p class="count">This site counts page views and which tools are used. No cookies, no name, no address of yours is kept, and nothing that you type is sent unless you press a button that says so. To switch it off for you, turn on Do Not Track in the browser.</p></footer>
+</footer>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Label Sheet Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","url":"https://www.mokshbudhiraja.com/tools/label-calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Moksh Budhiraja","url":"https://www.mokshbudhiraja.com"}}
@@ -361,6 +366,6 @@ footer a{color:var(--accent)}
         })();
     
 </script>
-<script src="/tools/a/fit-7619ede1.js" data-t="label-calculator" data-count-only defer></script>
+<script src="/tools/a/fit-2982f2a4.js" data-t="label-calculator" data-count-only defer></script>
 </body>
 </html>
