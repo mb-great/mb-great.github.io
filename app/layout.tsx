@@ -77,8 +77,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
         />
-        {/* my own counter, the same one as on the tools: no cookies, see /privacy */}
-        <script async src="https://ginti.mokshbudhiraja.workers.dev/g.js" data-site="mokshbudhiraja.com" />
       </head>
       <body className={`${inter.variable} ${display.variable} relative bg-background text-foreground min-h-screen selection:bg-accent selection:text-accent-foreground`} suppressHydrationWarning>
         {children}

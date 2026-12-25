@@ -10,7 +10,14 @@
 <meta property="og:url" content="https://www.mokshbudhiraja.com/{{slug}}">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{desc}}">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Moksh Budhiraja">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.mokshbudhiraja.com/share/{{pic}}-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">{{ld}}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -33,7 +40,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .top a:hover{color:var(--accent)}
 .top .home{min-width:44px;margin-left:-12px;color:var(--text);font-weight:600;letter-spacing:.14em}
 .top nav{display:flex;gap:2px;margin-right:-12px}
-h1{font-size:clamp(32px,4.8vw,46px);font-weight:600;line-height:1.1;letter-spacing:-.022em}
+h1{text-wrap:balance;font-size:clamp(32px,4.8vw,46px);font-weight:600;line-height:1.1;letter-spacing:-.022em}
 h2{font-size:clamp(21px,2.6vw,25px);font-weight:600;line-height:1.2;letter-spacing:-.014em}
 p{max-width:64ch;text-wrap:pretty}
 .lead{font-size:19px;color:var(--muted);margin-top:12px}
@@ -54,7 +61,7 @@ footer li a:hover{color:var(--accent)}
 <main>
 {{body}}
 </main>
-<footer><div class="wrap"><p>Built by Moksh Budhiraja, a full stack developer in Delhi.</p><ul><li><a href="/">Home</a></li><li><a href="/tools">Free tools</a></li><li><a href="/coupons">Coupons</a></li><li><a href="/privacy">Privacy policy</a></li></ul></div></footer>
+<footer><div class="wrap"><p>Built by Moksh Budhiraja, a full stack developer in Delhi.</p><ul><li><a href="/">Home</a></li><li><a href="/tools">Free tools</a></li></ul></div></footer>
 {{script}}
 <script async src="https://ginti.mokshbudhiraja.workers.dev/g.js" data-site="mokshbudhiraja.com"></script>
 </body>

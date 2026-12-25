@@ -1,10 +1,15 @@
 {
-  "note": "The only place to edit offers. countries: two-letter codes, or [\"ALL\"]. topics: what pages an offer fits (empty = any). An offer stays until it is removed here. Change \"tested\" only after trying the code in a cart.",
+  "note": "The only place to edit offers. countries: two-letter codes, or [\"ALL\"]. topics: what pages an offer fits (empty = any). page: the address under /coupons, its words are in site/coupons/<page>.html. day: when the code was last tried in a cart, change it together with \"tested\". An offer stays until it is removed here.",
   "offers": [
     {
       "id": "trydent-mb10",
-      "countries": ["IN"],
-      "topics": ["fitness", "clothing"],
+      "countries": [
+        "IN"
+      ],
+      "topics": [
+        "fitness",
+        "clothing"
+      ],
       "brand": "Trydent",
       "what": "Compression tees, hoodies, stringers and other gym wear.",
       "deal": "10% off",
@@ -12,12 +17,19 @@
       "site": "trydent.in",
       "link": "https://trydent.in/discount/MB10?redirect=/collections/all",
       "tested": "Tested on 25 December 2026: ₹899 went down to ₹809.10.",
-      "note": "My own code. I may earn a commission, and I worked on this shop's website."
+      "note": "My own code. I may earn a commission, and I worked on this shop's website.",
+      "page": "trydent",
+      "day": "2026-12-25"
     },
     {
       "id": "rippedup-ab10",
-      "countries": ["IN"],
-      "topics": ["fitness", "nutrition"],
+      "countries": [
+        "IN"
+      ],
+      "topics": [
+        "fitness",
+        "nutrition"
+      ],
       "brand": "Ripped Up Nutrition",
       "what": "Whey protein, creatine and other gym supplements.",
       "deal": "7% off",
@@ -25,7 +37,9 @@
       "site": "rippedupnutrition.com",
       "link": "https://rippedupnutrition.com/discount/AB10?redirect=/collections/proteins",
       "tested": "Tested on 25 December 2026, on carts of ₹799 and ₹5,593.",
-      "note": "My brother's code. He or I may earn a commission."
+      "note": "My brother's code. He or I may earn a commission.",
+      "page": "ripped-up-nutrition",
+      "day": "2026-12-25"
     }
   ]
 }

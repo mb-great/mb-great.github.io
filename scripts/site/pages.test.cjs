@@ -1,4 +1,4 @@
-// node scripts/site/pages.test.cjs [out]   checks /coupons and /privacy of a finished build in Chrome.
+// node scripts/site/pages.test.cjs [out]   checks /coupons, the shop pages under it and /privacy of a finished build in Chrome.
 // Needs playwright-core and a Chrome: PW=<path to playwright-core> CHROME=/usr/bin/google-chrome
 const http = require('http'), fs = require('fs'), P = require('path');
 const { chromium } = require(process.env.PW || 'playwright-core');
@@ -14,7 +14,17 @@ srv.listen(0, async () => {
   const open = async (path, o = {}, before) => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Kolkata', locale: 'en-IN', permissions: ['clipboard-read', 'clipboard-write'], ...o }), p = await c.newPage(); p.errs = []; p.out = []; p.on('pageerror', e => p.errs.push(e.message)); await c.route('**/*', r => { const u = new URL(r.request().url()); if (u.hostname === 'localhost') return r.continue(); if (u.pathname === '/g.js') return r.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: FAKE }); p.out.push(u.href); return r.abort(); }); if (before) await before(p, c); await p.goto(U + path, { waitUntil: 'load' }); return p; };
   const st = p => p.evaluate(() => { const r = document.querySelector('[data-mb-coupons]').__mbc; return r ? r.state() : null; }), wait = (p, ms) => p.waitForTimeout(ms);
 
-  for (const path of ['/coupons', '/privacy']) {
+  // found by search engines, but in no menu and no foot (Moksh, 25 December 2026)
+  const map = fs.readFileSync(P.join(ROOT, 'sitemap.xml'), 'utf8'), SHOPS = LIST.map(o => '/coupons/' + o.page), PLAIN = ['/coupons', '/privacy', ...SHOPS], S = 'https://www.mokshbudhiraja.com', seenT = {}, seenD = {};
+  ok(!/Disallow: \/(coupons|privacy|share|$)/m.test(fs.readFileSync(P.join(ROOT, 'robots.txt'), 'utf8')), 'robots.txt lets them in');
+  for (const u of PLAIN) {
+    ok(map.includes('<loc>' + S + u + '</loc>'), u + ' is in the sitemap'); const h = fs.readFileSync(P.join(ROOT, u + '.html'), 'utf8'), get = re => (re.exec(h) || [])[1] || '', pic = get(/property="og:image" content="([^"]+)"/).replace(S, '');
+    ok(get(/rel="canonical" href="([^"]+)"/) === S + u, u + ': canonical'); ok(/name="robots" content="index,follow/.test(h), u + ': may be indexed'); ok(fs.existsSync(P.join(ROOT, pic)) && fs.readFileSync(P.join(ROOT, pic)).readUInt32BE(16) === 1200, u + ': share picture'); let g = null; try { g = JSON.parse(get(/ld\+json">([\s\S]*?)<\/script>/)); } catch {} ok(g && g['@graph'][1].itemListElement.every(x => x.name && x.item), u + ': page data'); const t = get(/<title>([^<]+)/), d = get(/name="description" content="([^"]+)/); ok(!seenT[t] && !seenD[d], u + ': words of its own in title and description'); seenT[t] = seenD[d] = 1; ok(!/\{\{/.test(h), u + ': nothing left open');
+  }
+  for (const u of ['/', ...PLAIN]) { const p = await open(u); const L = await p.evaluate(() => [...document.querySelectorAll('nav a, header nav a, footer a')].map(a => a.getAttribute('href')).filter(h => /^\/(coupons|privacy)/.test(h))); ok(!L.length, `${u}: ${L} in the menu or the foot`); if (u === '/') ok(!await p.locator('script[data-site]').count(), 'the landing page counts nobody'); else ok(await p.locator('main a[href^="/privacy"], main a[href^="/coupons"]').count() > 0, u + ': a way on, inside the text'); await p.context().close(); }
+  for (const o of LIST) { const p = await open('/coupons/' + o.page, { timezoneId: 'Europe/Berlin', locale: 'de-DE' }); await p.waitForSelector('.mbc-roll'); await wait(p, 1500); ok((await st(p)).code === o.code && await p.locator('.mbc-card').count() === 1, o.page + ': its own ticket, in every country'); ok((await p.locator('.mbc-w').allInnerTexts()).join('') === o.code, o.page + ': the wheels stop at the code'); ok((await p.locator('h1').innerText()).includes(o.code) && (await p.locator('main').innerText()).includes(o.deal), o.page + ': code and deal in the words'); ok(!await p.locator('.mbc-nav, .mbc-stop').count(), o.page + ': nothing to roll'); ok((await p.evaluate(() => window.__sent)).filter(x => x === 'show:' + o.id).length === 1, o.page + ': counted once'); ok(!p.errs.length, o.page + ': ' + p.errs[0]); await p.context().close(); }
+
+  for (const path of PLAIN) {
     for (const w of [320, 360, 390, 430, 600, 768, 1024, 1280, 1536, 2560]) {
       const p = await open(path, { viewport: { width: w, height: 900 } }); await wait(p, 250);
       const r = await p.evaluate(() => {
