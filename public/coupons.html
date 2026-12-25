@@ -57,24 +57,35 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;padding
 <footer>Built by Moksh Budhiraja, a full stack developer in Delhi.</footer>
 <script>
 // The offers. Edit only this list.
-// A card shows only when "ready" is true and no field still holds a [PLACEHOLDER].
+// A card shows only when "ready" is true and no field still holds a [PLACEHOLDER]. A [PLACEHOLDER] in "deal" only hides the discount line.
 // country: two-letter code, or "ALL". Visitors from other countries still see every card; the tag only says where it works.
 // There is no end date on purpose: a code stays until it is taken off this list.
 var OFFERS = [
   {
-    ready: false,
+    ready: true,
     country: "IN",
-    brand: "[BRAND NAME]",
-    what: "[WHAT IT IS, e.g. whey protein, 1 kg and 2 kg packs]",
-    deal: "[DISCOUNT, e.g. 10% off]",
-    code: "[CODE]",
-    link: "[SHOP LINK, https://...]",
-    note: "Ad. This is my brother's code, and I may get a small commission when you use it."
+    brand: "Trydent",
+    what: "Compression tees, hoodies, stringers and other gym wear.",
+    deal: "[DISCOUNT]",
+    code: "MB10",
+    link: "https://trydent.in/",
+    note: "Ad. I may earn a small commission when you use this code."
+  },
+  {
+    ready: true,
+    country: "IN",
+    brand: "Ripped Up Nutrition",
+    what: "Whey protein, creatine and other gym supplements.",
+    deal: "[DISCOUNT]",
+    code: "AB10",
+    link: "https://rippedupnutrition.com/",
+    note: "Ad. I may earn a small commission when you use this code."
   }
 ];
 
 (function () {
-  var hasHole = function (o) { return Object.keys(o).some(function (k) { return typeof o[k] === "string" && /\[[A-Z]/.test(o[k]); }); };
+  var hole = function (v) { return typeof v === "string" && /\[[A-Z]/.test(v); };
+  var hasHole = function (o) { return Object.keys(o).some(function (k) { return k !== "deal" && hole(o[k]); }); };
   var safeLink = function (u) { return /^https:\/\/[^\s"'<>]+$/.test(u) ? u : ""; };
   var list = OFFERS.filter(function (o) { return o.ready && !hasHole(o) && safeLink(o.link); });
   var box = document.getElementById("offers");
@@ -82,10 +93,11 @@ var OFFERS = [
   list.forEach(function (o) {
     var card = document.createElement("article"); card.className = "offer";
     var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; card.appendChild(e); return e; };
-    el("div", "tag", "Ad · " + (o.country === "ALL" ? "Works everywhere" : "Works in " + o.country));
+    var names = { IN: "India", US: "the US", GB: "the UK", AU: "Australia", CA: "Canada" };
+    el("div", "tag", "Ad · " + (o.country === "ALL" ? "Works everywhere" : "Works in " + (names[o.country] || o.country)));
     el("h2", "", o.brand);
     el("p", "", o.what);
-    el("p", "deal", o.deal);
+    if (o.deal && !hole(o.deal)) el("p", "deal", o.deal);
     var row = el("div", "code");
     var c = document.createElement("span"); c.textContent = o.code; row.appendChild(c);
     var b = document.createElement("button"); b.type = "button"; b.textContent = "Copy"; b.setAttribute("data-act", "copy");
