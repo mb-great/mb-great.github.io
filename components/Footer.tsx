@@ -3,6 +3,7 @@ const LINKS = [
   ["LinkedIn", "https://www.linkedin.com/in/mbgreat/"],
   ["Free tools", "/tools"],
   ["Coupons", "/coupons"],
+  ["Privacy policy", "/privacy"],
 ];
 
 export default function Footer() {
