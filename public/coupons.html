@@ -24,20 +24,9 @@ header a{text-decoration:none;font:500 13px/1 "IBM Plex Mono",monospace;letter-s
 header nav a{margin-left:18px;color:var(--soft)}
 h1{font-weight:600;font-size:clamp(30px,6vw,44px);line-height:1.1;margin:40px 0 10px}
 .lead{color:var(--soft);max-width:60ch;margin:0 0 28px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-bottom:28px}
-.offer{background:var(--card);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px}
-.tag{font:500 11px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.offer h2{font-size:20px;font-weight:600;margin:0}
-.offer p{margin:0;color:var(--soft);font-size:15px}
-.deal{font-weight:600;color:var(--accent)}
-.code{display:flex;gap:8px;align-items:stretch;margin-top:4px}
-.code span{flex:1;border:1px dashed var(--soft);padding:8px 10px;font:500 15px/1.3 "IBM Plex Mono",monospace;letter-spacing:.05em}
-button,.go{font:500 13px/1 "IBM Plex Mono",monospace;border:1px solid var(--text);background:var(--text);color:#fff;padding:10px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px}
-.go{background:transparent;color:var(--text)}
-#none{color:var(--soft);border:1px dashed var(--line);padding:18px;margin-bottom:28px}
 .small{font-size:14px;color:var(--soft);max-width:65ch}
 footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;padding-bottom:40px;font-size:14px;color:var(--soft)}
-@media(prefers-color-scheme:dark){:root{--page:#121211;--card:#1b1a19;--line:#33312d;--text:#efede8;--soft:#a9a59c;--accent:#ff6b81}button{color:#121211}}
+@media(prefers-color-scheme:dark){:root{--page:#121211;--card:#1b1a19;--line:#33312d;--text:#efede8;--soft:#a9a59c;--accent:#ff6b81}}
 </style>
 </head>
 <body>
@@ -47,69 +36,12 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;padding
 </header>
 <main>
   <h1>Coupons</h1>
-  <p class="lead">A short list of codes for things I know. Some of them pay me a small commission. Each card says so.</p>
-  <div class="grid" id="offers"></div>
-  <p id="none" hidden>No codes right now. Check back later.</p>
+  <p class="lead">A short list of codes for things I know, picked for your country. Some of them pay me a small commission. Each card says so.</p>
+  <div data-mb-coupons data-mode="page"><p class="small">Loading the codes for your country.</p></div>
   <p class="small">Links on this page are marked as ads. A code can stop working if the shop ends it; if one fails for you, write to <a href="mailto:mb@mokshbudhiraja.com">mb@mokshbudhiraja.com</a> and I will take it down.</p>
 </main>
 <footer>Built by Moksh Budhiraja, a full stack developer in Delhi.</footer>
-<script>
-// The offers. Edit only this list.
-// A card shows only when "ready" is true and no field still holds a [PLACEHOLDER]. A [PLACEHOLDER] in "deal" only hides the discount line.
-// country: two-letter code, or "ALL". Visitors from other countries still see every card; the tag only says where it works.
-// There is no end date on purpose: a code stays until it is taken off this list.
-var OFFERS = [
-  {
-    ready: true,
-    country: "IN",
-    brand: "Trydent",
-    what: "Compression tees, hoodies, stringers and other gym wear.",
-    deal: "5-10% off",
-    code: "MB10",
-    link: "https://trydent.in/",
-    note: "Ad. I may earn a small commission when you use this code."
-  },
-  {
-    ready: true,
-    country: "IN",
-    brand: "Ripped Up Nutrition",
-    what: "Whey protein, creatine and other gym supplements.",
-    deal: "5-10% off",
-    code: "AB10",
-    link: "https://rippedupnutrition.com/",
-    note: "Ad. I may earn a small commission when you use this code."
-  }
-];
-
-(function () {
-  var hole = function (v) { return typeof v === "string" && /\[[A-Z]/.test(v); };
-  var hasHole = function (o) { return Object.keys(o).some(function (k) { return k !== "deal" && hole(o[k]); }); };
-  var safeLink = function (u) { return /^https:\/\/[^\s"'<>]+$/.test(u) ? u : ""; };
-  var list = OFFERS.filter(function (o) { return o.ready && !hasHole(o) && safeLink(o.link); });
-  var box = document.getElementById("offers");
-  if (!list.length) { document.getElementById("none").hidden = false; return; }
-  list.forEach(function (o) {
-    var card = document.createElement("article"); card.className = "offer";
-    var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; card.appendChild(e); return e; };
-    var names = { IN: "India", US: "the US", GB: "the UK", AU: "Australia", CA: "Canada" };
-    el("div", "tag", "Ad · " + (o.country === "ALL" ? "Works everywhere" : "Works in " + (names[o.country] || o.country)));
-    el("h2", "", o.brand);
-    el("p", "", o.what);
-    if (o.deal && !hole(o.deal)) el("p", "deal", o.deal);
-    var row = el("div", "code");
-    var c = document.createElement("span"); c.textContent = o.code; row.appendChild(c);
-    var b = document.createElement("button"); b.type = "button"; b.textContent = "Copy"; b.setAttribute("data-act", "copy");
-    b.addEventListener("click", function () {
-      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); };
-      if (navigator.clipboard) navigator.clipboard.writeText(o.code).then(done, function () {}); else { var r = document.createRange(); r.selectNodeContents(c); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-    });
-    row.appendChild(b);
-    var a = el("a", "go", "Open the shop"); a.href = safeLink(o.link); a.target = "_blank"; a.rel = "sponsored noopener";
-    el("p", "", o.note);
-    box.appendChild(card);
-  });
-})();
-</script>
+<script src="/coupons.js" defer></script>
 <script async src="https://ginti.mokshbudhiraja.workers.dev/g.js" data-site="mokshbudhiraja.com" data-click="[data-act~copy]=copy"></script>
 </body>
 </html>
