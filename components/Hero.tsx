@@ -1,91 +1,51 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-const ease = [0.22, 1, 0.36, 1] as const;
+const FACTS = [
+  { k: "Availability", v: "Taking maintenance clients", s: "First 2 discounted", live: true },
+  { k: "Typical reply", v: "Under 12h", s: "IST" },
+  { k: "Currently building", v: "Billing infra", s: "InvoPilot v2" },
+];
 
 export default function Hero() {
   return (
-    <section className="max-w-[940px] mx-auto px-7 pt-[72px] pb-10">
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease }}
-      >
-        <h1 className="font-heading font-extrabold text-[clamp(36px,5.5vw,60px)] leading-[1.05] tracking-[-0.03em] text-balance">
+    <section id="top" className="page pt-14 sm:pt-[88px] pb-14 sm:pb-20 scroll-mt-20">
+      <div className="rise">
+        <h1 className="font-heading font-extrabold text-[clamp(36px,5.5vw,64px)] leading-[1.05] tracking-[-0.03em] text-balance max-w-[15ch] sm:max-w-[18ch]">
           I build it, ship it, and hand you something that runs.
         </h1>
-      </motion.div>
+        <p className="text-[18px] sm:text-[19px] text-muted max-w-[52ch] leading-relaxed mt-5">
+          Not a repo and a login you&apos;ll never touch.
+        </p>
 
-      <motion.p
-        className="text-[19px] text-muted max-w-[52ch] leading-relaxed mt-5"
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease, delay: 0.11 }}
-      >
-        Not a repo and a login you'll never touch.
-      </motion.p>
-
-      <motion.div
-        className="flex gap-2.5 flex-wrap mt-7"
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease, delay: 0.16 }}
-      >
-        <a
-          href="mailto:mb@mokshbudhiraja.com"
-          className="inline-flex items-center min-h-[48px] px-[22px] rounded-[10px] bg-accent text-accent-foreground font-semibold text-[15px] hover:opacity-90 active:translate-y-px transition"
-        >
-          Start a project
-        </a>
-        <a
-          href="#proof"
-          className="inline-flex items-center min-h-[48px] px-[22px] rounded-[10px] border border-border-strong text-foreground font-semibold text-[15px] hover:bg-card transition"
-        >
-          See the work
-        </a>
-        {/* From 640 px up the menu shows "Tools". On phones there is no room for it there, so it stands here, quietly. */}
-        <a
-          href="/tools"
-          className="sm:hidden basis-full inline-flex items-center min-h-[44px] text-muted text-[15px] font-medium underline underline-offset-4 hover:text-accent transition"
-        >
-          Free tools, no signup
-        </a>
-      </motion.div>
+        <div className="flex gap-2.5 flex-wrap mt-7">
+          <a
+            href="mailto:mb@mokshbudhiraja.com"
+            className="inline-flex items-center min-h-[48px] px-[22px] rounded-[10px] bg-accent text-accent-foreground font-semibold text-[15px] hover:opacity-90 active:translate-y-px transition"
+          >
+            Start a project
+          </a>
+          <a
+            href="#proof"
+            className="inline-flex items-center min-h-[48px] px-[22px] rounded-[10px] border border-border-strong text-foreground font-semibold text-[15px] hover:bg-card transition"
+          >
+            See the work
+          </a>
+        </div>
+      </div>
 
       {/* status rail - the structural idea. A signal reports state. */}
-      <motion.div
-        className="grid gap-px bg-border border border-border rounded-[20px] overflow-hidden mt-11 sm:grid-cols-3"
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease, delay: 0.22 }}
-      >
-        <div className="bg-card px-[22px] py-5">
-          <span className="block font-mono text-[10.5px] tracking-[0.13em] uppercase text-faint mb-2">
-            Availability
-          </span>
-          <span className="font-heading font-bold text-[19px] tracking-[-0.02em] flex items-center gap-2">
-            <span className="sig-blip" />
-            Taking maintenance clients <small className="font-normal text-[13px] text-muted">First 2 discounted</small>
-          </span>
-        </div>
-        <div className="bg-card px-[22px] py-5">
-          <span className="block font-mono text-[10.5px] tracking-[0.13em] uppercase text-faint mb-2">
-            Typical reply
-          </span>
-          <span className="font-heading font-bold text-[19px] tracking-[-0.02em]">
-            Under 12h <small className="font-normal text-[13px] text-muted">IST</small>
-          </span>
-        </div>
-        <div className="bg-card px-[22px] py-5">
-          <span className="block font-mono text-[10.5px] tracking-[0.13em] uppercase text-faint mb-2">
-            Currently building
-          </span>
-          <span className="font-heading font-bold text-[19px] tracking-[-0.02em]">
-            Billing infra <small className="font-normal text-[13px] text-muted">InvoPilot v2</small>
-          </span>
-        </div>
-      </motion.div>
+      <dl className="grid gap-px bg-border border border-border rounded-[20px] overflow-hidden mt-11 sm:grid-cols-3">
+        {FACTS.map((f) => (
+          <div key={f.k} className="bg-card px-5 sm:px-6 py-5">
+            <dt className="text-[13px] text-faint mb-1.5">{f.k}</dt>
+            <dd>
+              <span className="font-heading font-bold text-[19px] leading-snug tracking-[-0.02em] flex items-baseline gap-2.5">
+                {f.live && <span className="sig-blip relative top-[-2px]" />}
+                {f.v}
+              </span>
+              <span className="block text-[14px] text-muted mt-0.5">{f.s}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

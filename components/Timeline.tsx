@@ -1,12 +1,8 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 const CAREER_DATA = [
   {
     role: "Full-Stack Engineer",
     company: "Independent (Contract)",
-    date: "Jul 2025 - Present",
+    date: "Jul 2025 – Present",
     desc: "Shipping production systems for SaaS, Real Estate, and E-commerce clients.",
     bullets: [
       "Built and deployed InvoPilot (SaaS) using Next.js, Supabase, and Razorpay.",
@@ -28,7 +24,7 @@ const CAREER_DATA = [
   {
     role: "Full-Stack Developer (Contract)",
     company: "Infinite Locus",
-    date: "Apr 2024 - May 2024",
+    date: "Apr 2024 – May 2024",
     desc: "Shopify storefront features and REST API work in a shared Git codebase.",
     bullets: [
       "Delivered Shopify Liquid layouts and storefront features without breaking live pages.",
@@ -39,44 +35,27 @@ const CAREER_DATA = [
 
 export default function Timeline() {
   return (
-    <section id="career" className="max-w-4xl mx-auto px-6 py-20">
-      <div className="mb-16">
-        <span className="text-sm font-semibold tracking-wider text-indigo-500 mb-2 block">02 — HISTORY</span>
-        <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">Career Timeline</h2>
-      </div>
+    <section id="career" className="page py-14 sm:py-20 scroll-mt-12">
+      <h2 className="font-heading font-extrabold text-[clamp(30px,4vw,44px)] leading-[1.1] tracking-[-0.03em]">Career Timeline</h2>
 
-      <div className="relative border-l border-border/60 ml-4 md:ml-6 space-y-12">
-        {CAREER_DATA.map((item, idx) => (
-          <motion.div 
-            key={idx}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5, delay: idx * 0.1 }}
-            className="relative pl-8 md:pl-12"
-          >
-            {/* Timeline Dot */}
-            <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-indigo-500 ring-4 ring-background" />
-            
-            <div className="flex flex-col md:flex-row md:items-baseline md:justify-between mb-2 gap-2">
-              <h3 className="text-2xl font-bold text-foreground">{item.role}</h3>
-              <span className="text-sm font-medium text-foreground/50 shrink-0">{item.date}</span>
+      <ol className="relative mt-8 ml-[5px] border-l border-border-strong space-y-10">
+        {CAREER_DATA.map((item) => (
+          <li key={item.company} className="relative pl-7 sm:pl-9">
+            <span className="absolute -left-[6px] top-[9px] w-[11px] h-[11px] rounded-full bg-accent ring-4 ring-background" aria-hidden="true" />
+            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-6">
+              <h3 className="font-heading font-bold text-[21px] sm:text-[23px] leading-snug tracking-[-0.02em]">{item.role}</h3>
+              <span className="text-[14.5px] text-muted shrink-0 tabular-nums">{item.date}</span>
             </div>
-            <h4 className="text-lg font-medium text-indigo-500 mb-4">{item.company}</h4>
-            
-            <p className="text-foreground/80 mb-4 font-medium">{item.desc}</p>
-            
-            <ul className="space-y-2">
-              {item.bullets.map((bullet, bIdx) => (
-                <li key={bIdx} className="text-foreground/60 flex items-start">
-                  <span className="mr-2 text-indigo-500/50">•</span>
-                  {bullet}
-                </li>
+            <p className="text-[16.5px] font-medium text-accent">{item.company}</p>
+            <p className="mt-3 font-medium max-w-[68ch]">{item.desc}</p>
+            <ul className="mt-2.5 space-y-1.5 list-disc pl-5 marker:text-accent/60 text-muted max-w-[72ch] leading-relaxed">
+              {item.bullets.map((b) => (
+                <li key={b}>{b}</li>
               ))}
             </ul>
-          </motion.div>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

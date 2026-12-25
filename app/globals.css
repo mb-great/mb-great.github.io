@@ -32,11 +32,11 @@
     --border: #EAE7F2;
     --border-strong: #DCD8EA;
     --muted: #56526A;
-    --faint: #8C88A0;
+    --faint: #67637C;
     --accent: #4A22F5;
     --accent-foreground: #FFFFFF;
     --accent-wash: #F1EDFF;
-    --live: #0B9A56;
+    --live: #087040;
     --live-wash: #E7F6EE;
   }
 }
@@ -47,36 +47,24 @@
   }
 }
 
-/* Hide scrollbar completely across the app for that sleek Apple/Samsung vibe */
-::-webkit-scrollbar {
-  display: none;
-}
-* {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+/* One measure for the whole page: menu, headline, work, career and foot start on the same line. */
+.page { width: 100%; max-width: 1096px; margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 640px) { .page { padding-inline: 28px; } }
 
-/* Ambient glow utilities */
-.glow-blur {
-  filter: blur(100px);
-  will-change: transform;
-  transform: translateZ(0);
-}
+/* The headline moves up a little and is readable from the first frame, with or without script. */
+.rise { animation: rise .5s cubic-bezier(.22,1,.36,1) both; }
+@keyframes rise { from { transform: translateY(10px); } }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 /* ── Signal: unlayered so these win over the utility layer ── */
 
-  .sig-loop{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;
-    padding:6px 6px 6px 17px;border:1px solid var(--border-strong);border-radius:99px;background:var(--card)}
-  .sig-steps{font-family:var(--font-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--foreground)}
-  .sig-steps i{font-style:normal;color:var(--accent);margin:0 3px}
-  .sig-cyc{font-size:12px;line-height:1;display:inline-block;animation:sig-spin 7s linear infinite}
-  @keyframes sig-spin{to{transform:rotate(360deg)}}
   .sig-blip{width:7px;height:7px;border-radius:99px;background:var(--live);position:relative;flex:none}
   .sig-blip::after{content:"";position:absolute;inset:-4px;border-radius:99px;border:1px solid var(--live);
     opacity:.5;animation:sig-ping 2.4s ease-out infinite}
   @keyframes sig-ping{0%{transform:scale(.6);opacity:.6}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
   @media (prefers-reduced-motion:reduce){
-    .sig-cyc,.sig-blip::after{animation:none}
+    .rise,.sig-blip::after{animation:none}
   }
 
 /* Unlayered on purpose: inside @layer these lost to the utility layer. */
