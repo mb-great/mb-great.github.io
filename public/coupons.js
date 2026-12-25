@@ -8,6 +8,7 @@
  * Options on the box (all optional):
  *   data-topic="fitness"   only offers whose topics include this word
  *   data-limit="2"         at most this many tickets
+ *   data-offer="id"        this one offer, in every country (for a page about that shop)
  *   data-mode="page"       full page: country picker, a list of the codes, a line when nothing fits
  *   data-size="small"      one quiet row, for the end of an article or a tool
  *   data-rest="3"          show it on three page views, then leave this visitor alone for a week
@@ -101,7 +102,7 @@
     "@container (min-width:620px){.mbc-roll{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}.mbc-card{grid-template-columns:172px minmax(0,1fr)}.mbc-off b{font-size:60px}.mbc-off span{font-size:24px}.mbc-say{padding:26px 28px 26px 30px}.mbc .mbc-name{font-size:28px}}",
     // the quiet row
     ".mbc-small .mbc-roll{gap:10px 18px;grid-template-columns:minmax(0,1fr)}.mbc-small .mbc-off{padding:10px 8px}.mbc-small .mbc-off b{font-size:28px}.mbc-small .mbc-off span{font-size:15px;margin-top:2px}.mbc.mbc-small .mbc-card{grid-template-columns:78px minmax(0,1fr)}.mbc-small .mbc-say{padding:12px 16px 12px 18px;gap:4px}.mbc.mbc-small .mbc-name{font-size:18px}.mbc.mbc-small .mbc-say p{font-size:15px;line-height:1.4}.mbc-small .mbc-tested{display:none}",
-    ".mbc-small .mbc-side{display:flex;flex-wrap:wrap;gap:8px}.mbc-small .mbc-clock{width:calc(var(--n)*36px);flex:none}.mbc-small .mbc-wheels{gap:3px;height:44px}.mbc-small button,.mbc-small a.mbc-go{min-height:44px;padding:0 14px;font-size:14px}.mbc-small .mbc-nav{display:flex;width:auto}.mbc-small .mbc-nav button{width:44px;min-height:44px;padding:0}.mbc-small .mbc-do>*{flex:none}.mbc-small .mbc-do .mbc-stop{width:44px;padding:0}",
+    ".mbc-small .mbc-side{display:flex;flex-wrap:wrap;gap:8px}.mbc-small .mbc-clock{width:calc(var(--n)*36px);flex:none}.mbc-small .mbc-wheels{gap:3px;height:44px}.mbc-small button,.mbc-small a.mbc-go{min-height:44px;padding:0 14px;font-size:14px}.mbc-small .mbc-nav{display:flex;width:auto}.mbc-small .mbc-nav button{width:44px;min-height:44px;padding:0}.mbc-small .mbc-do{flex-wrap:wrap;gap:8px}.mbc-small .mbc-do>*{flex:none}.mbc-small .mbc-do .mbc-stop{width:44px;padding:0}",
     "@container (min-width:620px){.mbc-small .mbc-roll{grid-template-columns:minmax(0,1fr) auto;gap:18px}.mbc-small .mbc-side{width:312px;align-content:center}}",
     // on a dark ground
     ".mbc[data-on=dark]{--mbc-text:#fbfaf7;--mbc-bg:#171614;--mbc-soft:#d5d2c8;--mbc-line:#8d897e;--mbc-hot:#ffd76a}.mbc[data-on=dark] button:hover,.mbc[data-on=dark] a.mbc-go:hover{color:#171614}",
@@ -172,7 +173,7 @@
     root.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { over = true; tick(); } }); root.addEventListener("pointerleave", function () { over = false; tick(); }); root.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) { over = true; tick(); } }); root.addEventListener("focusout", function () { over = false; tick(); });
     d.addEventListener("visibilitychange", tick);
     root.appendChild(win); root.appendChild(side); box.appendChild(root); show(0, 1, true);
-    function inView(v) { var first = v && !seen; seen = v; if (first) tell("show", list[at].id || list[at].code); tick(); }
+    function inView(v) { var first = v && !seen; seen = v; if (first) { tell("show", list[at].id || list[at].code); if (!moving.length) wheels.forEach(function (x, i) { turn(x, (list[at].code[i] || "").toUpperCase(), 1, i); }); } tick(); }
     if (w.IntersectionObserver) new IntersectionObserver(function (e) { inView(e[e.length - 1].isIntersecting); }, { threshold: 0.6 }).observe(win); else inView(true);
     return { side: side, show: show, hold: hold, marks: marks, state: function () { return { at: at, held: held, code: list[at].code }; } };
   }
@@ -185,8 +186,9 @@
   }
   function render(box, all) {
     var mode = box.getAttribute("data-mode"), topic = (box.getAttribute("data-topic") || "").toLowerCase(), limit = +box.getAttribute("data-limit") || 0, small = box.getAttribute("data-size") === "small";
-    var country = box.__mbcCountry || guess(), pool = all.filter(function (o) { return !topic || (o.topics || []).indexOf(topic) >= 0; });
+    var only = box.getAttribute("data-offer"), country = only ? "ALL" : box.__mbcCountry || guess(), pool = all.filter(function (o) { return only ? o.id === only : !topic || (o.topics || []).indexOf(topic) >= 0; });
     var list = country === "ALL" ? pool.slice() : pool.filter(function (o) { return fits(o, country); }); if (limit) list = list.slice(0, limit);
+    if (only && !list.length) return null; // the words on the page stay as they are
     if (mode !== "page" && (!list.length || rested(box))) { box.hidden = true; return null; }
     box.textContent = ""; box.hidden = false; box.classList.add("mbc"); box.classList.toggle("mbc-small", small);
     if (mode === "page") {
@@ -197,7 +199,7 @@
       lab.appendChild(sel); bar.appendChild(lab);
       if (!list.length) { box.appendChild(bar); box.insertBefore(el("p", "mbc-none", "No code for " + (country ? nameOf(country) : "your country") + " yet. Pick another country to see what is there."), bar); return null; }
     }
-    var r = roller(box, list, mode === "page" ? "h2" : "h3");
+    var r = roller(box, list, mode === "page" || only ? "h2" : "h3");
     if (mode === "page" && list.length > 1) {
       var ul = el("ul", "mbc-all"); ul.setAttribute("aria-label", "All codes");
       list.forEach(function (o, i) { var li = el("li"), b = el("button"); b.type = "button"; b.appendChild(el("b", "", o.code)); b.appendChild(el("span", "", o.brand + (o.deal ? ", " + o.deal : ""))); b.setAttribute("aria-current", i === 0); b.addEventListener("click", function () { r.hold(true); var a = r.state().at; if (a !== i) r.show(i, i > a ? 1 : -1); }); r.marks.push(b); li.appendChild(b); ul.appendChild(li); });

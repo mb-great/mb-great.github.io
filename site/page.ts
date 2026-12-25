@@ -1,27 +1,51 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import list from "@/public/coupons.json";
 
-// Two plain pages, /coupons and /privacy, look like the tool pages and need no React in the browser.
-// Each is one file in this folder. The first lines hold its title and description, <style> and <script>
-// go to their places in shell.html. The build writes them as out/coupons.html and out/privacy.html.
+// The plain pages: /privacy, /coupons and one page for each shop under /coupons. They look like the tool pages and need
+// no React in the browser. Each is one file in this folder. The first lines hold its title and description, <style> and
+// <script> go to their places in shell.html. The build writes them as out/privacy.html, out/coupons.html and so on.
+export type Offer = (typeof list.offers)[number];
+export const offers = list.offers;
+export const SITE = "https://www.mokshbudhiraja.com";
+
 const read = (name: string) => readFileSync(join(process.cwd(), "site", name + ".html"), "utf8");
 const take = (s: string, tag: string) => {
   const m = new RegExp(`<${tag}[^>]*>[\\s\\S]*?</${tag}>\\n?`).exec(s);
   return m ? { all: m[0], inner: m[0].replace(new RegExp(`^<${tag}[^>]*>\\n?|</${tag}>\\n?$`, "g"), "") } : { all: "", inner: "" };
 };
 
-export function page(slug: string, fill: Record<string, string> = {}): Response {
-  const src = read(slug);
+export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** one offer as plain text, for search engines and for people without JavaScript. coupons.js puts the rolling ticket in its place */
+export const plain = (o: Offer, own = false) =>
+  `<article class="plain"><p><b>Ad</b></p><h2>${own ? "" : `<a href="/coupons/${o.page}">`}${esc(o.brand)} coupon code ${esc(o.code)}${own ? "" : "</a>"}: ${esc(o.deal)}</h2><p>${esc(o.what)}</p><p>${esc(o.tested)}</p><p>${esc(o.note)}</p>` +
+  `<p><a href="${esc(o.link)}" rel="sponsored noopener" target="_blank">Open ${esc(o.site)} with the code</a></p></article>`;
+
+/** title, description and the way back, in the form search engines read */
+const ld = (slug: string, title: string, desc: string, crumbs: [string, string][]) =>
+  JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", name: title, description: desc, url: `${SITE}/${slug}`, isPartOf: { "@type": "WebSite", name: "Moksh Budhiraja", url: SITE }, author: { "@type": "Person", name: "Moksh Budhiraja", url: SITE } },
+      { "@type": "BreadcrumbList", itemListElement: [["Home", ""], ...crumbs].map(([name, at], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + (at ? "/" + at : "") })) },
+    ],
+  }).replace(/</g, "\\u003c");
+
+export function page(slug: string, fill: Record<string, string> = {}, crumbs: [string, string][] = []): Response {
+  let src = read(slug);
+  // marks in the text first, so that a title can hold a number from the list as well
+  for (const k of Object.keys(fill)) src = src.split(`{{${k}}}`).join(fill[k]);
   const head = (k: string) => new RegExp(`<!-- ${k}: (.*?) -->`).exec(src)?.[1] ?? "";
   const css = take(src, "style");
   const js = take(src, "script");
-  const body = src.replace(/<!-- (title|desc): .*? -->\n/g, "").replace(css.all, "").replace(js.all, "").trim();
-  const all: Record<string, string> = { title: head("title"), desc: head("desc"), slug, css: css.inner, script: js.all, body, ...fill };
-  // the body may hold marks of its own, so it goes in first
-  const html = ["body", ...Object.keys(all).filter((k) => k !== "body")].reduce((h, k) => h.split(`{{${k}}}`).join(all[k]), read("shell"));
+  const body = src.replace(/<!-- (title|desc|name|pic): .*? -->\n/g, "").replace(css.all, "").replace(js.all, "").trim();
+  const title = head("title");
+  const desc = head("desc");
+  if (!title || !desc) throw new Error(`site/${slug}.html: title or description is missing`);
+  const all: Record<string, string> = { body, title, desc, slug, css: css.inner, script: js.all, pic: head("pic") || slug, ld: ld(slug, title, desc, [...crumbs, [head("name"), slug]]) };
+  const html = Object.keys(all).reduce((h, k) => h.split(`{{${k}}}`).join(all[k]), read("shell"));
   const left = /\{\{\w+\}\}/.exec(html);
-  if (left || !all.title || !all.desc) throw new Error(`site/${slug}.html: ${left ? left[0] + " was not filled in" : "title or description is missing"}`);
+  if (left) throw new Error(`site/${slug}.html: ${left[0]} was not filled in`);
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
 }
-
-export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
