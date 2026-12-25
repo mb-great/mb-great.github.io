@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Label Sheet Calculator — How Many Labels Fit Per Sheet</title>
 <meta name="description" content="Work out how many labels or stickers fit on a print sheet. Enter sheet size and label size, get every layout ranked by least waste. Free, no signup, works in inches, mm and cm.">
-<link rel="canonical" href="https://mokshbudhiraja.com/tools/label-calculator">
+<link rel="canonical" href="https://www.mokshbudhiraja.com/tools/label-calculator">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://mokshbudhiraja.com/tools/label-calculator">
+<meta property="og:url" content="https://www.mokshbudhiraja.com/tools/label-calculator">
 <meta property="og:title" content="Label Sheet Calculator — How Many Labels Fit Per Sheet">
 <meta property="og:description" content="Enter sheet size and label size. Get every tiling layout ranked by least waste.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Moksh Budhiraja">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.mokshbudhiraja.com/tools/a/share-1faff458.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free tools at mokshbudhiraja.com/tools: 15 euro an hour is 2,600 euro a month, a bill of 1,180 rupees holds 180 rupees GST, a plot of 30 x 40 ft is 133.3 gaj">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -32,8 +38,8 @@ h3{font-size:17px;font-weight:600;letter-spacing:-0.005em;margin-bottom:4px}
 p{color:var(--muted);max-width:62ch}
 .lede{font-size:19px;margin-bottom:8px}
 .rule{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-header{padding:56px 0 32px;border-bottom:1px solid var(--line)}
-section{padding:40px 0;border-bottom:1px solid var(--line)}
+header.wrap{padding-top:52px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+section.wrap{padding-top:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
 .grid3{display:grid;gap:16px}
 @media(min-width:700px){.grid3{grid-template-columns:1fr 1fr 160px}}
 label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
@@ -47,16 +53,18 @@ button:hover{background:var(--accent)}
 table{width:100%;border-collapse:collapse;margin-top:18px;font-family:var(--mono);font-size:14px}
 th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}
 th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
-tbody tr:first-child{background:#FFF6F7}
-tbody tr:first-child td{font-weight:500}
-.pos{color:#166534}.neg{color:var(--accent)}
+tr.best-match{background:#FFF6F7}
+tr.best-match td{font-weight:500}
+.positive{color:#166534}.negative{color:var(--accent)}
+.results-header{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:26px}
+#results{overflow-x:auto}
 .tw{overflow-x:auto}
 .error{font-family:var(--mono);font-size:14px;color:var(--accent);padding:14px 0}
 .faq{list-style:none;margin-top:8px}
 .faq li{padding:18px 0;border-bottom:1px solid var(--line)}
 .faq li:last-child{border-bottom:0}
 .faq p{font-size:16px}
-footer{padding:36px 0 60px;font-size:15px;color:var(--muted)}
+footer.wrap{padding-top:36px;padding-bottom:60px;font-size:15px;color:var(--muted)}
 footer a{color:var(--accent)}
 .contact{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;padding:0 20px;
   background:var(--text);color:var(--bg);text-decoration:none;border-radius:2px;
@@ -95,22 +103,22 @@ footer a{color:var(--accent)}
       <span>Moksh makes websites like this one — and ones built for your niche.</span>
       <a href="mailto:mb@mokshbudhiraja.com?subject=Website%20enquiry">Get in touch for a quote</a>
       <span>Plan &gt; code &gt; live. Delhi.</span>
-      <a href="https://mokshbudhiraja.com">See the work</a>
+      <a href="https://www.mokshbudhiraja.com">See the work</a>
     </div>
     <div class="promo-item" aria-hidden="true">
       <span>Moksh makes websites like this one — and ones built for your niche.</span>
       <a href="mailto:mb@mokshbudhiraja.com?subject=Website%20enquiry" tabindex="-1">Get in touch for a quote</a>
       <span>Plan &gt; code &gt; live. Delhi.</span>
-      <a href="https://mokshbudhiraja.com" tabindex="-1">See the work</a>
+      <a href="https://www.mokshbudhiraja.com" tabindex="-1">See the work</a>
     </div>
   </div>
 </div>
 <div class="toolnav">
   <div class="inner">
-    <a class="home" href="https://mokshbudhiraja.com">MB</a>
+    <a class="home" href="https://www.mokshbudhiraja.com">MB</a>
     <nav>
       <a href="/tools">All tools</a>
-      <a href="https://mokshbudhiraja.com">Portfolio</a>
+      <a href="https://www.mokshbudhiraja.com">Portfolio</a>
       <a href="mailto:mb@mokshbudhiraja.com">Hire me</a>
     </nav>
   </div>
@@ -173,9 +181,9 @@ footer a{color:var(--accent)}
   <h2>Questions people actually ask</h2>
   <ul class="faq">
     <li><h3>How many 2 &times; 1 inch labels fit on A4?</h3>
-      <p>Four across and ten down, so forty per sheet, with a strip left over. If you want no
-      waste the label has to stretch slightly &mdash; put 200 &times; 287 mm in above and the
-      calculator shows you by how much.</p></li>
+      <p>Four across and eleven down, so 44 per sheet, if each label may be 50 &times; 26&nbsp;mm in
+      place of 50.8 &times; 25.4. Put 200 &times; 287 mm in above and the calculator shows it as the
+      first line. Cut to exactly 2 &times; 1 inch, 35 fit in that area, with the labels turned.</p></li>
     <li><h3>How many round stickers fit on a sheet?</h3>
       <p>Treat a circle as its bounding square. A 50&nbsp;mm round sticker tiles like a
       50 &times; 50&nbsp;mm label. Hexagonal nesting fits more but almost no cutter supports it.</p></li>
@@ -202,11 +210,11 @@ footer a{color:var(--accent)}
 </footer>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Label Sheet Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","url":"https://mokshbudhiraja.com/tools/label-calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Moksh Budhiraja","url":"https://mokshbudhiraja.com"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Label Sheet Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","url":"https://www.mokshbudhiraja.com/tools/label-calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Moksh Budhiraja","url":"https://www.mokshbudhiraja.com"}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"How many 2 x 1 inch labels fit on A4?","acceptedAnswer":{"@type":"Answer","text":"Four across and ten down, so forty per sheet, with a strip left over. For no waste the label has to stretch slightly."}},
+{"@type":"Question","name":"How many 2 x 1 inch labels fit on A4?","acceptedAnswer":{"@type":"Answer","text":"Four across and eleven down, so 44 per sheet, if each label may be 50 x 26 mm in place of 50.8 x 25.4. Cut to exactly 2 x 1 inch, 35 fit on the 200 x 287 mm that a home printer reaches, with the labels turned."}},
 {"@type":"Question","name":"How many round stickers fit on a sheet?","acceptedAnswer":{"@type":"Answer","text":"Treat a circle as its bounding square. A 50mm round sticker tiles like a 50 x 50mm label."}},
 {"@type":"Question","name":"What does perfect tiling mean?","acceptedAnswer":{"@type":"Answer","text":"The labels fill the printable area with no leftover strip. Getting there usually means the label size moves slightly."}},
 {"@type":"Question","name":"Can I mix millimetres and inches?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sheet and label each have their own unit and they do not have to match."}},
@@ -331,6 +339,25 @@ footer a{color:var(--accent)}
             html += '</table>';
             resultsDiv.innerHTML = html;
         }
+
+        // Typed numbers survive a refresh, a closed tab and the next day: 50 hours, counted from the last visit.
+        // Kept in this browser only. If the browser blocks storage, the page works as before.
+        (function () {
+            const KEY = 'tk:label-calculator', HOURS = 50;
+            const ids = ['printWidth', 'printHeight', 'printUnit', 'labelWidth', 'labelHeight', 'labelUnit', 'maxOptions'];
+            const el = id => document.getElementById(id);
+            const save = () => { try { const v = {}; ids.forEach(id => { v[id] = el(id).value; }); localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), h: HOURS, v: v, shown: el('results').children.length > 0 })); } catch (e) {} };
+            try {
+                const x = JSON.parse(localStorage.getItem(KEY) || 'null');
+                if (x && x.v && Date.now() - x.t < x.h * 36e5) {
+                    ids.forEach(id => { if (x.v[id] !== undefined) el(id).value = x.v[id]; });
+                    if (x.shown) calculate();
+                    save();
+                } else localStorage.removeItem(KEY);
+            } catch (e) {}
+            ids.forEach(id => { el(id).addEventListener('input', save); el(id).addEventListener('change', save); });
+            document.querySelector('button[onclick="calculate()"]').addEventListener('click', save);
+        })();
     
 </script>
 </body>

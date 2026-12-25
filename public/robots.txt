@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /demos/
 
-Sitemap: https://mokshbudhiraja.com/sitemap.xml
+Sitemap: https://www.mokshbudhiraja.com/sitemap.xml

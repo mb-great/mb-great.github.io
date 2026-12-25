@@ -1,30 +1,19 @@
 import type { MetadataRoute } from "next";
+import tools from "../data/tools.json";
 
 // Required with next.config output: "export" - the sitemap route is otherwise
 // treated as dynamic and the static export fails to collect it.
 export const dynamic = "force-static";
 
-// Single-page site today. Add an entry per route as pages are added -
-// this is what tells Google the pages exist without waiting to be crawled.
+// With www, because the bare domain redirects there. Google does not list
+// addresses that redirect. The address comes from the same list as the pages.
+const SITE = tools.site;
+
+// data/tools.json is written by the tools release. Each page keeps its date
+// until its words or its code change, so the dates here can be trusted.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: "https://mokshbudhiraja.com",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: "https://mokshbudhiraja.com/tools",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: "https://mokshbudhiraja.com/tools/label-calculator",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
+    { url: SITE, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
+    ...tools.pages.map((page) => ({ url: SITE + page.p, lastModified: page.d })),
   ];
 }
