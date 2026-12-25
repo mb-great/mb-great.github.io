@@ -44,6 +44,13 @@ export default function Hero() {
         >
           See the work
         </a>
+        {/* From 640 px up the menu shows "Tools". On phones there is no room for it there, so it stands here, quietly. */}
+        <a
+          href="/tools"
+          className="sm:hidden basis-full inline-flex items-center min-h-[44px] text-muted text-[15px] font-medium underline underline-offset-4 hover:text-accent transition"
+        >
+          Free tools, no signup
+        </a>
       </motion.div>
 
       {/* status rail - the structural idea. A signal reports state. */}
