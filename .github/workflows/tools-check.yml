@@ -67,8 +67,8 @@ jobs:
       - name: Put the tools back to the last good state
         if: failure() && steps.live.outputs.code == '1'
         run: |
-          git config user.name "tools-check"
-          git config user.email "tools-check@users.noreply.github.com"
+          git config user.name "Moksh"
+          git config user.email "mokshbudhiraja@gmail.com"
           rm -rf public/tools data/tools.json
           git checkout HEAD^ -- public/tools
           git checkout HEAD^ -- data/tools.json || true
