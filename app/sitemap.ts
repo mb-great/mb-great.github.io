@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
     { url: SITE + "/coupons", lastModified: "2026-12-26" },
     ...coupons.offers.map((o) => ({ url: SITE + "/coupons/" + o.page, lastModified: o.day })),
-    { url: SITE + "/privacy", lastModified: "2026-12-26" },
+    { url: SITE + "/privacy", lastModified: "2026-12-27" },
     ...tools.pages.map((page) => ({ url: SITE + page.p, lastModified: page.d })),
   ];
 }
