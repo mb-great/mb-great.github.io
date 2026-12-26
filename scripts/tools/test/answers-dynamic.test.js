@@ -34,7 +34,9 @@ test('the typed-value page is hidden from search and the rewrite touches only /v
   const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
   const r = cfg.rewrites.filter(x => /\/v\//.test(x.source));
   assert.strictEqual(r.length, 1);
-  assert.match(r[0].source, /^\/tools\/:tool\(pay-per-hour-month-year\)\/v\/:value/);
+  const typed = fs.readdirSync(path.join(ROOT, 'public/tools')).filter(t => fs.existsSync(path.join(ROOT, 'public/tools', t, 'v.html')));
+  assert.strictEqual(/^\/tools\/:tool\(([^)]+)\)\/v\/:value/.exec(r[0].source)[1].split('|').sort().join(), typed.sort().join(), 'every tool with a typed-value page, and no other');
+  for (const t of typed) assert.match(fs.readFileSync(path.join(ROOT, 'public/tools', t, 'v.html'), 'utf8'), /<meta name="robots" content="noindex, follow">/, t);
   assert.strictEqual(r[0].destination, '/tools/:tool/v');
   const tools = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tools.json'), 'utf8')).pages;
   assert.ok(!tools.some(x => /\/v$/.test(x.p)), 'the typed-value page is not in the sitemap list');
@@ -51,4 +53,13 @@ test('typed values with enough visitors are picked to become made pages, others 
   ] };
   const got = P.pick(stats, pay, 3);
   assert.deepStrictEqual(got.map(L.slug), ['37-dollars-an-hour']); // 15 euro is made already, 41 has one visitor, bad value is not a value
+});
+
+test('money answers: an address reads back, and the browser writes the same words', () => {
+  for (const t of ['home-loan-emi', 'personal-loan-emi', 'car-loan-emi', 'sip-calculator', 'lumpsum-calculator', 'inflation-calculator']) {
+    const sp = require('../answers/specs/' + t + '.js'), A = sp.api, box = {};
+    vm.runInNewContext(A.client() + ';box.W=MBW;', { box });
+    for (const v of sp.values) { const s = A.slug(v); assert.deepStrictEqual(A.parse(s), v, s); assert.strictEqual(JSON.stringify(box.W.words(box.W.parse(s))), JSON.stringify(A.words(v)), t + ' ' + s); }
+    assert.strictEqual(A.parse('<x>-for-5-years'), null); assert.strictEqual(A.parse('0-for-5-years'), null);
+  }
 });

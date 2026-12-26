@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumpsum for any amount and years</title>
+<meta name="description" content="What a one time investment could grow to for any amount and years, at 12% a year, with 6% to 15% beside it. The return is an assumption."><meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.mokshbudhiraja.com/tools/lumpsum-calculator">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.mokshbudhiraja.com/tools/lumpsum-calculator">
+<meta property="og:title" content="Lumpsum for any amount and years">
+<meta property="og:description" content="What a one time investment could grow to for any amount and years, at 12% a year, with 6% to 15% beside it. The return is an assumption.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Moksh Budhiraja">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://www.mokshbudhiraja.com/tools/a/share-1faff458.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free tools at mokshbudhiraja.com/tools: 15 euro an hour is 2,600 euro a month, a bill of 1,180 rupees holds 180 rupees GST, a plot of 30 x 40 ft is 133.3 gaj">
+<link rel="preload" href="/fonts/newsreader-1.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="/tools/a/s-6c674b17.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Lumpsum growth","description":"See what a one-time amount could grow to at three returns side by side, how many years it needs to double, and what it is worth after inflation.","url":"https://www.mokshbudhiraja.com/tools/lumpsum-calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Person","name":"Moksh Budhiraja","url":"https://www.mokshbudhiraja.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All tools","item":"https://www.mokshbudhiraja.com/tools"},{"@type":"ListItem","position":2,"name":"Money that grows","item":"https://www.mokshbudhiraja.com/tools/answers#growth"},{"@type":"ListItem","position":3,"name":"Lumpsum calculator with inflation","item":"https://www.mokshbudhiraja.com/tools/lumpsum-calculator"}]}]}</script>
+<link rel="stylesheet" href="/tools/a/fit-afe4487b.css">
+<script async="" src="https://ginti.mokshbudhiraja.workers.dev/g.js" data-site="mokshbudhiraja.com" data-click="[data-act~copy]=copy,[data-act~share]=share,[data-act~print]=print,[data-act~reset]=reset,[data-dl]=download,[data-print]=print,[data-copy]=copy,[data-do~mine]=own-data"></script>
+<script>var MBW=(function core(K) {
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const amt = p => p >= 1e7 && p % 1e6 === 0 ? (p / 1e7) + ' crore' : p >= 1e5 && p % 1e4 === 0 ? (p / 1e5) + ' lakh' : p.toLocaleString('en-IN');
+  const amtSlug = p => amt(p).replace(/,/g, '').replace('.', '-').replace(' ', '-');
+  const amtParse = s => { const m = /^(\d{1,7})(?:-(\d{1,2}))?(?:-(lakh|crore))?$/.exec(s); if (!m) return 0; const n = +(m[1] + (m[2] ? '.' + m[2] : '')); return Math.round(n * (m[3] === 'crore' ? 1e7 : m[3] === 'lakh' ? 1e5 : 1)); };
+  const emi = (p, r, n) => { const h = r / 1200, m = n * 12; return h ? p * h * Math.pow(1 + h, m) / (Math.pow(1 + h, m) - 1) : p / m; };
+  const sip = (p, r, y) => { const h = r / 1200; let a = 0; for (let i = 0; i < Math.round(y * 12); i++) a = (a + p) * (1 + h); return a; };
+  const yrs = n => n + (n === 1 ? ' year' : ' years');
+  const kinds = {
+    emi: {
+      slug: v => amtSlug(v.p) + '-for-' + v.n + '-years',
+      parse: s => { const m = /^(.+)-for-(\d{1,2})-years?$/.exec(s); if (!m) return null; const p = amtParse(m[1]), n = +m[2]; return p >= 1e4 && p <= 1e9 && n >= 1 && n <= 40 ? { p, n } : null; },
+      label: v => amt(v.p) + ', ' + yrs(v.n),
+      words: v => { const e = emi(v.p, K.r, v.n), t = e * v.n * 12, A = amt(v.p);
+        return { kw: A + ' ' + K.noun + ' EMI for ' + yrs(v.n), title: A + ' ' + K.noun + ' EMI for ' + yrs(v.n) + ': ' + inr(e) + ' at ' + K.r + '%',
+          desc: 'A ' + A + ' ' + K.noun + ' for ' + yrs(v.n) + ' at ' + K.r + '% a year has an EMI of ' + inr(e) + '. You pay ' + inr(t - v.p) + ' in interest and ' + inr(t) + ' in all.',
+          h1: 'EMI on a ' + A + ' ' + K.noun + ' for ' + yrs(v.n), lede: inr(e) + ' a month at ' + K.r + '% a year. Interest ' + inr(t - v.p) + ', ' + inr(t) + ' paid in all.', chip: A + ', ' + yrs(v.n), show: [inr(e)] }; },
+      inputs: v => ({ p: v.p, r: K.r, n: v.n, t: 'y' }),
+    },
+    sip: {
+      slug: v => v.p + '-a-month-for-' + v.y + '-years',
+      parse: s => { const m = /^(\d{2,7})-a-month-for-(\d{1,2})-years?$/.exec(s); if (!m) return null; const p = +m[1], y = +m[2]; return p >= 100 && y >= 1 && y <= 50 ? { p, y } : null; },
+      label: v => inr(v.p) + ', ' + yrs(v.y),
+      words: v => { const f = sip(v.p, K.r, v.y), put = v.p * v.y * 12, P = v.p.toLocaleString('en-IN');
+        return { kw: P + ' SIP for ' + yrs(v.y), title: P + ' SIP for ' + yrs(v.y) + ': ' + inr(f) + ' at ' + K.r + '%',
+          desc: 'Putting ' + inr(v.p) + ' a month in a SIP for ' + yrs(v.y) + ' could grow to ' + inr(f) + ' if it earns ' + K.r + '% a year. You put in ' + inr(put) + '. The return is an assumption.',
+          h1: P + ' SIP for ' + yrs(v.y) + ' at ' + K.r + '%', lede: 'About ' + inr(f) + ' from ' + inr(put) + ' put in, if the fund earns ' + K.r + '% a year. Markets give no promise.', chip: inr(v.p) + ' for ' + yrs(v.y), show: [inr(f)] }; },
+      inputs: v => ({ p: v.p, y: v.y, r: K.r, s: 0, f: 6 }),
+    },
+    lump: {
+      slug: v => amtSlug(v.p) + '-for-' + v.y + '-years',
+      parse: s => { const m = /^(.+)-for-(\d{1,2})-years?$/.exec(s); if (!m) return null; const p = amtParse(m[1]), y = +m[2]; return p >= 1000 && y >= 1 && y <= 50 ? { p, y } : null; },
+      label: v => amt(v.p) + ', ' + yrs(v.y),
+      words: v => { const f = v.p * Math.pow(1 + K.r / 100, v.y), A = amt(v.p);
+        return { kw: A + ' lumpsum for ' + yrs(v.y), title: A + ' lumpsum for ' + yrs(v.y) + ': ' + inr(f) + ' at ' + K.r + '%',
+          desc: 'A lumpsum of ' + A + ', invested once for ' + yrs(v.y) + ', could grow to ' + inr(f) + ' if it earns ' + K.r + '% a year. The return is an assumption, the table shows others.',
+          h1: A + ' lumpsum for ' + yrs(v.y) + ' at ' + K.r + '%', lede: 'About ' + inr(f) + ' if it earns ' + K.r + '% a year. Markets give no promise.', chip: A + ' for ' + yrs(v.y), show: [inr(f)] }; },
+      inputs: v => ({ p: v.p, y: v.y, r: K.r, f: 6 }),
+    },
+    infl: {
+      slug: v => amtSlug(v.p) + '-in-' + v.y + '-years',
+      parse: s => { const m = /^(.+)-in-(\d{1,2})-years?$/.exec(s); if (!m) return null; const p = amtParse(m[1]), y = +m[2]; return p >= 1000 && y >= 1 && y <= 60 ? { p, y } : null; },
+      label: v => amt(v.p) + ' in ' + yrs(v.y),
+      words: v => { const w = v.p / Math.pow(1 + K.f / 100, v.y), c = v.p * Math.pow(1 + K.f / 100, v.y), A = amt(v.p);
+        return { kw: A + ' value after ' + yrs(v.y) + ' inflation', title: 'Value of ' + A + ' after ' + yrs(v.y) + ' of inflation: ' + inr(w),
+          desc: 'The value of ' + A + ' after ' + yrs(v.y) + ' of ' + K.f + '% inflation is ' + inr(w) + ' in today\'s money. What costs ' + A + ' now will cost ' + inr(c) + ' then.',
+          h1: 'The value of ' + A + ' after ' + yrs(v.y) + ' of inflation', lede: inr(w) + ' in today\'s money at ' + K.f + '% a year. The same things will cost ' + inr(c) + '.', chip: A + ' in ' + yrs(v.y), show: [inr(c)] }; },
+      inputs: v => ({ p: v.p, y: v.y, f: K.f }),
+    },
+  };
+  return Object.assign({ inr, amt, emi, sip, yrs }, kinds[K.kind]);
+})({"kind":"lump","r":12});;(function(){var B="/tools/lumpsum-calculator/",M=[{"p":100000,"y":10},{"p":200000,"y":10},{"p":500000,"y":10},{"p":1000000,"y":10},{"p":2500000,"y":10},{"p":5000000,"y":10},{"p":100000,"y":5},{"p":100000,"y":15},{"p":100000,"y":20},{"p":1000000,"y":20},{"p":1000000,"y":5}],v=MBW.parse(location.pathname.split('/').pop());
+if(!v){location.replace(B.slice(0,-1));return}var k=MBW.slug(v);
+if(M.some(function(x){return MBW.slug(x)===k})){location.replace(B+k);return}
+var w=MBW.words(v),u=location.origin+location.pathname,num=Object.keys(v).filter(function(q){return typeof v[q]==='number'});
+var same=M.filter(function(x){return Object.keys(v).every(function(q){return typeof v[q]==='number'||x[q]===v[q]})}),pool=(same.length?same:M).slice();
+var d=function(x){return num.reduce(function(s,q){return s+Math.abs(Math.log(x[q]/v[q]))},0)};pool.sort(function(x,y){return d(x)-d(y)});
+document.title=w.title;function set(q,a,val){var e=document.querySelector(q);if(e)e.setAttribute(a,val)}
+set('meta[name=description]','content',w.desc);set('meta[property="og:title"]','content',w.title);set('meta[property="og:description"]','content',w.desc);set('meta[property="og:url"]','content',u);set('link[rel=canonical]','href',location.origin+B+MBW.slug(pool[0]));
+history.replaceState(null,'',location.pathname+'#'+new URLSearchParams(MBW.inputs(v)).toString());
+document.addEventListener('DOMContentLoaded',function(){document.querySelector('header.wrap h1').textContent=w.h1;document.querySelector('header.wrap .lede').textContent=w.lede;
+var c=document.querySelector('.crumb');if(c)c.insertAdjacentHTML('beforeend',' / '+w.chip.replace(/</g,''));
+var l=document.querySelector('script[type="application/ld+json"]');if(l)l.textContent=JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name:w.h1,description:w.desc,url:u,isPartOf:{'@type':'WebApplication',name:"Lumpsum calculator",url:location.origin+B.slice(0,-1)}});
+document.getElementById('near').innerHTML=pool.slice(0,6).map(function(x){return '<li><a href="'+B+MBW.slug(x)+'">'+MBW.label(x)+'</a></li>'}).join('')})})();</script></head>
+<body class="ansp calcp">
+<div class="promo" aria-label="About the person who made this"><div class="promo-track"><div class="promo-item"><span>Moksh makes websites like this one, and ones built for your niche.</span><a href="mailto:mb@mokshbudhiraja.com?subject=Website%20enquiry">Get in touch for a quote</a><span>Plan &gt; code &gt; live. Delhi.</span><a href="https://www.mokshbudhiraja.com">See the work</a></div><div class="promo-item" aria-hidden="true"><span>Moksh makes websites like this one, and ones built for your niche.</span><a href="mailto:mb@mokshbudhiraja.com?subject=Website%20enquiry" tabindex="-1">Get in touch for a quote</a><span>Plan &gt; code &gt; live. Delhi.</span><a href="https://www.mokshbudhiraja.com" tabindex="-1">See the work</a></div></div></div>
+<div class="toolnav"><div class="inner"><a class="home" href="https://www.mokshbudhiraja.com">MB</a><nav aria-label="Site"><a href="/tools" data-idx="">All tools</a><a href="https://www.mokshbudhiraja.com">Portfolio</a><a href="mailto:mb@mokshbudhiraja.com">Hire me</a></nav></div></div>
+<main>
+<header class="wrap"><p class="crumb"><a href="/tools">All tools</a> / <a href="/tools/lumpsum-calculator">Lumpsum calculator</a></p><h1>Lumpsum calculator</h1><p class="lede">Type the amount and the years, and see what it could grow to.</p></header><section class="wrap" id="tool"><form id="f" novalidate=""><fieldset class="fieldset"><div class="grid"><div><label for="i-p">Amount</label><input id="i-p" name="p" type="number" value="100000" step="any" inputmode="decimal" min="1"></div><div><label for="i-y">Years</label><input id="i-y" name="y" type="number" value="10" step="any" inputmode="decimal" min="0.1" max="60"></div><div><label for="i-r">Return you assume, % a year</label><input id="i-r" name="r" type="number" value="12" step="any" inputmode="decimal" min="4.1" max="40"></div><div><label for="i-f">Inflation, % a year</label><input id="i-f" name="f" type="number" value="6" step="any" inputmode="decimal" min="0" max="30"></div></div></fieldset><div class="actions"><button type="submit">Work it out</button><button type="button" class="ghost" data-act="reset">Reset</button></div><p class="legal"><a href="/privacy">Privacy: what happens to what you type</a></p></form><div id="out" aria-live="polite"><div class="tiles"><div class="tile lead"><span class="k">It could grow to</span><strong>₹3,10,585</strong><small>after 10 years at 12%</small></div><div class="tile"><span class="k">Growth</span><strong>₹2,10,585</strong><small>3.11 times your money</small></div><div class="tile"><span class="k">In today's money</span><strong>₹1,73,429</strong><small>with 6% inflation</small></div><div class="tile"><span class="k">Doubles every</span><strong>6.1 years</strong><small>at this return</small></div></div><div class="tw" tabindex="0"><table><thead><tr><th scope="col">After</th><th scope="col">At 12%</th><th scope="col">At 8%</th><th scope="col">At 15%</th></tr></thead><tbody><tr><td>1 year</td><td class="nb">₹1,12,000</td><td class="nb">₹1,08,000</td><td class="nb">₹1,15,000</td></tr><tr><td>2 years</td><td class="nb">₹1,25,440</td><td class="nb">₹1,16,640</td><td class="nb">₹1,32,250</td></tr><tr><td>3 years</td><td class="nb">₹1,40,493</td><td class="nb">₹1,25,971</td><td class="nb">₹1,52,088</td></tr><tr><td>5 years</td><td class="nb">₹1,76,234</td><td class="nb">₹1,46,933</td><td class="nb">₹2,01,136</td></tr><tr><td>7 years</td><td class="nb">₹2,21,068</td><td class="nb">₹1,71,382</td><td class="nb">₹2,66,002</td></tr><tr><td>10 years</td><td class="nb">₹3,10,585</td><td class="nb">₹2,15,892</td><td class="nb">₹4,04,556</td></tr></tbody></table></div></div></section><section class="wrap"><h2>Close to this one</h2><ul class="vals" id="near"></ul></section>
+</main>
+<footer class="wrap"><p>Built by Moksh Budhiraja, a full stack developer in Delhi. I build small tools like this one, and the sites they sit on.</p><a class="btn" href="mailto:mb@mokshbudhiraja.com">mb@mokshbudhiraja.com</a></footer>
+<script>if(location.protocol==='file:')addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href^="/tools"]').forEach(function(a){var p=a.getAttribute('href').split('#'),s=p[0].slice(7);a.setAttribute('href',(s||'index')+'.html'+(p[1]?'#'+p[1]:''))})})</script>
+<script src="/tools/a/l-907695f2.js" defer=""></script><script src="/tools/a/t-lumpsum-calculator-b2ded48d.js" defer=""></script>
+<script src="/tools/a/fit-2982f2a4.js" data-t="lumpsum-calculator" defer=""></script>
+
+
+</body></html>

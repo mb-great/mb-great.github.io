@@ -11,6 +11,7 @@ module.exports = function (spec, pages, day) {
   const base = '/tools/' + spec.slug + '/', have = new Set(T.pages.map(x => x.p));
   // 1. the list of pages: new answers right after the last answer of this tool
   let at = T.pages.map(x => x.p.startsWith(base)).lastIndexOf(true) + 1;
+  if (!at) at = T.pages.findIndex(x => x.p === base.slice(0, -1)) + 1; // first answers of this tool: right after the tool
   const add = pages.filter(p => !have.has(base + p.sl)).map(p => ({ p: base + p.sl, k: 'answer', w: T.wave, t: p.W.title, f: spec.slug + '/' + p.sl + '.html', h: hash(p.html, 12), d: day }));
   pages.filter(p => have.has(base + p.sl)).forEach(p => { const x = T.pages.find(y => y.p === base + p.sl), h = hash(p.html, 12); if (x.h !== h) { x.h = h; x.d = day; x.t = p.W.title; } });
   T.pages.splice(at, 0, ...add);
@@ -18,6 +19,12 @@ module.exports = function (spec, pages, day) {
   // 2. the answers page: chips in the room, the count on the room and on its front, the counts on top
   let A = rd('tools/answers.html');
   const room = new RegExp(`(<section class="wrap room"[^>]*data-n=")(\\d+)( answers?[^"]*"[^>]*><h2>[^<]*</h2><div class="grp" id="${spec.room}"[\\s\\S]*?<ul class="lines[^"]*">)([\\s\\S]*?)(</ul>)`);
+  if (!room.exec(A)) { // a room with calculators only: it gets its answers first, the calculators move to <room>-sum, as in the other rooms
+    const calc = new RegExp(`(<section class="wrap room"[^>]*data-n=")(\\d+ calculators?)("[^>]*><h2>[^<]*</h2>)<div class="grp" id="${spec.room}" data-t="Calculators">`);
+    if (!calc.test(A)) throw new Error('room ' + spec.room + ' not found');
+    A = A.replace(calc, (_, a, c, b) => `${a}0 answers, ${c}${b}<div class="grp" id="${spec.room}" data-t="Answers"><h3>Answers</h3><p class="chain">${esc(spec.chain || 'The sums people search for, each on a page of its own.')}</p><ul class="lines chips"></ul></div><div class="grp" id="${spec.room}-sum" data-t="Calculators">`);
+    A = A.replace(new RegExp(`(href="#${spec.room}"><span class="paper"><b>[^<]*</b><em>)\\d+ calculators?(</em>)`), '$10 answers$2');
+  }
   const m = room.exec(A); if (!m) throw new Error('room ' + spec.room + ' not found');
   const known = new Set([...m[4].matchAll(/href="([^"]+)"/g)].map(x => x[1]));
   const chips = m[4] + add.filter(x => !known.has(x.p)).map(x => { const p = pages.find(q => base + q.sl === x.p); return `<li><a href="${x.p}">${esc(p.W.chip)}</a></li>`; }).join('');

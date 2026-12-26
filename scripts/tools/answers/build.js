@@ -21,6 +21,10 @@ async function drawOut(slug, inputs) {
   const out = w.document.getElementById('out').innerHTML; w.close(); return out;
 }
 
+// The functions a kind of answer gives: the pay answers use lib.js, money tools use money.js (spec.api)
+const payApi = { slug: L.slug, parse: L.parse, words: L.words, label: L.label, near: L.near, client: L.client };
+const apiOf = spec => spec.api || payApi;
+
 const PERW = { h: 'an hour', d: 'a day', w: 'a week', m: 'a month', y: 'a year' };
 function sections(v, all, spec) {
   const M = n => L.money(n, v.cur), r = L.CUR[v.cur][2], f = v.cur !== 'inr', X = L.label(v);
@@ -44,7 +48,7 @@ function sections(v, all, spec) {
 }
 
 async function page(v, all, spec, tpl, day) {
-  const W = L.words(v), sl = L.slug(v), url = `${SITE}/tools/${spec.slug}/${sl}`;
+  const A = apiOf(spec), W = A.words(v), sl = A.slug(v), url = `${SITE}/tools/${spec.slug}/${sl}`;
   const out = await drawOut(spec.slug, { ...spec.inputs(v) });
   const dom = new JSDOM(tpl), d = dom.window.document, $ = s => d.querySelector(s);
   d.title = W.title;
@@ -62,7 +66,12 @@ async function page(v, all, spec, tpl, day) {
   $('#out').innerHTML = out; $('main').setAttribute('data-made', 'list'); // made from a list of values, see scripts/tools/answers
   // what the hand-written page said about its own value goes; the made sections come in its place
   [...d.querySelectorAll('main > section')].filter(s => s.id !== 'tool' && !/Sources/.test(s.querySelector('h2') && s.querySelector('h2').textContent)).forEach(s => s.remove());
-  const S = sections(v, all, spec);
+  let S;
+  if (A.sections) { S = A.sections(v, all, spec, esc); S.html += `<section class="wrap"><h2>Questions people ask next</h2><ul class="faq">${S.faq.map(([a, b]) => `<li><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('')}</ul></section><section class="wrap"><h2>Close to this one</h2><ul class="vals">${A.near(v, all, 6).map(x => `<li><a href="/tools/${spec.slug}/${A.slug(x)}">${esc(A.label(x))}</a></li>`).join('')}</ul></section>`; }
+  else S = sections(v, all, spec);
+  // the number in the title has to be the number the calculator shows
+  const shown = out.replace(/<[^>]+>/g, ' ');
+  for (const n of W.show || []) if (!shown.includes(n)) throw new Error(sl + ': the page says ' + n + ', the calculator does not show it');
   $('#tool').insertAdjacentHTML('afterend', S.html);
   const src = [...d.querySelectorAll('main > section')].find(s => /Sources/.test(s.textContent.slice(0, 20)));
   if (src) [...src.querySelectorAll('li')].forEach(li => { if (!/RBI|rupee/i.test(li.textContent)) li.remove(); });
@@ -81,6 +90,7 @@ async function page(v, all, spec, tpl, day) {
 // not to list it (noindex, follow) and its canonical points to the closest made page, so no thin twins reach the index.
 // A typed value that gets visits becomes a made page in the weekly run (promote.js), and this page then forwards to it.
 function typedPage(spec, tpl, all) {
+  const A = apiOf(spec);
   const dom = new JSDOM(tpl), d = dom.window.document, $ = q => d.querySelector(q), base = `/tools/${spec.slug}/`;
   $('main').removeAttribute('data-made');
   [...d.querySelectorAll('main > section')].filter(s => s.id !== 'tool' && !/Sources/.test(s.querySelector('h2') && s.querySelector('h2').textContent)).forEach(s => s.remove());
@@ -88,32 +98,41 @@ function typedPage(spec, tpl, all) {
   const src = [...d.querySelectorAll('main > section')].find(s => /Sources/.test(s.textContent.slice(0, 20)));
   if (src) [...src.querySelectorAll('li')].forEach(li => { if (!/RBI|rupee/i.test(li.textContent)) li.remove(); });
   $('meta[name=description]').insertAdjacentHTML('afterend', '<meta name="robots" content="noindex, follow">');
-  $('header.wrap h1').textContent = spec.name; $('header.wrap .lede').textContent = 'Type a pay and see it by the hour, day, week, month and year.';
-  const made = all.map(v => [v.a, v.cur, v.per]);
-  const js = L.client() + `;(function(){var B=${JSON.stringify(base)},M=${JSON.stringify(made)},v=MBW.parse(location.pathname.split('/').pop());
+  $('header.wrap h1').textContent = spec.name; $('header.wrap .lede').textContent = spec.typedLede || 'Type a pay and see it by the hour, day, week, month and year.';
+  const made = all;
+  const js = A.client() + `;(function(){var B=${JSON.stringify(base)},M=${JSON.stringify(made)},v=MBW.parse(location.pathname.split('/').pop());
 if(!v){location.replace(B.slice(0,-1));return}var k=MBW.slug(v);
-if(M.some(function(x){return MBW.slug({a:x[0],cur:x[1],per:x[2]})===k})){location.replace(B+k);return}
-var w=MBW.words(v),u=location.origin+location.pathname,same=M.filter(function(x){return x[1]===v.cur&&x[2]===v.per}),pool=same.length?same:M;
-pool=pool.slice().sort(function(x,y){return Math.abs(Math.log(x[0]/v.a))-Math.abs(Math.log(y[0]/v.a))});
-var near=MBW.slug({a:pool[0][0],cur:pool[0][1],per:pool[0][2]});
+if(M.some(function(x){return MBW.slug(x)===k})){location.replace(B+k);return}
+var w=MBW.words(v),u=location.origin+location.pathname,num=Object.keys(v).filter(function(q){return typeof v[q]==='number'});
+var same=M.filter(function(x){return Object.keys(v).every(function(q){return typeof v[q]==='number'||x[q]===v[q]})}),pool=(same.length?same:M).slice();
+var d=function(x){return num.reduce(function(s,q){return s+Math.abs(Math.log(x[q]/v[q]))},0)};pool.sort(function(x,y){return d(x)-d(y)});
 document.title=w.title;function set(q,a,val){var e=document.querySelector(q);if(e)e.setAttribute(a,val)}
-set('meta[name=description]','content',w.desc);set('meta[property="og:title"]','content',w.title);set('meta[property="og:description"]','content',w.desc);set('meta[property="og:url"]','content',u);set('link[rel=canonical]','href',location.origin+B+near);
-history.replaceState(null,'',location.pathname+'#'+new URLSearchParams({a:v.a,cur:v.cur,per:v.per}).toString());
+set('meta[name=description]','content',w.desc);set('meta[property="og:title"]','content',w.title);set('meta[property="og:description"]','content',w.desc);set('meta[property="og:url"]','content',u);set('link[rel=canonical]','href',location.origin+B+MBW.slug(pool[0]));
+history.replaceState(null,'',location.pathname+'#'+new URLSearchParams(${spec.api ? 'MBW.inputs(v)' : '{a:v.a,cur:v.cur,per:v.per}'}).toString());
 document.addEventListener('DOMContentLoaded',function(){document.querySelector('header.wrap h1').textContent=w.h1;document.querySelector('header.wrap .lede').textContent=w.lede;
 var c=document.querySelector('.crumb');if(c)c.insertAdjacentHTML('beforeend',' / '+w.chip.replace(/</g,''));
 var l=document.querySelector('script[type="application/ld+json"]');if(l)l.textContent=JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name:w.h1,description:w.desc,url:u,isPartOf:{'@type':'WebApplication',name:${JSON.stringify(spec.name)},url:location.origin+B.slice(0,-1)}});
-document.getElementById('near').innerHTML=pool.slice(0,6).map(function(x){var o={a:x[0],cur:x[1],per:x[2]};return '<li><a href="'+B+MBW.slug(o)+'">'+MBW.label(o)+'</a></li>'}).join('')})})();`;
+document.getElementById('near').innerHTML=pool.slice(0,6).map(function(x){return '<li><a href="'+B+MBW.slug(x)+'">'+MBW.label(x)+'</a></li>'}).join('')})})();`;
   const sc = d.createElement('script'); sc.textContent = js; d.head.appendChild(sc); // after canonical and share tags, before the tool's own scripts
-  d.title = spec.name + ': any amount you type';
-  for (const [q, a] of [['meta[name=description]', 'content'], ['meta[property="og:description"]', 'content']]) $(q).setAttribute(a, 'Type any pay, by the hour, day, week, month or year, and see all the others, in dollars, euro, pounds, dirham or rupees.');
+  d.title = spec.typedTitle || spec.name + ': any amount you type';
+  for (const [q, a] of [['meta[name=description]', 'content'], ['meta[property="og:description"]', 'content']]) $(q).setAttribute(a, spec.typedDesc || 'Type any pay, by the hour, day, week, month or year, and see all the others, in dollars, euro, pounds, dirham or rupees.');
   $('meta[property="og:title"]').setAttribute('content', d.title);
   const html = '<!doctype html>\n' + d.documentElement.outerHTML + '\n'; dom.window.close(); return html;
+}
+
+// a tool with no answer yet: its own page becomes the frame (same head, form, scripts), with the crumb pointing to the tool
+function fromToolPage(spec) {
+  const dom = new JSDOM(fs.readFileSync(`${PUB}/tools/${spec.slug}/index.html`, 'utf8')), d = dom.window.document;
+  d.querySelector('.crumb').innerHTML = `<a href="/tools">All tools</a> / <a href="/tools/${spec.slug}">${esc(spec.name)}</a>`;
+  [...d.querySelectorAll('main > section')].filter(s => s.id !== 'tool' && !/Sources/.test((s.querySelector('h2') || {}).textContent || '')).forEach(s => s.remove());
+  const html = '<!doctype html>\n' + d.documentElement.outerHTML; dom.window.close(); return html;
 }
 
 async function main() {
   const slug = process.argv[2], day = (process.argv.indexOf('--day') > 0 && process.argv[process.argv.indexOf('--day') + 1]) || new Date().toISOString().slice(0, 10);
   const spec = require(`./specs/${slug}.js`);
-  const tpl = fs.readFileSync(`${PUB}/tools/${slug}/${L.slug(spec.have[spec.have.length > 3 ? 3 : 0])}.html`, 'utf8');
+  const A = apiOf(spec);
+  const tpl = spec.have.length ? fs.readFileSync(`${PUB}/tools/${slug}/${A.slug(spec.have[spec.have.length > 3 ? 3 : 0])}.html`, 'utf8') : fromToolPage(spec);
   const all = spec.values.concat(spec.have), pages = [];
   for (const v of spec.values) { pages.push(await page(v, all, spec, tpl, day)); process.stdout.write('.'); }
   console.log('\n' + pages.length + ' pages drawn');

@@ -32,7 +32,7 @@
   ],
   "rewrites": [
     {
-      "source": "/tools/:tool(pay-per-hour-month-year)/v/:value([a-z0-9-]{3,60})",
+      "source": "/tools/:tool(car-loan-emi|home-loan-emi|inflation-calculator|lumpsum-calculator|pay-per-hour-month-year|personal-loan-emi|sip-calculator)/v/:value([a-z0-9-]{3,60})",
       "destination": "/tools/:tool/v"
     },
     {
