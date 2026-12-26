@@ -108,6 +108,49 @@
       "page": "rage-coffee",
       "day": "2026-12-27",
       "ad": false
+    },
+    {
+      "id": "beardo-beardo10",
+      "countries": [
+        "IN"
+      ],
+      "topics": [
+        "grooming",
+        "gifts"
+      ],
+      "brand": "Beardo",
+      "what": "Beard oils, perfumes and grooming kits for men.",
+      "deal": "10% off",
+      "code": "BEARDO10",
+      "site": "beardo.in",
+      "link": "https://beardo.in/discount/BEARDO10",
+      "tested": "Tried in the shop's cart on 27 December 2026: ₹999 went down to ₹899.10.",
+      "note": "Not my code, the shop gives it to everyone. I earn nothing from it.",
+      "page": "beardo",
+      "day": "2026-12-27",
+      "ad": false
+    },
+    {
+      "id": "boat-welcome5",
+      "countries": [
+        "IN"
+      ],
+      "topics": [
+        "electronics",
+        "music",
+        "gifts"
+      ],
+      "brand": "boAt",
+      "what": "Earphones, headphones, speakers and smartwatches.",
+      "deal": "5% off",
+      "code": "WELCOME5",
+      "site": "www.boat-lifestyle.com",
+      "link": "https://www.boat-lifestyle.com/discount/WELCOME5",
+      "tested": "Tried in the shop's cart on 27 December 2026: ₹2,299 went down to ₹2,184.05.",
+      "note": "Not my code, the shop gives it to everyone. I earn nothing from it.",
+      "page": "boat",
+      "day": "2026-12-27",
+      "ad": false
     }
   ]
 }

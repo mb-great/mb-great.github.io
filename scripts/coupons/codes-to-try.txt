@@ -1,7 +1,6 @@
 # shop code [code ...]: codes seen on coupon sites, not yet tried. Run: node scripts/coupons/try-code.mjs --list this-file
 xyxxcrew.com GBXYXX10 GBXYXX15 FREESHIPBOXER
 bummer.in BUM10 GRAB20
-beardo.in BEARDO10 BD100
 wellbeingnutrition.com NEW10 STAY5 NEW5
 foxtale.in FOX10 FIRSTORDER FIRSTALE GLOW20
 superbottoms.com NEW10 SAVE15 MOMMADE GRAB20
@@ -9,4 +8,3 @@ mcaffeine.com NEW20 MCCART10 BODY10
 themancompany.com GET10 BROWSE20 CART10
 ragecoffee.com RAGING100 INRAGE
 sleepyowl.co AYUSH20
-boat-lifestyle.com BOATHEAD WELCOME5 BOAT6
