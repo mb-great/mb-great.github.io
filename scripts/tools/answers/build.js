@@ -59,7 +59,7 @@ async function page(v, all, spec, tpl, day) {
     const k = e.getAttribute('name'); if (!(k in inp)) continue;
     if (e.tagName === 'SELECT') for (const o of e.options) o.toggleAttribute('selected', o.value === String(inp[k])); else e.setAttribute('value', String(inp[k]));
   }
-  $('#out').innerHTML = out;
+  $('#out').innerHTML = out; $('main').setAttribute('data-made', 'list'); // made from a list of values, see scripts/tools/answers
   // what the hand-written page said about its own value goes; the made sections come in its place
   [...d.querySelectorAll('main > section')].filter(s => s.id !== 'tool' && !/Sources/.test(s.querySelector('h2') && s.querySelector('h2').textContent)).forEach(s => s.remove());
   const S = sections(v, all, spec);

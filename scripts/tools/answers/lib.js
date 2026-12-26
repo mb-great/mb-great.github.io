@@ -21,7 +21,7 @@ exports.words = v => {
   const desc = nice(v) + ' ' + p[1] + ' is ' + a1 + ' and ' + a2 + ' before tax, ' + how + '.' + rupees;
   const h1 = nice(v) + ' ' + p[1] + ' in ' + { h: 'a month and a year', d: 'a month and a year', w: 'a month and a year', m: 'an hour and a year', y: 'a month and an hour' }[v.per];
   const lede = a1 + ' and ' + a2 + ' before tax, ' + how + '.' + (f ? ' In rupees about ' + exports.inr(s.m * r) + ' a month at ₹' + r + '.' : '');
-  return { title, desc: desc.length > 180 ? desc.slice(0, desc.lastIndexOf('.', 179) + 1) : desc, h1, lede, chip: exports.label(v) };
+  return { kw: nice(v) + ' ' + p[1], title, desc: desc.length > 180 ? desc.slice(0, desc.lastIndexOf('.', 179) + 1) : desc, h1, lede, chip: exports.label(v) };
 };
 // values close to this one: same money and time first, then the same money
 exports.near = (v, all, n) => { const k = exports.slug(v); return all.filter(x => exports.slug(x) !== k).map(x => [x, (x.cur === v.cur ? 0 : 2) + (x.per === v.per ? 0 : 1) + Math.abs(Math.log(x.a * (CUR[x.cur][2])) - Math.log(v.a * CUR[v.cur][2])) / 5]).sort((a, b) => a[1] - b[1]).slice(0, n).map(x => x[0]); };

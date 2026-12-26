@@ -43,7 +43,11 @@ module.exports = function (spec, pages, day) {
   let P = rd(`tools/${spec.slug}/index.html`);
   P = P.replace(/(<h2>Rates that people ask for<\/h2><ul class="vals">)([\s\S]*?)(<\/ul>)/, (_, a, b, c) => { const k = new Set([...b.matchAll(/href="([^"]+)"/g)].map(x => x[1])); return a + b + add.filter(x => !k.has(x.p)).map(x => `<li><a href="${x.p}">${esc(pages.find(q => base + q.sl === x.p).W.chip)}</a></li>`).join('') + c; });
   wr(`tools/${spec.slug}/index.html`, P);
-  // 6. the pages that changed get a new mark and day in the list
+  // 6. the focus phrase of each made page, for the search-tag check (scripts/tools/test/seo-tags.test.js); phrases already there stay as they are
+  const KF = path.join(ROOT, 'data/keywords.json'), KW = fs.existsSync(KF) ? JSON.parse(fs.readFileSync(KF, 'utf8')) : {};
+  pages.forEach(p => { if (!KW[base + p.sl]) KW[base + p.sl] = p.W.kw; });
+  fs.writeFileSync(KF, JSON.stringify(KW, null, 1) + '\n');
+  // 7. the pages that changed get a new mark and day in the list
   for (const [p, f] of [['/tools/answers', 'tools/answers.html'], ['/tools', 'tools/index.html'], ['/tools/' + spec.slug, `tools/${spec.slug}/index.html`]]) { const x = T.pages.find(y => y.p === p); if (x) { x.h = hash(rd(f), 12); x.d = day; } }
   // same layout as the release writes: one page a line
   const head = Object.entries(T).filter(([k]) => k !== 'pages').map(([k, v]) => JSON.stringify(k) + ': ' + JSON.stringify(v)).join(', ');
