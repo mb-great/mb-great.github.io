@@ -24,6 +24,8 @@ exports.values = [
   ...V('inr', 'm', [10000, 15000, 20000, 25000, 30000, 50000]),
   ...V('inr', 'y', [300000, 500000, 1000000]),
 ];
+// typed values that got visits, added by promote.js
+try { exports.values.push(...require('./pay-per-hour-month-year.promoted.json')); } catch (e) { /* none yet */ }
 exports.name = 'Pay per hour, month and year';
 exports.inputs = v => ({ a: v.a, cur: v.cur, per: v.per });
 // two pages may share at most this much of their text (runs of five words); above it they read as one page twice

@@ -76,6 +76,40 @@ async function page(v, all, spec, tpl, day) {
   return { v, sl, W, html, text: html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') };
 }
 
+// The page for any typed value: /tools/<tool>/v/<value> is sent this one file (vercel.json), which reads the address,
+// writes its own title, description, heading and page data, and hands the value to the tool. Search engines are told
+// not to list it (noindex, follow) and its canonical points to the closest made page, so no thin twins reach the index.
+// A typed value that gets visits becomes a made page in the weekly run (promote.js), and this page then forwards to it.
+function typedPage(spec, tpl, all) {
+  const dom = new JSDOM(tpl), d = dom.window.document, $ = q => d.querySelector(q), base = `/tools/${spec.slug}/`;
+  $('main').removeAttribute('data-made');
+  [...d.querySelectorAll('main > section')].filter(s => s.id !== 'tool' && !/Sources/.test(s.querySelector('h2') && s.querySelector('h2').textContent)).forEach(s => s.remove());
+  $('#tool').insertAdjacentHTML('afterend', '<section class="wrap"><h2>Close to this one</h2><ul class="vals" id="near"></ul></section>');
+  const src = [...d.querySelectorAll('main > section')].find(s => /Sources/.test(s.textContent.slice(0, 20)));
+  if (src) [...src.querySelectorAll('li')].forEach(li => { if (!/RBI|rupee/i.test(li.textContent)) li.remove(); });
+  $('meta[name=description]').insertAdjacentHTML('afterend', '<meta name="robots" content="noindex, follow">');
+  $('header.wrap h1').textContent = spec.name; $('header.wrap .lede').textContent = 'Type a pay and see it by the hour, day, week, month and year.';
+  const made = all.map(v => [v.a, v.cur, v.per]);
+  const js = L.client() + `;(function(){var B=${JSON.stringify(base)},M=${JSON.stringify(made)},v=MBW.parse(location.pathname.split('/').pop());
+if(!v){location.replace(B.slice(0,-1));return}var k=MBW.slug(v);
+if(M.some(function(x){return MBW.slug({a:x[0],cur:x[1],per:x[2]})===k})){location.replace(B+k);return}
+var w=MBW.words(v),u=location.origin+location.pathname,same=M.filter(function(x){return x[1]===v.cur&&x[2]===v.per}),pool=same.length?same:M;
+pool=pool.slice().sort(function(x,y){return Math.abs(Math.log(x[0]/v.a))-Math.abs(Math.log(y[0]/v.a))});
+var near=MBW.slug({a:pool[0][0],cur:pool[0][1],per:pool[0][2]});
+document.title=w.title;function set(q,a,val){var e=document.querySelector(q);if(e)e.setAttribute(a,val)}
+set('meta[name=description]','content',w.desc);set('meta[property="og:title"]','content',w.title);set('meta[property="og:description"]','content',w.desc);set('meta[property="og:url"]','content',u);set('link[rel=canonical]','href',location.origin+B+near);
+history.replaceState(null,'',location.pathname+'#'+new URLSearchParams({a:v.a,cur:v.cur,per:v.per}).toString());
+document.addEventListener('DOMContentLoaded',function(){document.querySelector('header.wrap h1').textContent=w.h1;document.querySelector('header.wrap .lede').textContent=w.lede;
+var c=document.querySelector('.crumb');if(c)c.insertAdjacentHTML('beforeend',' / '+w.chip.replace(/</g,''));
+var l=document.querySelector('script[type="application/ld+json"]');if(l)l.textContent=JSON.stringify({'@context':'https://schema.org','@type':'WebPage',name:w.h1,description:w.desc,url:u,isPartOf:{'@type':'WebApplication',name:${JSON.stringify(spec.name)},url:location.origin+B.slice(0,-1)}});
+document.getElementById('near').innerHTML=pool.slice(0,6).map(function(x){var o={a:x[0],cur:x[1],per:x[2]};return '<li><a href="'+B+MBW.slug(o)+'">'+MBW.label(o)+'</a></li>'}).join('')})})();`;
+  const sc = d.createElement('script'); sc.textContent = js; d.head.appendChild(sc); // after canonical and share tags, before the tool's own scripts
+  d.title = spec.name + ': any amount you type';
+  for (const [q, a] of [['meta[name=description]', 'content'], ['meta[property="og:description"]', 'content']]) $(q).setAttribute(a, 'Type any pay, by the hour, day, week, month or year, and see all the others, in dollars, euro, pounds, dirham or rupees.');
+  $('meta[property="og:title"]').setAttribute('content', d.title);
+  const html = '<!doctype html>\n' + d.documentElement.outerHTML + '\n'; dom.window.close(); return html;
+}
+
 async function main() {
   const slug = process.argv[2], day = (process.argv.indexOf('--day') > 0 && process.argv[process.argv.indexOf('--day') + 1]) || new Date().toISOString().slice(0, 10);
   const spec = require(`./specs/${slug}.js`);
@@ -90,6 +124,7 @@ async function main() {
   if (worst[0] > spec.maxAlike) throw new Error('two pages are too alike: ' + worst.join(' '));
   for (const p of pages) { if (/undefined|\bNaN\b|\[object|Infinity/.test(p.text)) throw new Error('bad value on ' + p.sl); if (L.badWords(p.text)) throw new Error('word or mark on ' + p.sl); }
   for (const p of pages) fs.writeFileSync(`${PUB}/tools/${slug}/${p.sl}.html`, p.html);
+  if (spec.parse !== false) fs.writeFileSync(`${PUB}/tools/${slug}/v.html`, typedPage(spec, tpl, all));
   require('./hub.js')(spec, pages, day);
 }
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,54 @@
+// Any value a visitor types gets a page at /tools/<tool>/v/<value>, drawn in the browser, kept out of the search index
+// until it gets visits (then the weekly run makes it a real page, see promote.js).
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), vm = require('vm');
+const ROOT = path.join(__dirname, '../../..');
+const L = require('../answers/lib.js'), pay = require('../answers/specs/pay-per-hour-month-year.js');
+
+test('an address is read back into the value it came from', () => {
+  for (const v of pay.values.concat(pay.have)) assert.deepStrictEqual(L.parse(L.slug(v)), v);
+  assert.deepStrictEqual(L.parse('37-dollars-an-hour'), { a: 37, cur: 'usd', per: 'h' });
+  assert.strictEqual(L.parse('37-dollars'), null);
+  assert.strictEqual(L.parse('0-dollars-an-hour'), null);
+  assert.strictEqual(L.parse('999999999-dollars-an-hour'), null);
+  assert.strictEqual(L.parse('<script>-dollars-an-hour'), null);
+});
+
+test('the browser writes the same words as the build', () => {
+  const src = L.client(), box = {}; vm.runInNewContext(src + ';box.W=MBW;', { box });
+  for (const s of ['37-dollars-an-hour', '15-euro-an-hour', '500-rupees-a-day', '2500-aed-a-month', '72000-pounds-a-year']) {
+    const v = L.parse(s), a = L.words(v), b = box.W.words(box.W.parse(s));
+    assert.strictEqual(JSON.stringify(b), JSON.stringify(a), s); // objects from the sandbox have another prototype
+  }
+});
+
+test('the nearest made page is the canonical of a typed value', () => {
+  const all = pay.values.concat(pay.have), n = L.nearestPage({ a: 37, cur: 'usd', per: 'h' }, all);
+  assert.strictEqual(L.slug(n), '35-dollars-an-hour');
+  assert.strictEqual(L.slug(L.nearestPage({ a: 15, cur: 'eur', per: 'h' }, all)), '15-euro-an-hour');
+});
+
+test('the typed-value page is hidden from search and the rewrite touches only /v/ addresses', () => {
+  const v = fs.readFileSync(path.join(ROOT, 'public/tools/pay-per-hour-month-year/v.html'), 'utf8');
+  assert.match(v, /<meta name="robots" content="noindex, follow">/);
+  assert.match(v, /<script>[^<]*MBW/); // reads the address before the tool starts
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  const r = cfg.rewrites.filter(x => /\/v\//.test(x.source));
+  assert.strictEqual(r.length, 1);
+  assert.match(r[0].source, /^\/tools\/:tool\(pay-per-hour-month-year\)\/v\/:value/);
+  assert.strictEqual(r[0].destination, '/tools/:tool/v');
+  const tools = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tools.json'), 'utf8')).pages;
+  assert.ok(!tools.some(x => /\/v$/.test(x.p)), 'the typed-value page is not in the sitemap list');
+});
+
+test('typed values with enough visitors are picked to become made pages, others wait', () => {
+  const P = require('../answers/promote.js');
+  const stats = { paths: [
+    { key: '/tools/pay-per-hour-month-year/v/37-dollars-an-hour', views: 9, visitors: 5 },
+    { key: '/tools/pay-per-hour-month-year/v/41-dollars-an-hour', views: 2, visitors: 1 },
+    { key: '/tools/pay-per-hour-month-year/v/15-euro-an-hour', views: 7, visitors: 4 },
+    { key: '/tools/pay-per-hour-month-year/v/bad<value', views: 50, visitors: 50 },
+    { key: '/tools/other-tool/v/37-dollars-an-hour', views: 9, visitors: 9 },
+  ] };
+  const got = P.pick(stats, pay, 3);
+  assert.deepStrictEqual(got.map(L.slug), ['37-dollars-an-hour']); // 15 euro is made already, 41 has one visitor, bad value is not a value
+});
