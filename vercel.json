@@ -32,7 +32,7 @@
   ],
   "rewrites": [
     {
-      "source": "/tools/:tool(attendance-75|car-loan-emi|cbm-container-calculator|chargeable-weight-optimizer|freelance-rate-calculator|gst-round-total|home-loan-emi|inflation-calculator|lumpsum-calculator|pay-per-hour-month-year|personal-loan-emi|print-size-dpi-checker|razorpay-fee-calculator|sip-calculator|usd-invoice-fee-calculator)/v/:value([a-z0-9-]{3,60})",
+      "source": "/tools/:tool(attendance-75|car-loan-emi|cbm-container-calculator|discount-break-even|chargeable-weight-optimizer|freelance-rate-calculator|gst-round-total|home-loan-emi|inflation-calculator|lumpsum-calculator|pay-per-hour-month-year|personal-loan-emi|print-size-dpi-checker|razorpay-fee-calculator|sip-calculator|usd-invoice-fee-calculator|video-size-bitrate)/v/:value([a-z0-9-]{3,60})",
       "destination": "/tools/:tool/v"
     },
     {
