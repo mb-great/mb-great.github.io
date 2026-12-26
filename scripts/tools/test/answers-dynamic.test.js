@@ -147,3 +147,19 @@ test('CGPA answers: pages read back from their addresses, and the sum is the too
   assert.strictEqual(A.run({ a: 8, g: 9, left: 2, done: 6 }).ok, false); // it would take 12 out of 10
   assert.strictEqual(A.parse('cgpa-8-to-7-in-2-semesters-after-6'), null); // going down is no target
 });
+
+test('every made answer page opens with its own numbers in the form, text areas included', () => {
+  const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '../answers/specs'), bad = [];
+  for (const f of fs.readdirSync(dir).filter(f => !f.startsWith('_'))) {
+    const spec = require(path.join(dir, f)); if (!spec.values || !spec.api || !spec.inputs) continue;
+    for (const v of spec.values) {
+      const file = path.join(__dirname, '../../../public/tools', spec.slug, spec.api.slug(v) + '.html'); if (!fs.existsSync(file)) continue;
+      const h = fs.readFileSync(file, 'utf8'), inp = spec.inputs(v);
+      for (const [k, want] of Object.entries(inp)) {
+        const t = new RegExp('<textarea[^>]*name="' + k + '"[^>]*>([^<]*)</textarea>').exec(h);
+        if (t) { const got = t[1].replace(/&amp;/g, '&').replace(/&lt;/g, '<'); if (got !== String(want)) bad.push(spec.api.slug(v) + ' ' + k + ': ' + JSON.stringify(got)); }
+      }
+    }
+  }
+  assert.deepStrictEqual(bad, []);
+});
