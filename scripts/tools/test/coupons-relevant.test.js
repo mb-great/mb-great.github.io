@@ -17,8 +17,9 @@ test('the interest list stays small and holds only topic words', () => {
   assert.deepStrictEqual(C.bump({}, ['Fitness', 'x@y.com', '12345678', 'a b'], 2), { fitness: 2 });
 });
 
-test('shop links say sponsored and nofollow, and every ticket carries an ad note', () => {
-  assert.match(src, /rel = "sponsored nofollow noopener"/);
+test('shop links say sponsored and nofollow (nofollow alone for a code nobody earns from), and every ticket carries a note', () => {
+  assert.match(src, /rel = o\.ad === false \? "nofollow noopener" : "sponsored nofollow noopener"/);
+  assert.match(src, /Not an ad: the shop gives this code to everyone/);
   assert.match(src, /mbc-note/);
   assert.match(src, /I may earn/);
 });
@@ -31,4 +32,18 @@ test('tool pages hold at most one offer box, a small one, that rests after a few
     assert.ok(boxes.length <= 1, f + ' has ' + boxes.length + ' offer boxes');
     for (const b of boxes) { assert.match(b, /data-size="small"/, f); assert.match(b, /data-rest="\d"/, f); }
   }
+});
+
+test('every offer says whether it is an ad, has its own page, and a code nobody earns from never says ad', () => {
+  const fs = require('fs'), path = require('path'), root = path.join(__dirname, '../../..');
+  const { offers } = JSON.parse(fs.readFileSync(path.join(root, 'public/coupons.json'), 'utf8'));
+  for (const o of offers) {
+    assert.strictEqual(typeof o.ad, 'boolean', o.id);
+    assert.ok(fs.existsSync(path.join(root, 'site/coupons', o.page + '.html')), 'page for ' + o.id);
+    assert.match(o.day, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(o.tested, /^(Tested|Tried) .*\d{4}/, o.id + ' says when it was tried');
+    const page = fs.readFileSync(path.join(root, 'site/coupons', o.page + '.html'), 'utf8');
+    if (!o.ad) { assert.match(o.note, /earn nothing/); assert.doesNotMatch(page, /sponsored|This is an ad/, o.page); }
+  }
+  assert.strictEqual(new Set(offers.map(o => o.code + o.site)).size, offers.length);
 });
