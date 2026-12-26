@@ -9,7 +9,7 @@
  *   data-topic="fitness"   only offers whose topics include this word
  *   data-limit="2"         at most this many tickets
  *   data-offer="id"        this one offer, in every country (for a page about that shop)
- *   data-mode="page"       full page: country picker, a list of the codes, a line when nothing fits
+ *   data-mode="page"       full page: search box, country picker, a list of the codes, a line when nothing fits
  *   data-size="small"      one quiet row, for the end of an article or a tool
  *   data-rest="3"          show it on three page views, then leave this visitor alone for a week
  * Options on the script tag (optional):
@@ -18,6 +18,9 @@
  * The visitor's country comes from, in order: ?country=XX in the address, a choice made in the picker,
  * data-country, the device time zone, the browser language. Nothing is sent anywhere to find it.
  * Where the counter ginti runs on the page, it hears which ticket was seen, copied and opened. Not by whom.
+ * On the full page it also hears what was searched: the words (cleaned, at most 40 letters), whether a code was found
+ * and the country the browser picked, as one event "cs:hit|none:CC:words". Not who searched. Nothing that looks like
+ * an email or a phone number is sent. scripts/coupons/top-searches.mjs reads them back.
  */
 (function () {
   "use strict";
@@ -98,6 +101,7 @@
     ".mbc-all button[aria-current=true]{border-color:var(--mbc-text);box-shadow:inset 4px 0 var(--mbc-hot)}",
     ".mbc-bar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:16px 0 0;color:var(--mbc-soft)}.mbc-bar label{display:contents;font:inherit;color:inherit}.mbc-bar select{width:auto;min-height:46px;padding:0 10px;border:1px solid var(--mbc-line);border-radius:2px;background:#fff;color:var(--mbc-text);font:inherit;font-size:16px}",
     ".mbc-none{font-size:18px}",
+    ".mbc-find{margin:0 0 16px}.mbc-find input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--mbc-line);border-radius:2px;background:#fff;color:#171614;font:inherit;font-size:17px}.mbc .mbc-hint{margin-top:6px;color:var(--mbc-soft)}",
     // side by side as soon as the box, not the screen, is wide enough
     "@container (min-width:620px){.mbc-roll{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}.mbc-card{grid-template-columns:172px minmax(0,1fr)}.mbc-off b{font-size:60px}.mbc-off span{font-size:24px}.mbc-say{padding:26px 28px 26px 30px}.mbc .mbc-name{font-size:28px}}",
     // the quiet row
@@ -184,20 +188,57 @@
     var now = Date.now(); if (s.t && now - s.t > WEEK) s = {}; if ((s.n || 0) >= n) return true;
     try { localStorage.setItem(SEEN, JSON.stringify({ n: (s.n || 0) + 1, t: now })); } catch (e) {} return false;
   }
+  /* ---------- search, full page only ---------- */
+  // what people search shows which shops to add next. Only the cleaned words go out, never anything that looks like a person
+  function words(q) {
+    var s = String(q || "").normalize("NFKC").toLowerCase();
+    if (/@/.test(s) || /\d{5,}/.test(s.replace(/[\s.-]/g, ""))) return "";
+    s = s.replace(/[^a-z0-9 .-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 40).trim();
+    return s.length >= 2 ? s : "";
+  }
+  function matches(o, q) {
+    var t = String(q || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").split(" ").filter(Boolean); if (!t.length) return true;
+    var hay = [o.brand, o.what, o.code, o.site, (o.topics || []).join(" "), o.deal].join(" ").toLowerCase();
+    return t.every(function (x) { return hay.indexOf(x) >= 0; });
+  }
+  function logSearch(box) {
+    var term = words(box.__mbcQuery); if (!term) return; box.__mbcLogged = box.__mbcLogged || {};
+    var cc = code2(box.__mbcCC) || (box.__mbcCC === "ALL" ? "ALL" : "XX"), name = "cs:" + (box.__mbcLast ? "hit" : "none") + ":" + cc + ":" + term;
+    if (box.__mbcLogged[name]) return; box.__mbcLogged[name] = 1;
+    wait.push({ k: "event", n: name, v: box.__mbcLast || 0 }); if (!flush()) { var n = 0, t = setInterval(function () { if (flush() || ++n > 20) clearInterval(t); }, 500); }
+  }
+  function finder(box, all) {
+    if (box.__mbcFind) return box.__mbcFind;
+    var f = el("form", "mbc-find"), lab = el("label", "mbc-sr", "Search the coupons"), inp = el("input"), t = 0;
+    f.setAttribute("role", "search"); f.action = location.pathname; f.method = "get";
+    inp.type = "search"; inp.name = "q"; inp.id = "mbc-q"; lab.htmlFor = "mbc-q"; inp.maxLength = 60; inp.autocomplete = "off"; inp.placeholder = "Search a shop or a thing, like whey or tees";
+    f.appendChild(lab); f.appendChild(inp); f.appendChild(el("p", "mbc-fine mbc-hint", "Searches are counted without who searched, so I know which shops to add."));
+    if (box.__mbcQuery) { inp.value = box.__mbcQuery; setTimeout(function () { logSearch(box); }, 0); }
+    function keep() { var q = inp.value.trim(); try { history.replaceState(null, "", q ? location.pathname + "?q=" + encodeURIComponent(q) : location.pathname); } catch (e) {} }
+    inp.addEventListener("input", function () { var a = inp.selectionStart, b = inp.selectionEnd; box.__mbcQuery = inp.value; render(box, all); inp.focus(); try { inp.setSelectionRange(a, b); } catch (e) {} clearTimeout(t); t = setTimeout(function () { keep(); logSearch(box); }, 1500); });
+    f.addEventListener("submit", function (e) { e.preventDefault(); clearTimeout(t); keep(); logSearch(box); });
+    inp.addEventListener("blur", function () { if (t) { clearTimeout(t); t = 0; keep(); logSearch(box); } });
+    box.__mbcFind = f; return f;
+  }
+
   function render(box, all) {
     var mode = box.getAttribute("data-mode"), topic = (box.getAttribute("data-topic") || "").toLowerCase(), limit = +box.getAttribute("data-limit") || 0, small = box.getAttribute("data-size") === "small";
     var only = box.getAttribute("data-offer"), country = only ? "ALL" : box.__mbcCountry || guess(), pool = all.filter(function (o) { return only ? o.id === only : !topic || (o.topics || []).indexOf(topic) >= 0; });
+    if (mode === "page" && box.__mbcQuery == null) box.__mbcQuery = (new URLSearchParams(location.search).get("q") || "").slice(0, 60);
+    var q = mode === "page" ? box.__mbcQuery || "" : ""; if (q.trim()) pool = pool.filter(function (o) { return matches(o, q); });
     var list = country === "ALL" ? pool.slice() : pool.filter(function (o) { return fits(o, country); }); if (limit) list = list.slice(0, limit);
+    box.__mbcLast = list.length; box.__mbcCC = country;
     if (only && !list.length) return null; // the words on the page stay as they are
     if (mode !== "page" && (!list.length || rested(box))) { box.hidden = true; return null; }
     box.textContent = ""; box.hidden = false; box.classList.add("mbc"); box.classList.toggle("mbc-small", small);
+    if (mode === "page") box.appendChild(finder(box, all));
     if (mode === "page") {
       var have = {}; pool.forEach(function (o) { o.countries.forEach(function (c) { if (c !== "ALL") have[c] = 1; }); });
       var bar = el("div", "mbc-bar"), lab = el("label"), sel = el("select"), opts = Object.keys(have).sort(); lab.appendChild(el("span", "", "Codes for")); if (country && country !== "ALL" && opts.indexOf(country) < 0) opts.unshift(country); opts.push("ALL");
       opts.forEach(function (c) { var op = el("option", "", c === "ALL" ? "all countries" : nameOf(c)); op.value = c; if (c === (country || "ALL")) op.selected = true; sel.appendChild(op); });
       sel.addEventListener("change", function () { try { localStorage.setItem(KEY, sel.value); } catch (e) {} box.__mbcCountry = sel.value; render(box, all); var s = box.querySelector("select"); if (s) s.focus(); });
       lab.appendChild(sel); bar.appendChild(lab);
-      if (!list.length) { box.appendChild(bar); box.insertBefore(el("p", "mbc-none", "No code for " + (country ? nameOf(country) : "your country") + " yet. Pick another country to see what is there."), bar); return null; }
+      if (!list.length) { box.appendChild(el("p", "mbc-none", q.trim() ? "No code for \u201c" + q.trim() + "\u201d" + (country && country !== "ALL" ? " in " + nameOf(country) : "") + " yet. Searches like this tell me which shop to add next." : "No code for " + (country ? nameOf(country) : "your country") + " yet. Pick another country to see what is there.")); box.appendChild(bar); return null; }
     }
     var r = roller(box, list, mode === "page" || only ? "h2" : "h3");
     if (mode === "page" && list.length > 1) {
