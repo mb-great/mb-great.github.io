@@ -101,3 +101,9 @@ test('parcel answers: every made page reads back from its own address, and the s
   assert.strictEqual(P({ kind: 'cbm', fill: 85 }).cbm({ l: 60, w: 40, h: 40 }), 0.096);
   assert.strictEqual(P({ kind: 'cbm', fill: 85 }).fit({ l: 60, w: 40, h: 40 }, 33.2), 293); // 33.2 x 0.85 / 0.096 = 293.9
 });
+
+test('answers of a one-file tool keep typed numbers under their own address, so one answer never opens with another one\'s numbers', () => {
+  const fs = require('fs'), path = require('path'), T = require('../../../data/tools.json'), pub = path.join(__dirname, '../../../public/tools');
+  const bad = T.pages.filter(x => x.k === 'answer').filter(x => { const h = fs.readFileSync(path.join(pub, x.f), 'utf8'); return /TK\.boot\(\{slug:/.test(h); }).map(x => x.p);
+  assert.deepStrictEqual(bad, []);
+});
