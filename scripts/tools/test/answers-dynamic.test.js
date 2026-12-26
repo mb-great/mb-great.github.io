@@ -116,3 +116,9 @@ test('attendance and GST answers: every made page reads back from its own addres
   assert.strictEqual(G.gst(1180, 18, true).base, 1000);
   assert.strictEqual(G.gst(999, 18, false).total, 1179); // 1,178.82 rounded to the rupee, as the tool's bill does
 });
+
+test('answers of a one-file tool keep typed numbers under their own address, so one answer never opens with another one\'s numbers', () => {
+  const fs = require('fs'), path = require('path'), T = require('../../../data/tools.json'), pub = path.join(__dirname, '../../../public/tools');
+  const bad = T.pages.filter(x => x.k === 'answer').filter(x => { const h = fs.readFileSync(path.join(pub, x.f), 'utf8'); return /TK\.boot\(\{slug:/.test(h); }).map(x => x.p);
+  assert.deepStrictEqual(bad, []);
+});

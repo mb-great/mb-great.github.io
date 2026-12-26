@@ -6,6 +6,9 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { JSDOM } = require('jsdom');
 const L = require('./lib.js');
 const ROOT = path.join(__dirname, '../../..'), PUB = path.join(ROOT, 'public'), SITE = 'https://www.mokshbudhiraja.com';
+// A one-file tool keeps what was typed under its own name (tk:<slug>), so the numbers of one answer would come back on the next
+// answer of the same tool. On an answer page it keeps them under the page's address instead, as the folder tools do (page:1).
+const ownKeep = html => html.replace(/TK\.boot\(\{slug:/g, 'TK.boot({page:1,slug:');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hash = (s, n) => crypto.createHash('sha256').update(s).digest('hex').slice(0, n);
 
@@ -84,7 +87,7 @@ async function page(v, all, spec, tpl, day) {
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'All tools', item: `${SITE}/tools` }, { '@type': 'ListItem', position: 2, name: spec.name, item: `${SITE}/tools/${spec.slug}` }, { '@type': 'ListItem', position: 3, name: W.h1, item: url }] },
     { '@type': 'FAQPage', mainEntity: S.faq.map(([a, b]) => ({ '@type': 'Question', name: a, acceptedAnswer: { '@type': 'Answer', text: b } })) }] };
   $('script[type="application/ld+json"]').textContent = JSON.stringify(ld);
-  const html = '<!doctype html>\n' + d.documentElement.outerHTML + '\n';
+  const html = ownKeep('<!doctype html>\n' + d.documentElement.outerHTML + '\n');
   dom.window.close();
   return { v, sl, W, html, text: html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') };
 }
@@ -121,7 +124,7 @@ document.getElementById('near').innerHTML=pool.slice(0,6).map(function(x){return
   d.title = spec.typedTitle || spec.name + ': any amount you type';
   for (const [q, a] of [['meta[name=description]', 'content'], ['meta[property="og:description"]', 'content']]) $(q).setAttribute(a, spec.typedDesc || 'Type any pay, by the hour, day, week, month or year, and see all the others, in dollars, euro, pounds, dirham or rupees.');
   $('meta[property="og:title"]').setAttribute('content', d.title);
-  const html = '<!doctype html>\n' + d.documentElement.outerHTML + '\n'; dom.window.close(); return html;
+  const html = ownKeep('<!doctype html>\n' + d.documentElement.outerHTML + '\n'); dom.window.close(); return html;
 }
 
 // a tool with no answer yet: its own page becomes the frame (same head, form, scripts), with the crumb pointing to the tool
