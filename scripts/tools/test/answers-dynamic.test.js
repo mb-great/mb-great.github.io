@@ -122,3 +122,11 @@ test('answers of a one-file tool keep typed numbers under their own address, so 
   const bad = T.pages.filter(x => x.k === 'answer').filter(x => { const h = fs.readFileSync(path.join(pub, x.f), 'utf8'); return /TK\.boot\(\{slug:/.test(h); }).map(x => x.p);
   assert.deepStrictEqual(bad, []);
 });
+
+test('photo print answers: every made page reads back from its own address, and the sum is the one arc minute rule', () => {
+  const spec = require('../answers/specs/print-size-dpi-checker.js'), A = spec.api;
+  for (const v of spec.values) assert.strictEqual(JSON.stringify(A.parse(A.slug(v))), JSON.stringify(v));
+  assert.strictEqual(A.parse('300x4000-pixels'), null); // the long side comes first
+  assert.strictEqual(Math.round(A.need(30)), 291); // 3438 / (30 / 2.54)
+  assert.strictEqual(A.inch(A.size({ w: 4000, h: 3000 }, 30)), '13.7 x 10.3 in');
+});

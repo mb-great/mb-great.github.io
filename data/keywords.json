@@ -1324,5 +1324,21 @@
  "/tools/gst-round-total/remove-5-percent-gst-from-105": "remove 5% GST from 105",
  "/tools/gst-round-total/remove-5-percent-gst-from-1050": "remove 5% GST from 1,050",
  "/tools/gst-round-total/remove-12-percent-gst-from-1120": "remove 12% GST from 1,120",
- "/tools/gst-round-total/remove-28-percent-gst-from-1280": "remove 28% GST from 1,280"
+ "/tools/gst-round-total/remove-28-percent-gst-from-1280": "remove 28% GST from 1,280",
+ "/tools/print-size-dpi-checker/1280x720-pixels": "1280 x 720 pixels print size",
+ "/tools/print-size-dpi-checker/1920x1080-pixels": "1920 x 1080 pixels print size",
+ "/tools/print-size-dpi-checker/2048x1536-pixels": "2048 x 1536 pixels print size",
+ "/tools/print-size-dpi-checker/2560x1440-pixels": "2560 x 1440 pixels print size",
+ "/tools/print-size-dpi-checker/3000x2000-pixels": "3000 x 2000 pixels print size",
+ "/tools/print-size-dpi-checker/3840x2160-pixels": "3840 x 2160 pixels print size",
+ "/tools/print-size-dpi-checker/4000x3000-pixels": "4000 x 3000 pixels print size",
+ "/tools/print-size-dpi-checker/4032x3024-pixels": "4032 x 3024 pixels print size",
+ "/tools/print-size-dpi-checker/4608x3456-pixels": "4608 x 3456 pixels print size",
+ "/tools/print-size-dpi-checker/5472x3648-pixels": "5472 x 3648 pixels print size",
+ "/tools/print-size-dpi-checker/6000x4000-pixels": "6000 x 4000 pixels print size",
+ "/tools/print-size-dpi-checker/6720x4480-pixels": "6720 x 4480 pixels print size",
+ "/tools/print-size-dpi-checker/8064x6048-pixels": "8064 x 6048 pixels print size",
+ "/tools/print-size-dpi-checker/8192x6144-pixels": "8192 x 6144 pixels print size",
+ "/tools/print-size-dpi-checker/9248x6936-pixels": "9248 x 6936 pixels print size",
+ "/tools/print-size-dpi-checker/12000x9000-pixels": "12000 x 9000 pixels print size"
 }
