@@ -63,3 +63,16 @@ test('money answers: an address reads back, and the browser writes the same word
     assert.strictEqual(A.parse('<x>-for-5-years'), null); assert.strictEqual(A.parse('0-for-5-years'), null);
   }
 });
+
+test('the page check lets a typed-value page stay out of the list, and nothing else', () => {
+  const os = require('os'), P = require('../pages.js'), root = fs.mkdtempSync(path.join(os.tmpdir(), 'ans-'));
+  fs.mkdirSync(path.join(root, 'tools/t'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'tools/t/index.html'), '<html></html>');
+  fs.writeFileSync(path.join(root, 'tools/t/v.html'), '<meta name="robots" content="noindex, follow">');
+  const D = { pages: [{ p: '/tools/t', f: 't/index.html', d: '2026-12-25' }] };
+  assert.deepStrictEqual(P.list(root, D).filter(m => /nobody listed/.test(m)), []);
+  fs.writeFileSync(path.join(root, 'tools/t/v.html'), '<p>no robots tag</p>');
+  assert.deepStrictEqual(P.list(root, D).filter(m => /nobody listed/.test(m)), ['nobody listed t/v.html']);
+  fs.writeFileSync(path.join(root, 'tools/t/w.html'), '<meta name="robots" content="noindex, follow">');
+  assert.ok(P.list(root, D).includes('nobody listed t/w.html'));
+});
