@@ -139,3 +139,11 @@ test('video size and discount answers: pages read back from their addresses, and
   assert.strictEqual(D.run(30, 10).need, 150); // 300 profit becomes 200, so 150 pieces where 100 sold
   assert.strictEqual(D.parse('30-percent-discount-20-percent-margin'), null); // a discount above the margin is a loss on every piece
 });
+
+test('CGPA answers: pages read back from their addresses, and the sum is the tool\'s own', () => {
+  const spec = require('../answers/specs/cgpa-target-planner.js'), A = spec.api;
+  for (const v of spec.values) assert.strictEqual(JSON.stringify(A.parse(A.slug(v))), JSON.stringify(v));
+  assert.deepStrictEqual(A.run({ a: 7, g: 8, left: 4, done: 4 }), { need: 9, ok: true, top: 8.5 });
+  assert.strictEqual(A.run({ a: 8, g: 9, left: 2, done: 6 }).ok, false); // it would take 12 out of 10
+  assert.strictEqual(A.parse('cgpa-8-to-7-in-2-semesters-after-6'), null); // going down is no target
+});
