@@ -89,3 +89,15 @@ test('getting-paid answers: every made page reads back from its own address, and
   const g = R.rzpGet(1000, 2); assert.ok(g.net >= 1000 && R.rzp(g.a - 0.01, 2).net < 1000); // the smallest charge that leaves the full amount
   assert.strictEqual(Math.ceil(F({ kind: 'rate' }).rate(100000, 15000, 15, 6, 40, 60).r), 1442);
 });
+
+test('parcel answers: every made page reads back from its own address, and the sums are the courier sums', () => {
+  const P = require('../answers/pack.js');
+  for (const s of ['chargeable-weight-optimizer', 'cbm-container-calculator']) {
+    const A = require('../answers/specs/' + s + '.js').api;
+    for (const v of require('../answers/specs/' + s + '.js').values) assert.strictEqual(JSON.stringify(A.parse(A.slug(v))), JSON.stringify(v));
+    assert.strictEqual(A.parse('30x30-cm'), null);
+  }
+  assert.strictEqual(P({ kind: 'vol', div: 5000 }).vol({ l: 30, w: 30, h: 30 }), 5.4); // 27,000 / 5,000
+  assert.strictEqual(P({ kind: 'cbm', fill: 85 }).cbm({ l: 60, w: 40, h: 40 }), 0.096);
+  assert.strictEqual(P({ kind: 'cbm', fill: 85 }).fit({ l: 60, w: 40, h: 40 }, 33.2), 293); // 33.2 x 0.85 / 0.096 = 293.9
+});
