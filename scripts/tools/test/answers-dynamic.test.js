@@ -52,3 +52,16 @@ test('typed values with enough visitors are picked to become made pages, others 
   const got = P.pick(stats, pay, 3);
   assert.deepStrictEqual(got.map(L.slug), ['37-dollars-an-hour']); // 15 euro is made already, 41 has one visitor, bad value is not a value
 });
+
+test('the page check lets a typed-value page stay out of the list, and nothing else', () => {
+  const os = require('os'), P = require('../pages.js'), root = fs.mkdtempSync(path.join(os.tmpdir(), 'ans-'));
+  fs.mkdirSync(path.join(root, 'tools/t'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'tools/t/index.html'), '<html></html>');
+  fs.writeFileSync(path.join(root, 'tools/t/v.html'), '<meta name="robots" content="noindex, follow">');
+  const D = { pages: [{ p: '/tools/t', f: 't/index.html', d: '2026-12-25' }] };
+  assert.deepStrictEqual(P.list(root, D).filter(m => /nobody listed/.test(m)), []);
+  fs.writeFileSync(path.join(root, 'tools/t/v.html'), '<p>no robots tag</p>');
+  assert.deepStrictEqual(P.list(root, D).filter(m => /nobody listed/.test(m)), ['nobody listed t/v.html']);
+  fs.writeFileSync(path.join(root, 'tools/t/w.html'), '<meta name="robots" content="noindex, follow">');
+  assert.ok(P.list(root, D).includes('nobody listed t/w.html'));
+});
