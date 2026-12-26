@@ -89,3 +89,9 @@ test('getting-paid answers: every made page reads back from its own address, and
   const g = R.rzpGet(1000, 2); assert.ok(g.net >= 1000 && R.rzp(g.a - 0.01, 2).net < 1000); // the smallest charge that leaves the full amount
   assert.strictEqual(Math.ceil(F({ kind: 'rate' }).rate(100000, 15000, 15, 6, 40, 60).r), 1442);
 });
+
+test('answers of a one-file tool keep typed numbers under their own address, so one answer never opens with another one\'s numbers', () => {
+  const fs = require('fs'), path = require('path'), T = require('../../../data/tools.json'), pub = path.join(__dirname, '../../../public/tools');
+  const bad = T.pages.filter(x => x.k === 'answer').filter(x => { const h = fs.readFileSync(path.join(pub, x.f), 'utf8'); return /TK\.boot\(\{slug:/.test(h); }).map(x => x.p);
+  assert.deepStrictEqual(bad, []);
+});
