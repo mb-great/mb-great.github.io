@@ -22,17 +22,39 @@ export const plain = (o: Offer, own = false) =>
   `<article class="plain"><p><b>Ad</b></p><h2>${own ? "" : `<a href="/coupons/${o.page}">`}${esc(o.brand)} coupon code ${esc(o.code)}${own ? "" : "</a>"}: ${esc(o.deal)}</h2><p>${esc(o.what)}</p><p>${esc(o.tested)}</p><p>${esc(o.note)}</p>` +
   `<p><a href="${esc(o.link)}" rel="sponsored noopener" target="_blank">Open ${esc(o.site)} with the code</a></p></article>`;
 
+/** one offer in the form search engines read: a code from a shop, for these countries. No price, because it differs per cart */
+export const offerLd = (o: Offer) => ({
+  "@type": "Offer",
+  "@id": `${SITE}/coupons/${o.page}#offer`,
+  name: `${o.brand} coupon code ${o.code}`,
+  description: `${o.deal}: ${o.what}`,
+  url: `${SITE}/coupons/${o.page}`,
+  category: "Coupon",
+  availability: "https://schema.org/InStock",
+  validFrom: o.day,
+  eligibleRegion: o.countries.filter((c) => c !== "ALL").map((c) => ({ "@type": "Country", name: new Intl.DisplayNames(["en"], { type: "region" }).of(c) ?? c })),
+  seller: { "@type": "Organization", name: o.brand, url: `https://${o.site}` },
+});
+
+/** the list on /coupons: each shop page in order */
+export const offerList = () => ({
+  "@type": "ItemList",
+  name: "Coupon codes",
+  itemListElement: offers.map((o, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/coupons/${o.page}`, name: `${o.brand} coupon code ${o.code}` })),
+});
+
 /** title, description and the way back, in the form search engines read */
-const ld = (slug: string, title: string, desc: string, crumbs: [string, string][]) =>
+const ld = (slug: string, title: string, desc: string, crumbs: [string, string][], extra: object[] = []) =>
   JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "WebPage", name: title, description: desc, url: `${SITE}/${slug}`, isPartOf: { "@type": "WebSite", name: "Moksh Budhiraja", url: SITE }, author: { "@type": "Person", name: "Moksh Budhiraja", url: SITE } },
       { "@type": "BreadcrumbList", itemListElement: [["Home", ""], ...crumbs].map(([name, at], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + (at ? "/" + at : "") })) },
+      ...extra,
     ],
   }).replace(/</g, "\\u003c");
 
-export function page(slug: string, fill: Record<string, string> = {}, crumbs: [string, string][] = []): Response {
+export function page(slug: string, fill: Record<string, string> = {}, crumbs: [string, string][] = [], extra: object[] = []): Response {
   let src = read(slug);
   // marks in the text first, so that a title can hold a number from the list as well
   for (const k of Object.keys(fill)) src = src.split(`{{${k}}}`).join(fill[k]);
@@ -43,7 +65,7 @@ export function page(slug: string, fill: Record<string, string> = {}, crumbs: [s
   const title = head("title");
   const desc = head("desc");
   if (!title || !desc) throw new Error(`site/${slug}.html: title or description is missing`);
-  const all: Record<string, string> = { body, title, desc, slug, css: css.inner, script: js.all, pic: head("pic") || slug, ld: ld(slug, title, desc, [...crumbs, [head("name"), slug]]) };
+  const all: Record<string, string> = { body, title, desc, slug, css: css.inner, script: js.all, pic: head("pic") || slug, ld: ld(slug, title, desc, [...crumbs, [head("name"), slug]], extra) };
   const html = Object.keys(all).reduce((h, k) => h.split(`{{${k}}}`).join(all[k]), read("shell"));
   const left = /\{\{\w+\}\}/.exec(html);
   if (left) throw new Error(`site/${slug}.html: ${left[0]} was not filled in`);

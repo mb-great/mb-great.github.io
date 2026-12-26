@@ -1,4 +1,4 @@
-import { esc, offers, page, plain } from "@/site/page";
+import { esc, offerLd, offers, page, plain } from "@/site/page";
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -10,5 +10,5 @@ export async function GET(_: Request, { params }: { params: Promise<{ shop: stri
   const { shop } = await params;
   const o = offers.find((x) => x.page + ".html" === shop);
   if (!o) throw new Error("no offer for " + shop);
-  return page("coupons/" + o.page, { id: o.id, code: esc(o.code), brand: esc(o.brand), deal: esc(o.deal), tested: esc(o.tested), note: esc(o.note), site: esc(o.site), link: esc(o.link), what: esc(o.what), card: plain(o, true) }, [["Coupons", "coupons"]]);
+  return page("coupons/" + o.page, { id: o.id, code: esc(o.code), brand: esc(o.brand), deal: esc(o.deal), tested: esc(o.tested), note: esc(o.note), site: esc(o.site), link: esc(o.link), what: esc(o.what), card: plain(o, true) }, [["Coupons", "coupons"]], [offerLd(o)]);
 }
