@@ -1,0 +1,96 @@
+// Builds ready answers for one tool from its list of values (specs/<tool>.js).
+// The answer box (#out) is drawn by the tool's own script in jsdom, so the page shows exactly what the calculator shows.
+// Run: NODE_PATH=<folder with jsdom> node scripts/tools/answers/build.js pay-per-hour-month-year [--day 2026-12-27]
+// It writes public/tools/<tool>/<value>.html and adds the pages to data/tools.json, the answers page, its search list and the tool page.
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const { JSDOM } = require('jsdom');
+const L = require('./lib.js');
+const ROOT = path.join(__dirname, '../../..'), PUB = path.join(ROOT, 'public'), SITE = 'https://www.mokshbudhiraja.com';
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const hash = (s, n) => crypto.createHash('sha256').update(s).digest('hex').slice(0, n);
+
+async function drawOut(slug, inputs) {
+  const html = fs.readFileSync(`${PUB}/tools/${slug}/index.html`, 'utf8').replace(/<script async src="https:\/\/ginti[^>]*><\/script>/, '');
+  const dom = new JSDOM(html, { runScripts: 'outside-only', url: `${SITE}/tools/${slug}`, pretendToBeVisual: true }), w = dom.window;
+  w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} }); w.HTMLElement.prototype.scrollIntoView = function () {};
+  for (const s of [...html.matchAll(/<script src="(\/tools\/a\/[^"]+)"/g)].map(m => m[1]).filter(s => !/\/fit-/.test(s))) w.eval(fs.readFileSync(PUB + s, 'utf8'));
+  w.document.dispatchEvent(new w.Event('DOMContentLoaded')); await new Promise(r => setTimeout(r, 30));
+  const f = w.document.getElementById('f');
+  for (const [k, v] of Object.entries(inputs)) { const e = f.elements[k]; e.value = String(v); e.dispatchEvent(new w.Event('change', { bubbles: true })); }
+  f.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 30));
+  const out = w.document.getElementById('out').innerHTML; w.close(); return out;
+}
+
+const PERW = { h: 'an hour', d: 'a day', w: 'a week', m: 'a month', y: 'a year' };
+function sections(v, all, spec) {
+  const M = n => L.money(n, v.cur), r = L.CUR[v.cur][2], f = v.cur !== 'inr', X = L.label(v);
+  const rows = [[20, 52, 'Part time, 20 hours'], [30, 52, '30 hours a week'], [40, 52, 'Full time, paid holidays'], [40, 48, 'Full time, 4 weeks unpaid'], [45, 52, '45 hours a week'], [48, 48, 'Freelance, 48 hours, 48 weeks']];
+  const hourly = v.per === 'h' || v.per === 'd';
+  const head = hourly ? ['Way of working', 'A month', 'A year'] : ['Way of working', 'An hour', 'A week'];
+  const body = rows.map(([hw, wy, n]) => { const s = L.sums(v, hw, wy); return [n, ...(hourly ? [M(s.m), M(s.y)] : [M(s.h), M(s.w)])]; });
+  const note = v.per === 'd' ? 'A day pay stays a day pay, so the hours only change the hourly rate. The rows change the paid weeks.' : hourly ? 'The same rate gives very different months, because the hours and the paid weeks change.' : 'The pay stays the same, so more hours make each hour cheaper.';
+  const table = `<section class="wrap art"><h2>${esc(X)} with other hours and weeks</h2><p>${note}</p><div class="tw" tabindex="0"><table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="nb"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
+  const s30 = L.sums(v, 30), s48 = L.sums(v, 40, 48), s45 = L.sums(v, 45), s = L.sums(v);
+  const q = [];
+  if (v.per === 'h') q.push([`${X} for 30 hours a week?`, `${M(s30.m)} a month and ${M(s30.y)} a year, before tax.`]);
+  else q.push([`${X} is how much an hour at 45 hours a week?`, `${M(s45.h)} an hour. At 40 hours a week it is ${M(s.h)}.`]);
+  q.push(['And without paid holidays?', v.per === 'm' || v.per === 'y' ? `A monthly or yearly pay stays the same. Only the hourly rate goes up: ${M(L.sums(v, 40, 48).h)} an hour over 48 working weeks.` : `With 48 paid weeks it is ${M(s48.y)} a year, ${M(s48.m)} a month on average.`]);
+  if (f) q.push([`${X} in rupees a year?`, `About ${L.inr(s.y * r)} at ₹${r} for one ${L.CUR[v.cur][3]}, near the RBI rate of 24 December 2026. Banks and payment apps pay one to four percent less.`]);
+  else q.push([`${X} is how much a week?`, `${M(s.w)} a week, or ${M(s.d)} a day for 5 days.`]);
+  const faq = `<section class="wrap"><h2>Questions people ask next</h2><ul class="faq">${q.map(([a, b]) => `<li><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('')}</ul></section>`;
+  const near = L.near(v, all, 6);
+  const vals = `<section class="wrap"><h2>Close to this one</h2><ul class="vals">${near.map(x => `<li><a href="/tools/${spec.slug}/${L.slug(x)}">${esc(L.label(x))}</a></li>`).join('')}</ul></section>`;
+  return { html: table + faq + vals, faq: q };
+}
+
+async function page(v, all, spec, tpl, day) {
+  const W = L.words(v), sl = L.slug(v), url = `${SITE}/tools/${spec.slug}/${sl}`;
+  const out = await drawOut(spec.slug, { ...spec.inputs(v) });
+  const dom = new JSDOM(tpl), d = dom.window.document, $ = s => d.querySelector(s);
+  d.title = W.title;
+  $('meta[name=description]').setAttribute('content', W.desc);
+  $('link[rel=canonical]').setAttribute('href', url);
+  $('meta[property="og:url"]').setAttribute('content', url);
+  $('meta[property="og:title"]').setAttribute('content', W.title);
+  $('meta[property="og:description"]').setAttribute('content', W.desc);
+  $('header.wrap h1').textContent = W.h1; $('header.wrap .lede').textContent = W.lede;
+  const inp = spec.inputs(v);
+  for (const e of d.querySelectorAll('#f input, #f select')) {
+    const k = e.getAttribute('name'); if (!(k in inp)) continue;
+    if (e.tagName === 'SELECT') for (const o of e.options) o.toggleAttribute('selected', o.value === String(inp[k])); else e.setAttribute('value', String(inp[k]));
+  }
+  $('#out').innerHTML = out;
+  // what the hand-written page said about its own value goes; the made sections come in its place
+  [...d.querySelectorAll('main > section')].filter(s => s.id !== 'tool' && !/Sources/.test(s.querySelector('h2') && s.querySelector('h2').textContent)).forEach(s => s.remove());
+  const S = sections(v, all, spec);
+  $('#tool').insertAdjacentHTML('afterend', S.html);
+  const src = [...d.querySelectorAll('main > section')].find(s => /Sources/.test(s.textContent.slice(0, 20)));
+  if (src) [...src.querySelectorAll('li')].forEach(li => { if (!/RBI|rupee/i.test(li.textContent)) li.remove(); });
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebPage', name: W.h1, description: W.desc, url, isPartOf: { '@type': 'WebApplication', name: spec.name, url: `${SITE}/tools/${spec.slug}` } },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'All tools', item: `${SITE}/tools` }, { '@type': 'ListItem', position: 2, name: spec.name, item: `${SITE}/tools/${spec.slug}` }, { '@type': 'ListItem', position: 3, name: W.h1, item: url }] },
+    { '@type': 'FAQPage', mainEntity: S.faq.map(([a, b]) => ({ '@type': 'Question', name: a, acceptedAnswer: { '@type': 'Answer', text: b } })) }] };
+  $('script[type="application/ld+json"]').textContent = JSON.stringify(ld);
+  const html = '<!doctype html>\n' + d.documentElement.outerHTML + '\n';
+  dom.window.close();
+  return { v, sl, W, html, text: html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') };
+}
+
+async function main() {
+  const slug = process.argv[2], day = (process.argv.indexOf('--day') > 0 && process.argv[process.argv.indexOf('--day') + 1]) || new Date().toISOString().slice(0, 10);
+  const spec = require(`./specs/${slug}.js`);
+  const tpl = fs.readFileSync(`${PUB}/tools/${slug}/${L.slug(spec.have[spec.have.length > 3 ? 3 : 0])}.html`, 'utf8');
+  const all = spec.values.concat(spec.have), pages = [];
+  for (const v of spec.values) { pages.push(await page(v, all, spec, tpl, day)); process.stdout.write('.'); }
+  console.log('\n' + pages.length + ' pages drawn');
+  // twins: no two pages may share most of their text
+  let worst = [0];
+  for (let i = 0; i < pages.length; i++) for (let j = i + 1; j < pages.length; j++) { const a = L.alike(pages[i].text, pages[j].text); if (a > worst[0]) worst = [a, pages[i].sl, pages[j].sl]; }
+  console.log('most alike pair', worst[0].toFixed(2), worst[1], worst[2]);
+  if (worst[0] > spec.maxAlike) throw new Error('two pages are too alike: ' + worst.join(' '));
+  for (const p of pages) { if (/undefined|\bNaN\b|\[object|Infinity/.test(p.text)) throw new Error('bad value on ' + p.sl); if (L.badWords(p.text)) throw new Error('word or mark on ' + p.sl); }
+  for (const p of pages) fs.writeFileSync(`${PUB}/tools/${slug}/${p.sl}.html`, p.html);
+  require('./hub.js')(spec, pages, day);
+}
+if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
+module.exports = { drawOut, page };
