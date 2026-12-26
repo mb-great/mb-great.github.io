@@ -163,3 +163,10 @@ test('every made answer page opens with its own numbers in the form, text areas 
   }
   assert.deepStrictEqual(bad, []);
 });
+
+test('label sheet answers: pages read back from their addresses, and the counts are the tool\'s own', () => {
+  const spec = require('../answers/specs/label-sheet-planner.js'), A = spec.api;
+  for (const v of spec.values) assert.strictEqual(JSON.stringify(A.parse(A.slug(v))), JSON.stringify(v));
+  assert.strictEqual(A.fit({ w: 63.5, h: 38.1 }).n, 21); // 3 across, 7 down with 5 mm edges and 2 mm gaps
+  assert.strictEqual(A.fit({ w: 150, h: 100 }).n, 2); // 4 x 6 in shipping labels, two to a sheet
+});

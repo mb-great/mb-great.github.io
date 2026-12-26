@@ -1400,5 +1400,20 @@
  "/tools/cgpa-target-planner/cgpa-8.5-to-9-in-2-semesters-after-6": "CGPA from 8.5 to 9 in 2 semesters",
  "/tools/cgpa-target-planner/cgpa-6-to-7-in-1-semester-after-5": "CGPA from 6 to 7 in 1 semester",
  "/tools/cgpa-target-planner/cgpa-7-to-8-in-1-semester-after-5": "CGPA from 7 to 8 in 1 semester",
- "/tools/cgpa-target-planner/cgpa-5.5-to-6.5-in-4-semesters-after-4": "CGPA from 5.5 to 6.5 in 4 semesters"
+ "/tools/cgpa-target-planner/cgpa-5.5-to-6.5-in-4-semesters-after-4": "CGPA from 5.5 to 6.5 in 4 semesters",
+ "/tools/label-sheet-planner/25x25-mm-labels-a4": "25 x 25 mm labels on A4",
+ "/tools/label-sheet-planner/38x25-mm-labels-a4": "38 x 25 mm labels on A4",
+ "/tools/label-sheet-planner/38-1x21-2-mm-labels-a4": "38.1 x 21.2 mm labels on A4",
+ "/tools/label-sheet-planner/40x30-mm-labels-a4": "40 x 30 mm labels on A4",
+ "/tools/label-sheet-planner/50x25-mm-labels-a4": "50 x 25 mm labels on A4",
+ "/tools/label-sheet-planner/50x30-mm-labels-a4": "50 x 30 mm labels on A4",
+ "/tools/label-sheet-planner/50x50-mm-labels-a4": "50 x 50 mm labels on A4",
+ "/tools/label-sheet-planner/60x40-mm-labels-a4": "60 x 40 mm labels on A4",
+ "/tools/label-sheet-planner/63-5x38-1-mm-labels-a4": "63.5 x 38.1 mm labels on A4",
+ "/tools/label-sheet-planner/70x37-mm-labels-a4": "70 x 37 mm labels on A4",
+ "/tools/label-sheet-planner/75x50-mm-labels-a4": "75 x 50 mm labels on A4",
+ "/tools/label-sheet-planner/99-1x38-1-mm-labels-a4": "99.1 x 38.1 mm labels on A4",
+ "/tools/label-sheet-planner/100x50-mm-labels-a4": "100 x 50 mm labels on A4",
+ "/tools/label-sheet-planner/100x70-mm-labels-a4": "100 x 70 mm labels on A4",
+ "/tools/label-sheet-planner/150x100-mm-labels-a4": "150 x 100 mm labels on A4"
 }
