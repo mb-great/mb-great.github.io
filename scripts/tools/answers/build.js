@@ -66,9 +66,9 @@ async function page(v, all, spec, tpl, day) {
   $('meta[property="og:description"]').setAttribute('content', W.desc);
   $('header.wrap h1').textContent = W.h1; $('header.wrap .lede').textContent = W.lede;
   const inp = spec.inputs(v);
-  for (const e of d.querySelectorAll('#f input, #f select')) {
+  for (const e of d.querySelectorAll('#f input, #f select, #f textarea')) {
     const k = e.getAttribute('name'); if (!(k in inp)) continue;
-    if (e.tagName === 'SELECT') for (const o of e.options) o.toggleAttribute('selected', o.value === String(inp[k])); else e.setAttribute('value', String(inp[k]));
+    if (e.tagName === 'SELECT') for (const o of e.options) o.toggleAttribute('selected', o.value === String(inp[k])); else if (e.tagName === 'TEXTAREA') e.textContent = String(inp[k]); else e.setAttribute('value', String(inp[k]));
   }
   $('#out').innerHTML = out; $('main').setAttribute('data-made', 'list'); // made from a list of values, see scripts/tools/answers
   // what the hand-written page said about its own value goes; the made sections come in its place
