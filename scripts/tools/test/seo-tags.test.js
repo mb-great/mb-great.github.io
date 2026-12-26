@@ -39,3 +39,17 @@ test('the phrase list names no page that is gone', () => {
   const have = new Set(D.pages.map(x => x.p));
   assert.deepStrictEqual(Object.keys(KW).filter(k => !have.has(k)), []);
 });
+
+test('every description carries the page focus phrase, and the share description and page data say the same', () => {
+  const off = pages.filter(p => p.x.p !== '/tools/label-calculator' && !S.carries(p.desc, KW[p.x.p])).map(p => p.x.p);
+  assert.deepStrictEqual(off.slice(0, 20), [], off.length + ' descriptions without their phrase');
+  const og = pages.filter(p => p.x.p !== '/tools/label-calculator').filter(p => { const m = /<meta property="og:description" content="([^"]*)"/.exec(p.html); return m && m[1].replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"') !== p.desc; }).map(p => p.x.p);
+  assert.deepStrictEqual(og.slice(0, 20), []);
+});
+
+test('the description fixer keeps whole sentences and numbers like 4.5', () => {
+  const D = require('../seo/describe.js');
+  const out = D.fit('Brick calculator for a room or wall, with cement and sand', 'Bricks for a room, a wall or an area, for 4.5, 9 and 13.5 inch walls and any brick size. With cement bags and sand for the mortar.');
+  assert.ok(out.length <= 180, out.length + ''); assert.match(out, /4\.5, 9 and 13\.5 inch walls/); assert.ok(!/: 5 inch/.test(out));
+  assert.strictEqual(D.fit('x', 'short'), null);
+});
