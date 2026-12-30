@@ -42,6 +42,7 @@ ${css}
 <section class="wrap two"><h2>Price and papers</h2><ul class="list"><li>${esc(r.money)} You get a fixed price for the job before any work starts.</li><li>${esc(r.papers)}</li><li>The code and everything I make for the job are yours once it is paid.</li></ul></section>
 <section class="wrap two"><h2>What I take on</h2><ul class="more">${jobs}</ul></section>
 <section class="wrap two"><h2>How it goes</h2><ol class="list"><li>You send what is wrong or what you need, with a link or a screenshot.</li><li>I reply within 12 hours with what I think the cause or the plan is, and the price.</li><li>You say yes, I do the work and show you the result before you pay the rest.</li></ol><p>Send it through <a href="${mailR(r)}">the contact form</a>, or write to <a href="mailto:mb@mokshbudhiraja.com">mb@mokshbudhiraja.com</a>.</p></section>
+<section class="wrap two"><h2>Questions</h2><ul class="list"><li><b>Do our working hours meet?</b> ${esc(r.gap)}</li><li><b>How do I pay?</b> ${esc(r.money)} You get the price before any work starts, and you see the result before you pay the rest.</li><li><b>What about our data?</b> ${esc(r.papers)}</li><li><b>Who owns the code?</b> You do. The code and everything I make for the job are yours once it is paid.</li><li><b>How fast do you reply?</b> Within 12 hours, Indian time, with what I think the cause or the plan is.</li></ul></section>
 <section class="wrap two"><h2>Other markets</h2><ul class="more">${others}</ul></section>
 `);
 }
