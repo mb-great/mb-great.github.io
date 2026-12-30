@@ -188,5 +188,142 @@
    ],
    "demand": "IndiaMART custom ERP listings (supply side, weakest signal) (seen 30 Dec 2026)"
   }
+ ],
+ "regions": [
+  {
+   "slug": "usa",
+   "name": "US",
+   "h1": "Remote Node.js and full stack developer for US teams",
+   "title": "Hire a Remote Node.js Developer from India for US Teams",
+   "desc": "Offshore Node.js, React and PostgreSQL work for US teams, quoted in USD. How the time gap with India works, invoicing, and the W-8BEN form. Freelance, Delhi.",
+   "zones": [
+    [
+     "New York, Boston",
+     "UTC−5 (winter), UTC−4 (summer)",
+     "10 h 30 min (winter), 9 h 30 min (summer)"
+    ],
+    [
+     "Chicago",
+     "UTC−6, UTC−5",
+     "11 h 30 min, 10 h 30 min"
+    ],
+    [
+     "San Francisco, Seattle",
+     "UTC−8, UTC−7",
+     "13 h 30 min, 12 h 30 min"
+    ]
+   ],
+   "gap": "India is about half a day ahead, so your evening is my morning. Work you hand over at the end of your day can be done and pushed by the time you start the next one. A live call can sit early in your morning, which is my evening.",
+   "money": "Quotes and invoices in US dollars.",
+   "papers": "As a contractor outside the US, I give you Form W-8BEN instead of a W-9, so you have the record your accounts team asks for.",
+   "phrase": "offshore Node.js developer USA; hire remote developer from India",
+   "demand": "Upwork 'hire offshore Node.js developers' page; Toptal 'offshore Node.js developers'; US-facing 'hire Node.js developers in USA' agency pages (seen 30 Dec 2026)",
+   "where": "the US"
+  },
+  {
+   "slug": "uk",
+   "name": "UK",
+   "h1": "Remote Node.js and full stack developer for UK teams",
+   "title": "Hire a Remote Developer from India for UK Teams",
+   "desc": "Remote Node.js, React and PostgreSQL work for UK teams, quoted in GBP. Your morning is my afternoon, so a working day overlaps. Freelance developer in Delhi.",
+   "zones": [
+    [
+     "London",
+     "UTC+0 (winter), UTC+1 (summer)",
+     "5 h 30 min (winter), 4 h 30 min (summer)"
+    ]
+   ],
+   "gap": "India is 4 h 30 min to 5 h 30 min ahead, so your morning is my afternoon. That leaves three to four hours a day when we can talk live, and the rest of my day is done before yours ends.",
+   "money": "Quotes and invoices in pounds sterling.",
+   "papers": "If the work touches personal data of people in the UK, we agree in writing how it is handled under UK GDPR before I get access.",
+   "phrase": "hire remote developer UK; hire developers from India UK",
+   "demand": "UK guides 'Hiring remote developers from India: a guide for UK tech teams' (Decipher Zone), Wisemonk 'UK SaaS company hiring full stack developers India'; agency 'hire developers from India' UK pages (seen 30 Dec 2026)",
+   "where": "the UK"
+  },
+  {
+   "slug": "europe",
+   "name": "EU",
+   "h1": "Remote Node.js and full stack developer for European teams",
+   "title": "Hire a Remote Developer from India for European Teams",
+   "desc": "Remote Node.js, React and PostgreSQL work for teams in the EU, quoted in EUR. Long working-day overlap with Central Europe, GDPR handled in writing. Freelance, Delhi.",
+   "zones": [
+    [
+     "Berlin, Paris, Amsterdam, Madrid",
+     "UTC+1 (winter), UTC+2 (summer)",
+     "4 h 30 min (winter), 3 h 30 min (summer)"
+    ],
+    [
+     "Lisbon, Dublin",
+     "UTC+0, UTC+1",
+     "5 h 30 min, 4 h 30 min"
+    ]
+   ],
+   "gap": "India is only 3 h 30 min to 4 h 30 min ahead of Central Europe, so most of your morning and my afternoon overlap. Daily calls and quick replies work as if we sat in nearby countries.",
+   "money": "Quotes and invoices in euros.",
+   "papers": "If the work touches personal data of people in the EU, we sign a data processing agreement under GDPR before I get access, and I work only on the data the task needs.",
+   "phrase": "hire remote developer Europe; GDPR freelance developer",
+   "demand": "Upwork 'hire GDPR freelancers' pages for India and Germany; Arc 'hire GDPR developers'; Remote.com GDPR compliance guide for remote hires (seen 30 Dec 2026)",
+   "where": "the EU"
+  },
+  {
+   "slug": "canada",
+   "name": "Canada",
+   "h1": "Remote Node.js and full stack developer for Canadian teams",
+   "title": "Hire a Remote Node.js Developer from India for Canada",
+   "desc": "Remote Node.js, React and PostgreSQL work for teams in Canada, quoted in CAD or USD. How the gap with India works, invoicing and privacy. Freelance, Delhi.",
+   "zones": [
+    [
+     "Toronto, Montreal",
+     "UTC−5 (winter), UTC−4 (summer)",
+     "10 h 30 min (winter), 9 h 30 min (summer)"
+    ],
+    [
+     "Calgary",
+     "UTC−7, UTC−6",
+     "12 h 30 min, 11 h 30 min"
+    ],
+    [
+     "Vancouver",
+     "UTC−8, UTC−7",
+     "13 h 30 min, 12 h 30 min"
+    ]
+   ],
+   "gap": "India is 9 h 30 min to 13 h 30 min ahead, so the work moves while you sleep. You leave notes at the end of your day and find the change ready in the morning. A live call can sit early in your morning, which is my evening.",
+   "money": "Quotes and invoices in Canadian or US dollars, whichever you prefer.",
+   "papers": "If the work touches personal data of people in Canada, we agree in writing how it is handled under PIPEDA before I get access.",
+   "phrase": "hire remote web developer Canada",
+   "demand": "Arc 'hire web developers' pages for Canada (en-ca), Upwork Canada freelancer pages, Lemon.io 'hire remote developers in Canada' (seen 30 Dec 2026)",
+   "where": "Canada"
+  },
+  {
+   "slug": "australia",
+   "name": "Australia",
+   "h1": "Remote Node.js and full stack developer for Australian teams",
+   "title": "Hire a Remote Developer from India for Australia",
+   "desc": "Remote Node.js, React and PostgreSQL work for teams in Australia, quoted in AUD. Sydney is only a few hours ahead of India, so the days overlap. Freelance, Delhi.",
+   "zones": [
+    [
+     "Sydney, Melbourne",
+     "UTC+11 (Oct to Apr), UTC+10",
+     "5 h 30 min ahead of India (Oct to Apr), 4 h 30 min"
+    ],
+    [
+     "Brisbane",
+     "UTC+10",
+     "4 h 30 min ahead of India"
+    ],
+    [
+     "Perth",
+     "UTC+8",
+     "2 h 30 min ahead of India"
+    ]
+   ],
+   "gap": "Australia is ahead of India, by 2 h 30 min in Perth and up to 5 h 30 min in Sydney. My morning is your afternoon, so we share several working hours every day.",
+   "money": "Quotes and invoices in Australian dollars.",
+   "papers": "If the work touches personal information of people in Australia, we agree in writing how it is handled under the Privacy Act 1988 before I get access.",
+   "phrase": "hire freelance developer Australia remote",
+   "demand": "Arc 'hire developers' pages for Australia (en-au), Upwork 'hire outsourced developers' Australia page, Toptal 'software developers in Australia' (seen 30 Dec 2026)",
+   "where": "Australia"
+  }
  ]
 }

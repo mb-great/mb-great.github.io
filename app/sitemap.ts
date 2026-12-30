@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...coupons.offers.map((o) => ({ url: SITE + "/coupons/" + o.page, lastModified: o.day })),
     { url: SITE + "/hire", lastModified: "2026-12-30" },
     ...hire.services.map((s) => ({ url: SITE + "/hire/" + s.slug, lastModified: "2026-12-30" })),
+    ...hire.regions.map((r) => ({ url: SITE + "/hire/remote-developer-" + r.slug, lastModified: "2026-12-30" })),
     { url: SITE + "/privacy", lastModified: "2026-12-27" },
     ...tools.pages.map((page) => ({ url: SITE + page.p, lastModified: page.d })),
   ];
