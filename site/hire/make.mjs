@@ -37,7 +37,7 @@ for (const r of regions) {
 <!-- pic: hire -->
 ${css}
 <style>table.tz{border-collapse:collapse;width:100%;max-width:62ch}table.tz th,table.tz td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}</style>
-<header class="wrap open"><p class="crumb"><a href="/hire">Services</a></p><h1>${esc(r.h1)}</h1><p class="lead">I'm Moksh Budhiraja, a full stack developer in Delhi. I build and fix web apps in Node.js, TypeScript, React, Next.js, PostgreSQL, MySQL and MongoDB for teams in ${esc(r.where)}, remotely, as a freelancer.</p><a class="cta" href="${mailR(r)}">Contact me about your project</a></header>
+<header class="wrap open"><p class="crumb"><a href="/hire">Services</a></p><h1>${esc(r.h1)}</h1><p class="lead">I'm Moksh Budhiraja, a full stack developer in Delhi. I build and fix web apps for teams in ${esc(r.where)}, remotely, as a freelancer. Node.js is my main stack, with TypeScript, React, Next.js, PostgreSQL, MySQL and MongoDB. I also take bug fixes in PHP, WordPress, Yii2 and Python.</p><a class="cta" href="${mailR(r)}">Contact me about your project</a></header>
 <section class="wrap two"><h2>Working hours</h2><p>${esc(r.gap)}</p><table class="tz"><thead><tr><th>City</th><th>Clock</th><th>Gap with India (UTC+5:30)</th></tr></thead><tbody>${rows}</tbody></table></section>
 <section class="wrap two"><h2>Price and papers</h2><ul class="list"><li>${esc(r.money)} You get a fixed price for the job before any work starts.</li><li>${esc(r.papers)}</li><li>The code and everything I make for the job are yours once it is paid.</li></ul></section>
 <section class="wrap two"><h2>What I take on</h2><ul class="more">${jobs}</ul></section>
