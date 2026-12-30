@@ -17,6 +17,9 @@
  *   data-country="IN"                       force one country
  * The visitor's country comes from, in order: ?country=XX in the address, a choice made in the picker,
  * data-country, the device time zone, the browser language. Nothing is sent anywhere to find it.
+ * Which ticket comes first: tickets for topics this visitor cared about, kept in localStorage "mb-coupons-likes" as at most 8
+ * topic words with a count (a page about fitness adds 1, a copied or opened code adds 3). It never leaves the browser.
+ * A small box shows one ticket. Every ticket says it is an ad, and shop links are rel="sponsored nofollow".
  * Where the counter ginti runs on the page, it hears which ticket was seen, copied and opened. Not by whom.
  * On the full page it also hears what was searched: the words (cleaned, at most 40 letters), whether a code was found
  * and the country the browser picked, as one event "cs:hit|none:CC:words". Not who searched. Nothing that looks like
@@ -24,12 +27,25 @@
  */
 (function () {
   "use strict";
+  /* ---------- what this visitor cared about, kept in this browser only ---------- */
+  // topic words of tickets shown on pages about that topic, and of tickets copied or opened. At most 8, no text typed.
+  function bump(L, topics, n) {
+    var o = {}; Object.keys(L || {}).forEach(function (k) { o[k] = L[k]; });
+    (topics || []).forEach(function (t) { t = String(t || "").toLowerCase(); if (/^[a-z][a-z-]{1,23}$/.test(t)) o[t] = Math.min(99, (o[t] || 0) + n); });
+    var keep = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }).slice(0, 8), r = {}; keep.forEach(function (k) { r[k] = o[k]; }); return r;
+  }
+  // tickets for topics this visitor cared about come first; equal ones keep the order of the list
+  function rank(list, L) {
+    var score = function (o) { return (o.topics || []).reduce(function (s, t) { return s + ((L || {})[t] || 0); }, 0); };
+    return list.map(function (o, i) { return [o, score(o), i]; }).sort(function (a, b) { return b[1] - a[1] || a[2] - b[2]; }).map(function (x) { return x[0]; });
+  }
+  if (typeof document === "undefined") { if (typeof module !== "undefined") module.exports = { rank: rank, bump: bump }; return; }
   var d = document, w = window;
   var me = d.currentScript || (function () { var s = d.querySelectorAll("script[src*='coupons.js']"); return s[s.length - 1]; })();
   var SRC = (me && me.src) || location.href;
   var LIST = (me && me.getAttribute("data-offers")) || new URL("coupons.json", SRC).href;
   var FORCED = me && me.getAttribute("data-country");
-  var KEY = "mb-coupons-country", SEEN = "mb-coupons-seen", WEEK = 7 * 864e5, EVERY = 5000;
+  var KEY = "mb-coupons-country", SEEN = "mb-coupons-seen", LIKES = "mb-coupons-likes", WEEK = 7 * 864e5, EVERY = 5000;
 
   /* ---------- which country ---------- */
   // time zone -> country, for the places most visitors come from. Unknown zones fall back to the browser language.
@@ -99,7 +115,7 @@
     // page mode: every code in sight, and the picker under them
     ".mbc ul.mbc-all{list-style:none;display:grid;gap:6px}.mbc-all button{width:100%;justify-content:flex-start;gap:12px;min-height:50px;padding:6px 14px;border-color:var(--mbc-line);text-align:left;white-space:normal}.mbc-all button b{font-weight:500}.mbc-all button span{font-family:Newsreader,Georgia,serif;font-size:17px;font-weight:400}",
     ".mbc-all button[aria-current=true]{border-color:var(--mbc-text);box-shadow:inset 4px 0 var(--mbc-hot)}",
-    ".mbc-bar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:16px 0 0;color:var(--mbc-soft)}.mbc-bar label{display:contents;font:inherit;color:inherit}.mbc-bar select{width:auto;min-height:46px;padding:0 10px;border:1px solid var(--mbc-line);border-radius:2px;background:#fff;color:var(--mbc-text);font:inherit;font-size:16px}",
+    ".mbc-note{margin:8px 0 0;font-size:.8em;color:var(--mbc-soft)}.mbc-bar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:16px 0 0;color:var(--mbc-soft)}.mbc-bar label{display:contents;font:inherit;color:inherit}.mbc-bar select{width:auto;min-height:46px;padding:0 10px;border:1px solid var(--mbc-line);border-radius:2px;background:#fff;color:var(--mbc-text);font:inherit;font-size:16px}",
     ".mbc-none{font-size:18px}",
     ".mbc-find{margin:0 0 16px}.mbc-find input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--mbc-line);border-radius:2px;background:#fff;color:#171614;font:inherit;font-size:17px}.mbc .mbc-hint{margin-top:6px;color:var(--mbc-soft)}",
     // side by side as soon as the box, not the screen, is wide enough
@@ -153,7 +169,7 @@
     var at = 0, moving = [], many = list.length > 1, held = !many || calm(), over = false, seen = false, timer = 0, back = 0, L = Math.max.apply(null, list.map(function (o) { return o.code.length; })), wheels = [], cards = list.map(function (o, i) { return ticket(o, i, head); }), marks = [];
     root.setAttribute("role", "group"); root.setAttribute("aria-label", many ? "Discount codes, " + list.length + " tickets" : "Discount code");
     cards.forEach(function (c) { win.appendChild(c); }); clock.style.setProperty("--n", L); clock.setAttribute("aria-hidden", "true"); for (var i = 0; i < L; i++) { wheels.push(wheel()); row.appendChild(wheels[i].box); } clock.appendChild(row);
-    copy.type = "button"; go.target = "_blank"; go.rel = "sponsored noopener"; go.textContent = "Open the shop"; does.appendChild(copy); does.appendChild(go); line.appendChild(clock); side.appendChild(line); side.appendChild(sr); side.appendChild(does);
+    copy.type = "button"; go.target = "_blank"; go.rel = "sponsored nofollow noopener"; go.textContent = "Open the shop"; does.appendChild(copy); does.appendChild(go); line.appendChild(clock); side.appendChild(line); side.appendChild(sr); side.appendChild(does);
     function text(o) { sr.textContent = "Code " + o.code + " for " + o.brand; copy.textContent = "Copy " + o.code; go.setAttribute("aria-label", "Open " + (o.site || o.brand) + " with the code " + o.code + " put in, in a new tab"); go.href = safeLink(o.link); }
     function show(to, dir, quiet) {
       to = (to + list.length) % list.length; var from = at, a = cards[from], b = cards[to]; at = to; clearTimeout(back); moving.forEach(function (m) { m.onfinish = null; m.cancel(); }); moving = [];
@@ -226,7 +242,11 @@
     var only = box.getAttribute("data-offer"), country = only ? "ALL" : box.__mbcCountry || guess(), pool = all.filter(function (o) { return only ? o.id === only : !topic || (o.topics || []).indexOf(topic) >= 0; });
     if (mode === "page" && box.__mbcQuery == null) box.__mbcQuery = (new URLSearchParams(location.search).get("q") || "").slice(0, 60);
     var q = mode === "page" ? box.__mbcQuery || "" : ""; if (q.trim()) pool = pool.filter(function (o) { return matches(o, q); });
-    var list = country === "ALL" ? pool.slice() : pool.filter(function (o) { return fits(o, country); }); if (limit) list = list.slice(0, limit);
+    var list = country === "ALL" ? pool.slice() : pool.filter(function (o) { return fits(o, country); });
+    var L = {}; try { L = JSON.parse(localStorage.getItem(LIKES) || "{}") || {}; } catch (e) {}
+    if (topic && mode !== "page" && !only && !box.__mbcNoted) { box.__mbcNoted = 1; L = bump(L, [topic], 1); try { localStorage.setItem(LIKES, JSON.stringify(L)); } catch (e) {} }
+    if (mode !== "page" && !only) list = rank(list, L);
+    if (limit) list = list.slice(0, limit); else if (small) list = list.slice(0, 1); // a small box shows one ticket: the best fit
     box.__mbcLast = list.length; box.__mbcCC = country;
     if (only && !list.length) return null; // the words on the page stay as they are
     if (mode !== "page" && (!list.length || rested(box))) { box.hidden = true; return null; }
@@ -241,6 +261,9 @@
       if (!list.length) { box.appendChild(el("p", "mbc-none", q.trim() ? "No code for \u201c" + q.trim() + "\u201d" + (country && country !== "ALL" ? " in " + nameOf(country) : "") + " yet. Searches like this tell me which shop to add next." : "No code for " + (country ? nameOf(country) : "your country") + " yet. Pick another country to see what is there.")); box.appendChild(bar); return null; }
     }
     var r = roller(box, list, mode === "page" || only ? "h2" : "h3");
+    box.appendChild(el("p", "mbc-note", "Ad: I may earn a small fee if you buy with this code."));
+    box.__mbcList = list;
+    if (!box.__mbcHeard) { box.__mbcHeard = 1; box.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("a[rel~=sponsored], button"); if (!t || !box.__mbc || !(t.rel || /^Copy /.test(t.textContent))) return; var o = box.__mbcList[box.__mbc.state().at]; if (!o) return; var M = {}; try { M = JSON.parse(localStorage.getItem(LIKES) || "{}") || {}; localStorage.setItem(LIKES, JSON.stringify(bump(M, o.topics, 3))); } catch (e2) {} }); }
     if (mode === "page" && list.length > 1) {
       var ul = el("ul", "mbc-all"); ul.setAttribute("aria-label", "All codes");
       list.forEach(function (o, i) { var li = el("li"), b = el("button"); b.type = "button"; b.appendChild(el("b", "", o.code)); b.appendChild(el("span", "", o.brand + (o.deal ? ", " + o.deal : ""))); b.setAttribute("aria-current", i === 0); b.addEventListener("click", function () { r.hold(true); var a = r.state().at; if (a !== i) r.show(i, i > a ? 1 : -1); }); r.marks.push(b); li.appendChild(b); ul.appendChild(li); });
