@@ -19,3 +19,17 @@ test('robots.txt lets search engines in and names the sitemap', () => {
   const r = fs.readFileSync(path.join(ROOT, 'public/robots.txt'), 'utf8');
   assert.match(r, /Sitemap: https:\/\/www\.mokshbudhiraja\.com\/sitemap\.xml/); assert.doesNotMatch(r, /Disallow:\s*\/\s*$/m);
 });
+
+// A new tool page is often made from another one. Seen on 30 December: a page kept the description of the tool it was
+// copied from while its page data had the new one. The two must say the same, on every tool page.
+test('every tool page says the same in its description and its page data', () => {
+  const bad = [];
+  const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tools.json'), 'utf8'));
+  for (const x of D.pages.filter(y => /tool$/.test(y.k))) {
+    const h = fs.readFileSync(path.join(ROOT, 'public/tools', x.f), 'utf8');
+    const d = ((/<meta name="description" content="([^"]*)"/.exec(h) || [])[1] || '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+    const g = JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(h)[1]), app = (g['@graph'] || [g]).find(n => n['@type'] === 'WebApplication');
+    if (app && app.description !== d) bad.push(x.p);
+  }
+  assert.deepStrictEqual(bad, []);
+});
