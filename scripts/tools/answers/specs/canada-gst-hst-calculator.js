@@ -1,6 +1,6 @@
 // GST or HST on a price, or taken out of a total, in a Canadian province. Rates from the CRA (see canada.js)
 exports.slug = 'canada-gst-hst-calculator'; exports.name = 'Canada GST/HST calculator'; exports.keepSource = /./; exports.listHead = 'Ready answers';
-exports.room = 'abroadtax'; exports.newRoom = { name: 'Sales tax abroad', c: '#7A2E1F', s: '#F2C9A0', chain: 'GST and HST in Canadian provinces, added to a price or taken out of a total, with the rates from the CRA.' };
+exports.room = 'abroadtax'; exports.newRoom = { name: 'Sales tax abroad', c: '#7A2E1F', s: '#F2C9A0', chain: 'Sales tax on a bill abroad: GST and HST in Canadian provinces, and VAT in EU countries, added to a price or taken out of a total, with official rates.' };
 exports.api = require('../canada.js');
 exports.inputs = exports.api.inputs; exports.have = []; exports.maxAlike = 0.8;
 exports.typedTitle = 'GST/HST on Any Amount in Canada, Added or Taken Out'; exports.typedLede = 'Type an amount and a province and see the GST or HST on it, or the price before tax.';
