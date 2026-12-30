@@ -170,3 +170,10 @@ test('label sheet answers: pages read back from their addresses, and the counts 
   assert.strictEqual(A.fit({ w: 63.5, h: 38.1 }).n, 21); // 3 across, 7 down with 5 mm edges and 2 mm gaps
   assert.strictEqual(A.fit({ w: 150, h: 100 }).n, 2); // 4 x 6 in shipping labels, two to a sheet
 });
+
+test('the release stamp follows the page list, so the live check waits for the new pages', () => {
+  const fs = require('fs'), V = require('../version.js');
+  const pages = JSON.parse(fs.readFileSync(V.TJ, 'utf8')).pages;
+  assert.strictEqual(fs.readFileSync(V.VF, 'utf8').trim(), V.stamp(pages));
+  assert.notStrictEqual(V.stamp(pages), V.stamp(pages.map((x, i) => i ? x : { ...x, h: 'changed' }))); // one page changes, the stamp changes
+});

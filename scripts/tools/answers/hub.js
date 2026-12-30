@@ -77,6 +77,7 @@ module.exports = function (spec, pages, day) {
   // same layout as the release writes: one page a line
   const head = Object.entries(T).filter(([k]) => k !== 'pages').map(([k, v]) => JSON.stringify(k) + ': ' + JSON.stringify(v)).join(', ');
   fs.writeFileSync(TJ, '{ ' + head + ', "pages": [\n' + T.pages.map(x => JSON.stringify(x)).join(',\n') + '\n] }\n');
+  require('../version.js').write(); // the release stamp follows the page list, so the live check waits for this release
   // the old search list goes once no page names it any more
   if (fNew !== fOld) { const still = require('child_process').spawnSync('grep', ['-rl', fOld, path.join(PUB, 'tools')], { encoding: 'utf8' }).stdout.trim(); if (!still) fs.unlinkSync(path.join(PUB, fOld.slice(1))); }
   console.log(`${add.length} pages added, ${n} answers in all, room ${spec.room} has ${count}, search list ${fNew}`);
