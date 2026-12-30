@@ -18,6 +18,7 @@ const CAREER_DATA = [
     bullets: [
       "Card generation service built on async job queues, with retry isolation so a failure in one job didn't cascade across service boundaries.",
       "News crawler on cron. Multilingual classifier, all 17 IPTC categories.",
+      "Turned the scheduled news-fetch cron into a pipeline feeding a local queue, which drove a Remotion video generator rendering news videos from pre-made templates.",
       "Node Canvas -> S3 for assets. EC2, PM2, Nginx. Ran 12 months in production."
     ]
   },
@@ -29,6 +30,16 @@ const CAREER_DATA = [
     bullets: [
       "Delivered Shopify Liquid layouts and storefront features without breaking live pages.",
       "REST APIs in Node.js, Express, Sequelize, MySQL; cleaned up slow queries on high-traffic endpoints."
+    ]
+  },
+  {
+    role: ".NET Developer Trainee",
+    company: "Minerva",
+    date: "Dec 2023 – Apr 2024",
+    desc: "First production work inside a full framework: MVC structure, data access and auth.",
+    bullets: [
+      "Built full-stack ASP.NET MVC apps on SQL Server (MS SQL) with Bootstrap UIs.",
+      "Added role-based access control (RBAC) with route guards for each user role."
     ]
   }
 ];
