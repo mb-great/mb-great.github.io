@@ -19,7 +19,8 @@
  * data-country, the device time zone, the browser language. Nothing is sent anywhere to find it.
  * Which ticket comes first: tickets for topics this visitor cared about, kept in localStorage "mb-coupons-likes" as at most 8
  * topic words with a count (a page about fitness adds 1, a copied or opened code adds 3). It never leaves the browser.
- * A small box shows one ticket. Every ticket says it is an ad, and shop links are rel="sponsored nofollow".
+ * A small box shows one ticket. A ticket I may earn from says it is an ad and its link is rel="sponsored nofollow"; a code the
+ *  shop gives everyone ("ad": false) says that instead and its link is rel="nofollow".
  * Where the counter ginti runs on the page, it hears which ticket was seen, copied and opened. Not by whom.
  * On the full page it also hears what was searched: the words (cleaned, at most 40 letters), whether a code was found
  * and the country the browser picked, as one event "cs:hit|none:CC:words". Not who searched. Nothing that looks like
@@ -169,7 +170,7 @@
     var at = 0, moving = [], many = list.length > 1, held = !many || calm(), over = false, seen = false, timer = 0, back = 0, L = Math.max.apply(null, list.map(function (o) { return o.code.length; })), wheels = [], cards = list.map(function (o, i) { return ticket(o, i, head); }), marks = [];
     root.setAttribute("role", "group"); root.setAttribute("aria-label", many ? "Discount codes, " + list.length + " tickets" : "Discount code");
     cards.forEach(function (c) { win.appendChild(c); }); clock.style.setProperty("--n", L); clock.setAttribute("aria-hidden", "true"); for (var i = 0; i < L; i++) { wheels.push(wheel()); row.appendChild(wheels[i].box); } clock.appendChild(row);
-    copy.type = "button"; go.target = "_blank"; go.rel = "sponsored nofollow noopener"; go.textContent = "Open the shop"; does.appendChild(copy); does.appendChild(go); line.appendChild(clock); side.appendChild(line); side.appendChild(sr); side.appendChild(does);
+    copy.type = "button"; go.target = "_blank"; go.rel = o.ad === false ? "nofollow noopener" : "sponsored nofollow noopener"; go.textContent = "Open the shop"; does.appendChild(copy); does.appendChild(go); line.appendChild(clock); side.appendChild(line); side.appendChild(sr); side.appendChild(does);
     function text(o) { sr.textContent = "Code " + o.code + " for " + o.brand; copy.textContent = "Copy " + o.code; go.setAttribute("aria-label", "Open " + (o.site || o.brand) + " with the code " + o.code + " put in, in a new tab"); go.href = safeLink(o.link); }
     function show(to, dir, quiet) {
       to = (to + list.length) % list.length; var from = at, a = cards[from], b = cards[to]; at = to; clearTimeout(back); moving.forEach(function (m) { m.onfinish = null; m.cancel(); }); moving = [];
@@ -261,9 +262,10 @@
       if (!list.length) { box.appendChild(el("p", "mbc-none", q.trim() ? "No code for \u201c" + q.trim() + "\u201d" + (country && country !== "ALL" ? " in " + nameOf(country) : "") + " yet. Searches like this tell me which shop to add next." : "No code for " + (country ? nameOf(country) : "your country") + " yet. Pick another country to see what is there.")); box.appendChild(bar); return null; }
     }
     var r = roller(box, list, mode === "page" || only ? "h2" : "h3");
-    box.appendChild(el("p", "mbc-note", "Ad: I may earn a small fee if you buy with this code."));
+    var ads = list.filter(function (o) { return o.ad !== false; }).length; // a code the shop gives everyone is no ad, and says so
+    box.appendChild(el("p", "mbc-note", ads === list.length ? "Ad: I may earn a small fee if you buy with this code." : ads ? "Some of these are ads: I may earn a small fee from those. The rest are codes the shops give everyone." : "Not an ad: the shop gives this code to everyone, and I earn nothing from it."));
     box.__mbcList = list;
-    if (!box.__mbcHeard) { box.__mbcHeard = 1; box.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("a[rel~=sponsored], button"); if (!t || !box.__mbc || !(t.rel || /^Copy /.test(t.textContent))) return; var o = box.__mbcList[box.__mbc.state().at]; if (!o) return; var M = {}; try { M = JSON.parse(localStorage.getItem(LIKES) || "{}") || {}; localStorage.setItem(LIKES, JSON.stringify(bump(M, o.topics, 3))); } catch (e2) {} }); }
+    if (!box.__mbcHeard) { box.__mbcHeard = 1; box.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("a[rel~=nofollow], button"); if (!t || !box.__mbc || !(t.rel || /^Copy /.test(t.textContent))) return; var o = box.__mbcList[box.__mbc.state().at]; if (!o) return; var M = {}; try { M = JSON.parse(localStorage.getItem(LIKES) || "{}") || {}; localStorage.setItem(LIKES, JSON.stringify(bump(M, o.topics, 3))); } catch (e2) {} }); }
     if (mode === "page" && list.length > 1) {
       var ul = el("ul", "mbc-all"); ul.setAttribute("aria-label", "All codes");
       list.forEach(function (o, i) { var li = el("li"), b = el("button"); b.type = "button"; b.appendChild(el("b", "", o.code)); b.appendChild(el("span", "", o.brand + (o.deal ? ", " + o.deal : ""))); b.setAttribute("aria-current", i === 0); b.addEventListener("click", function () { r.hold(true); var a = r.state().at; if (a !== i) r.show(i, i > a ? 1 : -1); }); r.marks.push(b); li.appendChild(b); ul.appendChild(li); });

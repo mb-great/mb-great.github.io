@@ -19,8 +19,8 @@ export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
 
 /** one offer as plain text, for search engines and for people without JavaScript. coupons.js puts the rolling ticket in its place */
 export const plain = (o: Offer, own = false) =>
-  `<article class="plain"><p><b>Ad</b></p><h2>${own ? "" : `<a href="/coupons/${o.page}">`}${esc(o.brand)} coupon code ${esc(o.code)}${own ? "" : "</a>"}: ${esc(o.deal)}</h2><p>${esc(o.what)}</p><p>${esc(o.tested)}</p><p>${esc(o.note)}</p>` +
-  `<p><a href="${esc(o.link)}" rel="sponsored noopener" target="_blank">Open ${esc(o.site)} with the code</a></p></article>`;
+  `<article class="plain"><p><b>${o.ad === false ? "Not an ad" : "Ad"}</b></p><h2>${own ? "" : `<a href="/coupons/${o.page}">`}${esc(o.brand)} coupon code ${esc(o.code)}${own ? "" : "</a>"}: ${esc(o.deal)}</h2><p>${esc(o.what)}</p><p>${esc(o.tested)}</p><p>${esc(o.note)}</p>` +
+  `<p><a href="${esc(o.link)}" rel="${o.ad === false ? "nofollow noopener" : "sponsored noopener"}" target="_blank">Open ${esc(o.site)} with the code</a></p></article>`;
 
 /** one offer in the form search engines read: a code from a shop, for these countries. No price, because it differs per cart */
 export const offerLd = (o: Offer) => ({

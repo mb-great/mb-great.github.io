@@ -1,5 +1,5 @@
 {
-  "note": "The only place to edit offers. countries: two-letter codes, or [\"ALL\"]. topics: what pages an offer fits (empty = any). page: the address under /coupons, its words are in site/coupons/<page>.html. day: when the code was last tried in a cart, change it together with \"tested\". An offer stays until it is removed here.",
+  "note": "The only place to edit offers. countries: two-letter codes, or [\"ALL\"]. topics: what pages an offer fits (empty = any). page: the address under /coupons, its words are in site/coupons/<page>.html. day: when the code was last tried in a cart, change it together with \"tested\". ad: true when I or family may earn from the code, false for a code the shop gives everyone. An offer stays until it is removed here.",
   "offers": [
     {
       "id": "trydent-mb10",
@@ -19,7 +19,8 @@
       "tested": "Tested on 25 December 2026: ₹899 went down to ₹809.10.",
       "note": "My own code. I may earn a commission, and I worked on this shop's website.",
       "page": "trydent",
-      "day": "2026-12-25"
+      "day": "2026-12-25",
+      "ad": true
     },
     {
       "id": "rippedup-ab10",
@@ -39,7 +40,117 @@
       "tested": "Tested on 25 December 2026, on carts of ₹799 and ₹5,593.",
       "note": "My brother's code. He or I may earn a commission.",
       "page": "ripped-up-nutrition",
-      "day": "2026-12-25"
+      "day": "2026-12-25",
+      "ad": true
+    },
+    {
+      "id": "sleepyowl-spl10",
+      "countries": [
+        "IN"
+      ],
+      "topics": [
+        "coffee",
+        "food",
+        "kitchen"
+      ],
+      "brand": "Sleepy Owl Coffee",
+      "what": "Cold brew packs, instant coffee and coffee gear.",
+      "deal": "10% off",
+      "code": "SPL10",
+      "site": "sleepyowl.co",
+      "link": "https://sleepyowl.co/discount/SPL10",
+      "tested": "Tried in the shop's cart on 27 December 2026: ₹1,199 went down to ₹1,079.10.",
+      "note": "Not my code, the shop gives it to everyone. I earn nothing from it.",
+      "page": "sleepy-owl-coffee",
+      "day": "2026-12-27",
+      "ad": false
+    },
+    {
+      "id": "themancompany-welcome10",
+      "countries": [
+        "IN"
+      ],
+      "topics": [
+        "grooming",
+        "fitness",
+        "gifts"
+      ],
+      "brand": "The Man Company",
+      "what": "Men's grooming: body lotions, face wash, perfume and gift kits.",
+      "deal": "10% off",
+      "code": "WELCOME10",
+      "site": "themancompany.com",
+      "link": "https://www.themancompany.com/discount/WELCOME10",
+      "tested": "Tried in the shop's cart on 27 December 2026: two lotions of ₹279 went down from ₹558 to ₹502.20.",
+      "note": "Not my code, the shop gives it to everyone. I earn nothing from it.",
+      "page": "the-man-company",
+      "day": "2026-12-27",
+      "ad": false
+    },
+    {
+      "id": "ragecoffee-vk100",
+      "countries": [
+        "IN"
+      ],
+      "topics": [
+        "coffee",
+        "food",
+        "kitchen"
+      ],
+      "brand": "Rage Coffee",
+      "what": "Instant coffee, sachets and frother kits.",
+      "deal": "₹100 off",
+      "code": "VK100",
+      "site": "ragecoffee.com",
+      "link": "https://ragecoffee.com/discount/VK100",
+      "tested": "Tried in the shop's cart on 27 December 2026: ₹837 went down to ₹737.",
+      "note": "Not my code, the shop gives it to everyone. I earn nothing from it.",
+      "page": "rage-coffee",
+      "day": "2026-12-27",
+      "ad": false
+    },
+    {
+      "id": "beardo-beardo10",
+      "countries": [
+        "IN"
+      ],
+      "topics": [
+        "grooming",
+        "gifts"
+      ],
+      "brand": "Beardo",
+      "what": "Beard oils, perfumes and grooming kits for men.",
+      "deal": "10% off",
+      "code": "BEARDO10",
+      "site": "beardo.in",
+      "link": "https://beardo.in/discount/BEARDO10",
+      "tested": "Tried in the shop's cart on 27 December 2026: ₹999 went down to ₹899.10.",
+      "note": "Not my code, the shop gives it to everyone. I earn nothing from it.",
+      "page": "beardo",
+      "day": "2026-12-27",
+      "ad": false
+    },
+    {
+      "id": "boat-welcome5",
+      "countries": [
+        "IN"
+      ],
+      "topics": [
+        "electronics",
+        "music",
+        "gifts"
+      ],
+      "brand": "boAt",
+      "what": "Earphones, headphones, speakers and smartwatches.",
+      "deal": "5% off",
+      "code": "WELCOME5",
+      "site": "www.boat-lifestyle.com",
+      "link": "https://www.boat-lifestyle.com/discount/WELCOME5",
+      "tested": "Tried in the shop's cart on 27 December 2026: ₹2,299 went down to ₹2,184.05.",
+      "note": "Not my code, the shop gives it to everyone. I earn nothing from it.",
+      "page": "boat",
+      "day": "2026-12-27",
+      "ad": false
     }
   ]
 }
