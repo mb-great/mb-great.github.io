@@ -32,6 +32,10 @@
   ],
   "rewrites": [
     {
+      "source": "/tools/:tool(pay-per-hour-month-year)/v/:value([a-z0-9-]{3,60})",
+      "destination": "/tools/:tool/v"
+    },
+    {
       "source": "/:path((?!demos/).*)",
       "has": [
         {
