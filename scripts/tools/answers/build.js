@@ -6,14 +6,21 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { JSDOM } = require('jsdom');
 const L = require('./lib.js');
 const ROOT = path.join(__dirname, '../../..'), PUB = path.join(ROOT, 'public'), SITE = 'https://www.mokshbudhiraja.com';
+// A one-file tool keeps what was typed under its own name (tk:<slug>), so the numbers of one answer would come back on the next
+// answer of the same tool. On an answer page it keeps them under the page's address instead, as the folder tools do (page:1).
+const ownKeep = html => html.replace(/TK\.boot\(\{slug:/g, 'TK.boot({page:1,slug:');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const hash = (s, n) => crypto.createHash('sha256').update(s).digest('hex').slice(0, n);
 
+// a tool is a folder (tools/<slug>/index.html, its script under /tools/a/) or one file (tools/<slug>.html, script inside)
+const toolFile = slug => fs.existsSync(`${PUB}/tools/${slug}/index.html`) ? `tools/${slug}/index.html` : `tools/${slug}.html`;
 async function drawOut(slug, inputs) {
-  const html = fs.readFileSync(`${PUB}/tools/${slug}/index.html`, 'utf8').replace(/<script async src="https:\/\/ginti[^>]*><\/script>/, '');
+  const html = fs.readFileSync(`${PUB}/${toolFile(slug)}`, 'utf8').replace(/<script async src="https:\/\/ginti[^>]*><\/script>/, '');
   const dom = new JSDOM(html, { runScripts: 'outside-only', url: `${SITE}/tools/${slug}`, pretendToBeVisual: true }), w = dom.window;
   w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} }); w.HTMLElement.prototype.scrollIntoView = function () {};
-  for (const s of [...html.matchAll(/<script src="(\/tools\/a\/[^"]+)"/g)].map(m => m[1]).filter(s => !/\/fit-/.test(s))) w.eval(fs.readFileSync(PUB + s, 'utf8'));
+  for (const m of html.matchAll(/<script( src="(\/tools\/a\/[^"]+)")?>([\s\S]*?)<\/script>/g)) { // in page order, as a browser runs them
+    if (m[2]) { if (!/\/fit-/.test(m[2])) w.eval(fs.readFileSync(PUB + m[2], 'utf8')); } else if (m[3].trim()) w.eval(m[3]);
+  }
   w.document.dispatchEvent(new w.Event('DOMContentLoaded')); await new Promise(r => setTimeout(r, 30));
   const f = w.document.getElementById('f');
   for (const [k, v] of Object.entries(inputs)) { const e = f.elements[k]; e.value = String(v); e.dispatchEvent(new w.Event('change', { bubbles: true })); }
@@ -74,15 +81,15 @@ async function page(v, all, spec, tpl, day) {
   for (const n of W.show || []) if (!shown.includes(n)) throw new Error(sl + ': the page says ' + n + ', the calculator does not show it');
   $('#tool').insertAdjacentHTML('afterend', S.html);
   const src = [...d.querySelectorAll('main > section')].find(s => /Sources/.test(s.textContent.slice(0, 20)));
-  if (src) [...src.querySelectorAll('li')].forEach(li => { if (!/RBI|rupee/i.test(li.textContent)) li.remove(); });
+  if (src) [...src.querySelectorAll('li')].forEach(li => { if (!(spec.keepSource || /RBI|rupee/i).test(li.textContent)) li.remove(); });
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'WebPage', name: W.h1, description: W.desc, url, isPartOf: { '@type': 'WebApplication', name: spec.name, url: `${SITE}/tools/${spec.slug}` } },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'All tools', item: `${SITE}/tools` }, { '@type': 'ListItem', position: 2, name: spec.name, item: `${SITE}/tools/${spec.slug}` }, { '@type': 'ListItem', position: 3, name: W.h1, item: url }] },
     { '@type': 'FAQPage', mainEntity: S.faq.map(([a, b]) => ({ '@type': 'Question', name: a, acceptedAnswer: { '@type': 'Answer', text: b } })) }] };
   $('script[type="application/ld+json"]').textContent = JSON.stringify(ld);
-  const html = '<!doctype html>\n' + d.documentElement.outerHTML + '\n';
+  const html = ownKeep('<!doctype html>\n' + d.documentElement.outerHTML + '\n');
   dom.window.close();
-  return { v, sl, W, html, text: html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') };
+  return { v, sl, W, html, text: html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') };
 }
 
 // The page for any typed value: /tools/<tool>/v/<value> is sent this one file (vercel.json), which reads the address,
@@ -96,7 +103,7 @@ function typedPage(spec, tpl, all) {
   [...d.querySelectorAll('main > section')].filter(s => s.id !== 'tool' && !/Sources/.test(s.querySelector('h2') && s.querySelector('h2').textContent)).forEach(s => s.remove());
   $('#tool').insertAdjacentHTML('afterend', '<section class="wrap"><h2>Close to this one</h2><ul class="vals" id="near"></ul></section>');
   const src = [...d.querySelectorAll('main > section')].find(s => /Sources/.test(s.textContent.slice(0, 20)));
-  if (src) [...src.querySelectorAll('li')].forEach(li => { if (!/RBI|rupee/i.test(li.textContent)) li.remove(); });
+  if (src) [...src.querySelectorAll('li')].forEach(li => { if (!(spec.keepSource || /RBI|rupee/i).test(li.textContent)) li.remove(); });
   $('meta[name=description]').insertAdjacentHTML('afterend', '<meta name="robots" content="noindex, follow">');
   $('header.wrap h1').textContent = spec.name; $('header.wrap .lede').textContent = spec.typedLede || 'Type a pay and see it by the hour, day, week, month and year.';
   const made = all;
@@ -117,12 +124,12 @@ document.getElementById('near').innerHTML=pool.slice(0,6).map(function(x){return
   d.title = spec.typedTitle || spec.name + ': any amount you type';
   for (const [q, a] of [['meta[name=description]', 'content'], ['meta[property="og:description"]', 'content']]) $(q).setAttribute(a, spec.typedDesc || 'Type any pay, by the hour, day, week, month or year, and see all the others, in dollars, euro, pounds, dirham or rupees.');
   $('meta[property="og:title"]').setAttribute('content', d.title);
-  const html = '<!doctype html>\n' + d.documentElement.outerHTML + '\n'; dom.window.close(); return html;
+  const html = ownKeep('<!doctype html>\n' + d.documentElement.outerHTML + '\n'); dom.window.close(); return html;
 }
 
 // a tool with no answer yet: its own page becomes the frame (same head, form, scripts), with the crumb pointing to the tool
 function fromToolPage(spec) {
-  const dom = new JSDOM(fs.readFileSync(`${PUB}/tools/${spec.slug}/index.html`, 'utf8')), d = dom.window.document;
+  const dom = new JSDOM(fs.readFileSync(`${PUB}/${toolFile(spec.slug)}`, 'utf8')), d = dom.window.document;
   d.querySelector('.crumb').innerHTML = `<a href="/tools">All tools</a> / <a href="/tools/${spec.slug}">${esc(spec.name)}</a>`;
   [...d.querySelectorAll('main > section')].filter(s => s.id !== 'tool' && !/Sources/.test((s.querySelector('h2') || {}).textContent || '')).forEach(s => s.remove());
   const html = '<!doctype html>\n' + d.documentElement.outerHTML; dom.window.close(); return html;
@@ -142,9 +149,10 @@ async function main() {
   console.log('most alike pair', worst[0].toFixed(2), worst[1], worst[2]);
   if (worst[0] > spec.maxAlike) throw new Error('two pages are too alike: ' + worst.join(' '));
   for (const p of pages) { if (/undefined|\bNaN\b|\[object|Infinity/.test(p.text)) throw new Error('bad value on ' + p.sl); if (L.badWords(p.text)) throw new Error('word or mark on ' + p.sl); }
+  fs.mkdirSync(`${PUB}/tools/${slug}`, { recursive: true });
   for (const p of pages) fs.writeFileSync(`${PUB}/tools/${slug}/${p.sl}.html`, p.html);
   if (spec.parse !== false) fs.writeFileSync(`${PUB}/tools/${slug}/v.html`, typedPage(spec, tpl, all));
   require('./hub.js')(spec, pages, day);
 }
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
-module.exports = { drawOut, page };
+module.exports = { drawOut, page, toolFile };

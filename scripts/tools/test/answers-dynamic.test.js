@@ -76,3 +76,22 @@ test('the page check lets a typed-value page stay out of the list, and nothing e
   fs.writeFileSync(path.join(root, 'tools/t/w.html'), '<meta name="robots" content="noindex, follow">');
   assert.ok(P.list(root, D).includes('nobody listed t/w.html'));
 });
+
+test('getting-paid answers: every made page reads back from its own address, and the sums match the tools', () => {
+  const F = require('../answers/fees.js');
+  for (const s of ['razorpay-fee-calculator', 'usd-invoice-fee-calculator', 'freelance-rate-calculator']) {
+    const spec = require('../answers/specs/' + s + '.js'), A = spec.api;
+    for (const v of spec.values) assert.strictEqual(JSON.stringify(A.parse(A.slug(v))), JSON.stringify(v), s + ' ' + A.slug(v));
+    assert.strictEqual(A.parse('nothing-here'), null);
+  }
+  const R = F({ kind: 'rzp' });
+  assert.deepStrictEqual(R.rzp(1000, 2), { a: 1000, fee: 20, gst: 3.6, net: 976.4 }); // Razorpay: 2%, then 18% GST on the fee only
+  const g = R.rzpGet(1000, 2); assert.ok(g.net >= 1000 && R.rzp(g.a - 0.01, 2).net < 1000); // the smallest charge that leaves the full amount
+  assert.strictEqual(Math.ceil(F({ kind: 'rate' }).rate(100000, 15000, 15, 6, 40, 60).r), 1442);
+});
+
+test('answers of a one-file tool keep typed numbers under their own address, so one answer never opens with another one\'s numbers', () => {
+  const fs = require('fs'), path = require('path'), T = require('../../../data/tools.json'), pub = path.join(__dirname, '../../../public/tools');
+  const bad = T.pages.filter(x => x.k === 'answer').filter(x => { const h = fs.readFileSync(path.join(pub, x.f), 'utf8'); return /TK\.boot\(\{slug:/.test(h); }).map(x => x.p);
+  assert.deepStrictEqual(bad, []);
+});
