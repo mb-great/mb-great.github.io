@@ -102,6 +102,21 @@ test('parcel answers: every made page reads back from its own address, and the s
   assert.strictEqual(P({ kind: 'cbm', fill: 85 }).fit({ l: 60, w: 40, h: 40 }, 33.2), 293); // 33.2 x 0.85 / 0.096 = 293.9
 });
 
+test('attendance and GST answers: every made page reads back from its own address, and the sums match the tools', () => {
+  const C = require('../answers/calc.js');
+  for (const s of ['attendance-75', 'gst-round-total']) {
+    const spec = require('../answers/specs/' + s + '.js'), A = spec.api;
+    for (const v of spec.values) assert.strictEqual(JSON.stringify(A.parse(A.slug(v))), JSON.stringify(v), s + ' ' + A.slug(v));
+    assert.strictEqual(A.parse('nothing-here'), null);
+  }
+  const A = C({ kind: 'att' }); // 55 of 70 is 78.6%: 55 / 0.75 = 73.3, so 3 more can be missed; 50 of 80 needs 40 in a row (90 of 120)
+  assert.deepStrictEqual([A.att(55, 70, 75).skip, A.att(50, 80, 75).need], [3, 40]);
+  const G = C({ kind: 'gst' });
+  assert.deepStrictEqual(G.gst(1000, 18, false), { base: 1000, half: 90, tax: 180, total: 1180, ro: 0 });
+  assert.strictEqual(G.gst(1180, 18, true).base, 1000);
+  assert.strictEqual(G.gst(999, 18, false).total, 1179); // 1,178.82 rounded to the rupee, as the tool's bill does
+});
+
 test('answers of a one-file tool keep typed numbers under their own address, so one answer never opens with another one\'s numbers', () => {
   const fs = require('fs'), path = require('path'), T = require('../../../data/tools.json'), pub = path.join(__dirname, '../../../public/tools');
   const bad = T.pages.filter(x => x.k === 'answer').filter(x => { const h = fs.readFileSync(path.join(pub, x.f), 'utf8'); return /TK\.boot\(\{slug:/.test(h); }).map(x => x.p);
