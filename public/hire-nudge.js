@@ -2,7 +2,7 @@
 // a corner card after 60% of the page or 45 seconds, one line after a few minutes on a page, and a line for visitors
 // from a country with its own page. Nothing covers the page, nothing redirects, and a closed nudge stays away for a day.
 (function () {
-  if (/^\/contact/.test(location.pathname)) return;
+  if (/^\/(contact|hire)/.test(location.pathname)) return;
   var DAY = 864e5, get = function (k) { try { return +localStorage.getItem(k) || 0; } catch (e) { return 0; } }, put = function (k) { try { localStorage.setItem(k, Date.now()); } catch (e) {} };
   if (Date.now() - get('mb-asked') < 30 * DAY) return;
   var css = '.mbn{position:fixed;z-index:50;right:16px;bottom:16px;max-width:320px;background:#171614;color:#FBFAF7;border-radius:6px;padding:14px 44px 14px 16px;font:15px/1.45 Georgia,serif;box-shadow:0 6px 24px rgba(0,0,0,.18)}' +
@@ -17,7 +17,7 @@
     d.querySelector('a').addEventListener('click', function () { put(key); });
     document.body.appendChild(d); open = d; return true;
   };
-  var card = function () { show('mb-card', 'Need something built or fixed? <a href="/contact">Tell me what you need</a>.'); };
+  var card = function () { show('mb-card', 'Need something built or fixed? <a href="/contact">Contact me</a>.'); };
   var t = setTimeout(card, 45e3), seen = false;
   addEventListener('scroll', function () { if (seen) return; var h = document.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight >= 0.6) { seen = true; clearTimeout(t); card(); } }, { passive: true });
   if (!get('mb-egg')) setTimeout(function () { if (show('mb-egg', 'Still here? You would be a good client. <a href="/contact">Say hello</a>.', true)) put('mb-egg'); }, 240e3);

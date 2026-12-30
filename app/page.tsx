@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
 import Timeline from "@/components/Timeline";
+import Services from "@/components/Services";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -11,6 +12,7 @@ export default function Home() {
       <main>
         <Hero />
         <Projects />
+        <Services />
         <Timeline />
       </main>
       <Footer />

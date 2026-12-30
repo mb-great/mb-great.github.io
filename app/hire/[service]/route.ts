@@ -22,7 +22,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ service: s
       provider: { "@type": "Person", name: "Moksh Budhiraja", url: SITE, address: { "@type": "PostalAddress", addressLocality: "Delhi", addressCountry: "IN" } },
       areaServed: area,
     };
-    return page("hire/" + slug, {}, [["Hire me", "hire"]], [ld]);
+    return page("hire/" + slug, {}, [["Services", "hire"]], [ld]);
   }
   const s = list.services.find((x) => x.slug + ".html" === service);
   if (!s) throw new Error("no service for " + service);
@@ -31,5 +31,5 @@ export async function GET(_: Request, { params }: { params: Promise<{ service: s
     provider: { "@type": "Person", name: "Moksh Budhiraja", url: SITE, address: { "@type": "PostalAddress", addressLocality: "Delhi", addressCountry: "IN" } },
     areaServed: [{ "@type": "Country", name: "India" }, { "@type": "Place", name: "Worldwide" }],
   };
-  return page("hire/" + s.slug, {}, [["Hire me", "hire"]], [ld]);
+  return page("hire/" + s.slug, {}, [["Services", "hire"]], [ld]);
 }
