@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   // Title targets terms people actually search. "Backend engineer" has effectively
   // no commercial search demand; "razorpay integration" and "webhook" do.
-  title: "Moksh Budhiraja — Full Stack Developer | Razorpay, Webhooks, Node.js",
+  title: "Moksh Budhiraja, full stack developer in Delhi: Node.js, Razorpay and webhooks",
   description:
     "Full stack developer in Delhi. Razorpay subscriptions, webhook state machines, OAuth2, queues and deployment. Available for freelance and contract work.",
   keywords: [
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
     type: "profile",
     url: SITE,
     siteName: "Moksh Budhiraja",
-    title: "Moksh Budhiraja — Full Stack Developer",
+    title: "Moksh Budhiraja, full stack developer",
     description:
       "Razorpay subscriptions, webhook state machines, queues and deployment. Freelance and contract work.",
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Moksh Budhiraja — Full Stack Developer",
+    title: "Moksh Budhiraja, full stack developer",
     description:
       "Razorpay subscriptions, webhook state machines, queues and deployment.",
   },

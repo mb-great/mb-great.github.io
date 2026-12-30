@@ -4,7 +4,7 @@
    "slug": "bug-fixing",
    "type": "Bug fixing",
    "phrase": "fix website bug; Node.js and Next.js bug fixing",
-   "title": "Fix a Website or App Bug: Node.js, Express, Next.js, React",
+   "title": "Fix a website or app bug in Node.js, Express, Next.js or React",
    "desc": "Website or app broken? I find the cause, fix it with a test and explain it plainly. Node.js, Express, TypeScript, Next.js and React. Freelance, Delhi.",
    "h1": "Website and app bug fixing",
    "lead": "Something broke and you need it working again. Send me the error, the repo or a screen recording, and I find the cause first. Then I fix it, test it and explain it in plain words.",
@@ -26,7 +26,7 @@
    "slug": "frontend-bug-fixing",
    "type": "Bug fixing",
    "phrase": "React, Vue and Angular bug fixing",
-   "title": "React, Vue and Angular Bug Fixing, Freelance",
+   "title": "React, Vue and Angular bug fixing by a freelance developer",
    "desc": "A React, Vue or Angular app that renders blank, breaks a form or slows down? I find the cause, fix it and explain it plainly. Freelance developer, Delhi.",
    "h1": "React, Vue and Angular bug fixing",
    "lead": "The page loads blank, a form stops sending, or the app slows to a crawl. Send me the error or a screen recording, and I find the cause before I change anything.",
@@ -47,7 +47,7 @@
    "slug": "sql-database",
    "type": "Database development",
    "phrase": "SQL database help; fix slow SQL queries; PostgreSQL, MySQL and Supabase developer",
-   "title": "SQL Database Help: PostgreSQL, MySQL and Supabase",
+   "title": "SQL database help for PostgreSQL, MySQL and Supabase",
    "desc": "Slow SQL queries made fast, schemas and migrations, Supabase row level security fixed. PostgreSQL and MySQL. Freelance database developer in Delhi.",
    "h1": "SQL database help: PostgreSQL, MySQL and Supabase",
    "lead": "Your data decides how far an app can go. I make slow queries fast, design tables that fit the business and lock them down, on PostgreSQL, MySQL or Supabase.",
@@ -68,7 +68,7 @@
    "slug": "mongodb",
    "type": "Database development",
    "phrase": "MongoDB query and schema fixes",
-   "title": "MongoDB Help: Slow Queries, Indexes and Schema Fixes",
+   "title": "MongoDB help with slow queries, indexes and schemas",
    "desc": "Slow MongoDB queries and aggregations made fast with the right indexes, schemas that fit the app, and Node.js code that talks to them well. Freelance, Delhi.",
    "h1": "MongoDB queries, indexes and schema fixes",
    "lead": "A MongoDB app gets slow as the data grows. I find the queries that hurt, add the indexes they need, and reshape documents where that is the real cause.",
@@ -89,7 +89,7 @@
    "slug": "razorpay-integration",
    "type": "Payment integration",
    "phrase": "Razorpay integration developer",
-   "title": "Razorpay Integration Developer: Payments, Webhooks, Subscriptions",
+   "title": "Razorpay integration developer for payments and webhooks",
    "desc": "Razorpay checkout, subscriptions and webhooks set up or fixed, with verified signatures and no double orders. By the developer of a SaaS billing engine.",
    "h1": "Razorpay integration and fixes",
    "lead": "Payments are the part that has to be right every time. I set up Razorpay checkout, subscriptions and webhooks, or fix the ones that misbehave, so an order is paid once and marked once.",
@@ -110,7 +110,7 @@
    "slug": "shopify-store-setup",
    "type": "Online store setup",
    "phrase": "Shopify store setup",
-   "title": "Shopify Store Setup in India: Payments, Domain and Launch",
+   "title": "Shopify store setup in India, from payments to launch",
    "desc": "Shopify store set up and launched: theme, products, payments, shipping, your own domain and DNS. Live stores I built are linked below. Freelance, Delhi.",
    "h1": "Shopify store setup and launch",
    "lead": "You want to sell online without fighting the setup. I set up the store, connect payments and shipping, point your domain at it and check it from the first visit to the order mail.",
@@ -132,7 +132,7 @@
    "slug": "aws-deployment",
    "type": "Deployment",
    "phrase": "deploy Node.js app on AWS",
-   "title": "Deploy a Node.js or Next.js App on AWS, Fixed and Monitored",
+   "title": "Deploy a Node.js or Next.js app on AWS, with monitoring",
    "desc": "Node.js and Next.js apps deployed on AWS EC2 with Nginx, PM2 and SSL, or on Vercel. Domain, DNS and restarts that work. Freelance developer in India.",
    "h1": "Deploy a Node.js or Next.js app on AWS",
    "lead": "It runs on your laptop but not on the server. I put it on AWS or Vercel, behind your domain with SSL, and set it up so it comes back after a crash or a reboot.",
@@ -153,7 +153,7 @@
    "slug": "web-scraping",
    "type": "Web scraping",
    "phrase": "Python web scraping",
-   "title": "Python Web Scraping and Data Extraction, Freelance",
+   "title": "Python web scraping and data extraction, freelance",
    "desc": "Public data pulled from websites into clean CSV, sheets or a database, with Python or Node.js. Runs on a schedule, polite to the site. Freelance, India.",
    "h1": "Web scraping and data extraction",
    "lead": "You need data that sits on websites, in a sheet you can use. I write a scraper that reads public pages, cleans what it finds and delivers it on the schedule you need.",
@@ -172,7 +172,7 @@
    "slug": "small-business-apps",
    "type": "Business software",
    "phrase": "custom ERP for small business",
-   "title": "Small Business Apps and Simple ERP, Built to Fit",
+   "title": "Small business apps and a simple custom ERP",
    "desc": "Stock, orders, invoices, dues and staff in one simple web app for a small business. Runs on phone and laptop, no big ERP licence. Freelance developer, Delhi.",
    "h1": "Small business apps and simple ERP",
    "lead": "A big ERP is too much for a small business, and a pile of sheets is too little. I build the few screens you need, in a web app that runs on phone and laptop.",
@@ -195,22 +195,22 @@
    "slug": "usa",
    "name": "US",
    "h1": "Remote Node.js and full stack developer for US teams",
-   "title": "Hire a Remote Node.js Developer from India for US Teams",
+   "title": "Hire a remote Node.js developer from India for US teams",
    "desc": "Offshore Node.js, React and PostgreSQL work for US teams, quoted in USD. How the time gap with India works, invoicing, and the W-8BEN form. Freelance, Delhi.",
    "zones": [
     [
      "New York, Boston",
-     "UTC−5 (winter), UTC−4 (summer)",
+     "UTC-5 (winter), UTC-4 (summer)",
      "10 h 30 min (winter), 9 h 30 min (summer)"
     ],
     [
      "Chicago",
-     "UTC−6, UTC−5",
+     "UTC-6, UTC-5",
      "11 h 30 min, 10 h 30 min"
     ],
     [
      "San Francisco, Seattle",
-     "UTC−8, UTC−7",
+     "UTC-8, UTC-7",
      "13 h 30 min, 12 h 30 min"
     ]
    ],
@@ -225,7 +225,7 @@
    "slug": "uk",
    "name": "UK",
    "h1": "Remote Node.js and full stack developer for UK teams",
-   "title": "Hire a Remote Developer from India for UK Teams",
+   "title": "Hire a remote developer from India for UK teams",
    "desc": "Remote Node.js, React and PostgreSQL work for UK teams, quoted in GBP. Your morning is my afternoon, so a working day overlaps. Freelance developer in Delhi.",
    "zones": [
     [
@@ -245,7 +245,7 @@
    "slug": "europe",
    "name": "EU",
    "h1": "Remote Node.js and full stack developer for European teams",
-   "title": "Hire a Remote Developer from India for European Teams",
+   "title": "Hire a remote developer from India for teams in Europe",
    "desc": "Remote Node.js, React and PostgreSQL work for teams in the EU, quoted in EUR. Long working-day overlap with Central Europe, GDPR handled in writing. Freelance, Delhi.",
    "zones": [
     [
@@ -270,22 +270,22 @@
    "slug": "canada",
    "name": "Canada",
    "h1": "Remote Node.js and full stack developer for Canadian teams",
-   "title": "Hire a Remote Node.js Developer from India for Canada",
+   "title": "Hire a remote Node.js developer from India for Canada",
    "desc": "Remote Node.js, React and PostgreSQL work for teams in Canada, quoted in CAD or USD. How the gap with India works, invoicing and privacy. Freelance, Delhi.",
    "zones": [
     [
      "Toronto, Montreal",
-     "UTC−5 (winter), UTC−4 (summer)",
+     "UTC-5 (winter), UTC-4 (summer)",
      "10 h 30 min (winter), 9 h 30 min (summer)"
     ],
     [
      "Calgary",
-     "UTC−7, UTC−6",
+     "UTC-7, UTC-6",
      "12 h 30 min, 11 h 30 min"
     ],
     [
      "Vancouver",
-     "UTC−8, UTC−7",
+     "UTC-8, UTC-7",
      "13 h 30 min, 12 h 30 min"
     ]
    ],
@@ -300,7 +300,7 @@
    "slug": "australia",
    "name": "Australia",
    "h1": "Remote Node.js and full stack developer for Australian teams",
-   "title": "Hire a Remote Developer from India for Australia",
+   "title": "Hire a remote developer from India for Australia",
    "desc": "Remote Node.js, React and PostgreSQL work for teams in Australia, quoted in AUD. Sydney is only a few hours ahead of India, so the days overlap. Freelance, Delhi.",
    "zones": [
     [

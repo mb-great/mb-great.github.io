@@ -9,7 +9,7 @@ export default function Hero() {
     <section id="top" className="page pt-14 sm:pt-[88px] pb-14 sm:pb-20 scroll-mt-20">
       <div className="rise">
         <h1 className="font-heading font-extrabold text-[clamp(36px,5.5vw,64px)] leading-[1.05] tracking-[-0.03em] text-balance max-w-[15ch] sm:max-w-[18ch]">
-          I build it, ship it, and hand you something that runs.
+          I build your app and hand it over running.
         </h1>
         <p className="text-[18px] sm:text-[19px] text-muted max-w-[52ch] leading-relaxed mt-5">
           Not a repo and a login you&apos;ll never touch.
