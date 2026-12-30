@@ -12,7 +12,7 @@ ul.list{margin:0 0 0 22px}ul.list li{padding:4px 0;max-width:62ch}
 </style>`;
 for (const s of services) {
   const others = services.filter((x) => x !== s).map((x) => `<li><a href="/hire/${x.slug}">${esc(x.h1)}</a></li>`).join("");
-  const mail = `mailto:mb@mokshbudhiraja.com?subject=${encodeURIComponent(s.h1)}`;
+  const mail = `/contact?service=${s.slug}`;
   writeFileSync(new URL(`./${s.slug}.html`, import.meta.url), `<!-- title: ${s.title} -->
 <!-- desc: ${s.desc} -->
 <!-- name: ${s.h1} -->
@@ -21,12 +21,12 @@ ${css}
 <header class="wrap open"><p class="crumb"><a href="/hire">Hire me</a></p><h1>${esc(s.h1)}</h1><p class="lead">${esc(s.lead)}</p><a class="cta" href="${mail}">Write to me about it</a></header>
 <section class="wrap two"><h2>What I take on</h2><ul class="list">${s.does.map((d) => `<li>${esc(d)}</li>`).join("")}</ul></section>
 <section class="wrap two"><h2>Work it rests on</h2><ul class="list">${s.proof.map((d) => `<li>${esc(d)}</li>`).join("")}</ul><p>More in <a href="/#proof">the client work on the home page</a>.</p></section>
-<section class="wrap two"><h2>How it goes</h2><ol class="list"><li>You send what is wrong or what you need, with a link or a screenshot.</li><li>I reply within 12 hours (IST) with what I think the cause or the plan is, and a price for the job.</li><li>You say yes, I do the work and show you the result before you pay the rest.</li></ol><p>Write to <a href="${mail}">mb@mokshbudhiraja.com</a>. I work from Delhi, for clients in India and abroad.</p></section>
+<section class="wrap two"><h2>How it goes</h2><ol class="list"><li>You send what is wrong or what you need, with a link or a screenshot.</li><li>I reply within 12 hours (IST) with what I think the cause or the plan is, and a price for the job.</li><li>You say yes, I do the work and show you the result before you pay the rest.</li></ol><p>Send it through <a href="${mail}">the contact form</a>, or write to <a href="mailto:mb@mokshbudhiraja.com">mb@mokshbudhiraja.com</a>. I work from Delhi, for clients in India and abroad.</p></section>
 <section class="wrap two"><h2>Other work</h2><ul class="more">${others}</ul></section>
 `);
 }
 // One page per market: what differs is the clock, the currency and the paperwork, not the work.
-const mailR = (r) => `mailto:mb@mokshbudhiraja.com?subject=${encodeURIComponent("Project from " + r.name)}`;
+const mailR = (r) => `/contact?service=remote-${r.slug}`;
 for (const r of regions) {
   const others = regions.filter((x) => x !== r).map((x) => `<li><a href="/hire/remote-developer-${x.slug}">${esc(x.name)}</a></li>`).join("");
   const jobs = services.map((x) => `<li><a href="/hire/${x.slug}">${esc(x.h1)}</a></li>`).join("");
@@ -41,7 +41,7 @@ ${css}
 <section class="wrap two"><h2>Working hours</h2><p>${esc(r.gap)}</p><table class="tz"><thead><tr><th>City</th><th>Clock</th><th>Gap with India (UTC+5:30)</th></tr></thead><tbody>${rows}</tbody></table></section>
 <section class="wrap two"><h2>Price and papers</h2><ul class="list"><li>${esc(r.money)} You get a fixed price for the job before any work starts.</li><li>${esc(r.papers)}</li><li>The code and everything I make for the job are yours once it is paid.</li></ul></section>
 <section class="wrap two"><h2>What I take on</h2><ul class="more">${jobs}</ul></section>
-<section class="wrap two"><h2>How it goes</h2><ol class="list"><li>You send what is wrong or what you need, with a link or a screenshot.</li><li>I reply within 12 hours with what I think the cause or the plan is, and the price.</li><li>You say yes, I do the work and show you the result before you pay the rest.</li></ol><p>Write to <a href="${mailR(r)}">mb@mokshbudhiraja.com</a>.</p></section>
+<section class="wrap two"><h2>How it goes</h2><ol class="list"><li>You send what is wrong or what you need, with a link or a screenshot.</li><li>I reply within 12 hours with what I think the cause or the plan is, and the price.</li><li>You say yes, I do the work and show you the result before you pay the rest.</li></ol><p>Send it through <a href="${mailR(r)}">the contact form</a>, or write to <a href="mailto:mb@mokshbudhiraja.com">mb@mokshbudhiraja.com</a>.</p></section>
 <section class="wrap two"><h2>Other markets</h2><ul class="more">${others}</ul></section>
 `);
 }

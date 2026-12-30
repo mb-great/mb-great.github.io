@@ -2,7 +2,8 @@ const LINKS = [
   ["GitHub", "https://github.com/mb-great"],
   ["LinkedIn", "https://www.linkedin.com/in/mbgreat/"],
   ["Free tools", "/tools"],
-  ["Hire me", "/hire"],
+  ["Services", "/hire"],
+  ["Contact", "/contact"],
 ];
 
 export default function Footer() {
