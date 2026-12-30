@@ -80,6 +80,7 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} ${display.variable} relative bg-background text-foreground min-h-screen selection:bg-accent selection:text-accent-foreground`} suppressHydrationWarning>
         {children}
+        <script defer src="/hire-nudge.js" />
       </body>
     </html>
   );

@@ -17,7 +17,7 @@ export default function Hero() {
 
         <div className="flex gap-2.5 flex-wrap mt-7">
           <a
-            href="mailto:mb@mokshbudhiraja.com"
+            href="/contact"
             className="inline-flex items-center min-h-[48px] px-[22px] rounded-[10px] bg-accent text-accent-foreground font-semibold text-[15px] hover:opacity-90 active:translate-y-px transition"
           >
             Start a project
