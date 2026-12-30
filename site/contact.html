@@ -13,6 +13,7 @@ form.ask button{justify-self:start;min-height:48px;padding:0 20px;border:0;borde
 form.ask button:hover{background:var(--accent)}form.ask button[disabled]{opacity:.6;cursor:wait}
 #say{min-height:1.6em;font-weight:500}#say.bad{color:var(--accent)}
 .or{margin-top:22px;color:var(--muted)}
+form.ask>*{min-width:0}.cf-turnstile{max-width:100%}.cf-turnstile iframe{max-width:100%}
 </style>
 <header class="wrap open"><h1>Contact</h1><p class="lead">Tell me what you need: a bug to fix, an app to build, a store or a server to set up. Write a few lines and I reply within 12 hours, Indian time, with what I think the cause or the plan is and a price for the job.</p></header>
 <section class="wrap">
@@ -20,7 +21,7 @@ form.ask button:hover{background:var(--accent)}form.ask button[disabled]{opacity
 <div><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" maxlength="100" required></div>
 <div><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
 <div><label for="c-need">What you need</label><textarea id="c-need" name="need" maxlength="4000" required placeholder="What is wrong or what you want built, with a link if there is one"></textarea></div>
-<div class="cf-turnstile" data-sitekey="0x4AAAAAAHJNpMqIBfKtQjUl" data-size="flexible"></div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAHJNpMqIBfKtQjUl" data-size="flexible" data-appearance="interaction-only" data-theme="light"></div>
 <button type="submit">Send</button>
 <p id="say" role="status" aria-live="polite"></p>
 </form>
@@ -31,16 +32,17 @@ form.ask button:hover{background:var(--accent)}form.ask button[disabled]{opacity
   var f = document.getElementById('ask'), say = document.getElementById('say'), b = f.querySelector('button');
   var q = new URLSearchParams(location.search), s = q.get('service');
   if (s && /^[a-z0-9-]{3,60}$/.test(s)) f.need.placeholder = 'About ' + s.replace(/-/g, ' ') + ': what is wrong or what you want built';
+  if (window.innerWidth < 340) f.querySelector('.cf-turnstile').setAttribute('data-size', 'compact');
   var ts = document.createElement('script'); ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; ts.async = true; ts.defer = true; document.head.appendChild(ts);
   f.addEventListener('submit', function (e) {
     e.preventDefault(); say.className = '';
     var t = f.querySelector('[name="cf-turnstile-response"]');
     if (!f.name.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()) || f.need.value.trim().length < 5) { say.className = 'bad'; say.textContent = 'Fill in your name, a working email and a few words on what you need.'; return; }
-    if (!t || !t.value) { say.className = 'bad'; say.textContent = 'Wait a moment for the check above to finish, then send again.'; return; }
+    if (!t || !t.value) { say.className = 'bad'; say.textContent = 'Wait a moment for the security check to finish, then send again.'; return; }
     b.disabled = true; say.textContent = 'Sending...';
     fetch('https://contact.mokshbudhiraja.workers.dev/send', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: f.name.value, email: f.email.value, need: (s ? '[' + s + '] ' : '') + f.need.value, token: t.value, page: document.referrer.slice(0, 200) }) })
       .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.ok) throw j; f.reset(); say.textContent = 'Sent. I will reply to your email within 12 hours.'; try { localStorage.setItem('mb-asked', Date.now()); } catch (e) {} })
+      .then(function (j) { if (!j.ok) throw j; f.reset(); if (window.turnstile) turnstile.reset(); say.textContent = 'Sent. I will reply to your email within 12 hours.'; try { localStorage.setItem('mb-asked', Date.now()); } catch (e) {} })
       .catch(function () { say.className = 'bad'; say.textContent = 'That did not go through. Write to mb@mokshbudhiraja.com instead.'; if (window.turnstile) turnstile.reset(); })
       .then(function () { b.disabled = false; });
   });
