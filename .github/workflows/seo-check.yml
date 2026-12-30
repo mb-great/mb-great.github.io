@@ -33,7 +33,7 @@ jobs:
           echo "| Page | SEO | Performance | Accessibility | Best practices |" >> "$GITHUB_STEP_SUMMARY"
           echo "|---|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
           fail=0
-          for p in tools/index.html tools/sip-calculator.html tools/sip-calculator/1000-a-month-for-10-years.html tools/gratuity-calculator/1-year.html tools/label-sheet-planner/50x25-mm-labels-a4.html tools/percent-of-amount/8-percent-of-10-lakh.html; do
+          for p in tools/index.html tools/sip-calculator/index.html tools/sip-calculator/1000-a-month-for-10-years.html tools/gratuity-calculator/1-year.html tools/label-sheet-planner/50x25-mm-labels-a4.html tools/percent-of-amount/8-percent-of-10-lakh.html; do
             "$LH" "http://localhost:8080/$p" --quiet --chrome-path=/usr/bin/google-chrome --chrome-flags="--headless=new --no-sandbox" \
               --only-categories=seo,performance,accessibility,best-practices --output=json --output-path=lh.json || { echo "| $p | failed to run | | | |" >> "$GITHUB_STEP_SUMMARY"; fail=1; continue; }
             node -e '
