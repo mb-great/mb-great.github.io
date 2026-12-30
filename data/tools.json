@@ -1,5 +1,5 @@
 { "wave": 1, "day": "2026-12-25", "site": "https://www.mokshbudhiraja.com", "counter": "https://ginti.mokshbudhiraja.workers.dev", "pages": [
-{"p":"/tools","k":"hub","w":1,"t":"Free Tools for Small Business, Freelancers and Developers","f":"index.html","h":"099df2dcd2cb","d":"2026-12-30"},
+{"p":"/tools","k":"hub","w":1,"t":"Free Tools for Small Business, Freelancers and Developers","f":"index.html","h":"37fa8a1aad87","d":"2026-12-30"},
 {"p":"/tools/ab-test-significance","k":"tool","w":1,"t":"A/B Test Calculator: Is It a Real Winner Yet?","f":"ab-test-significance.html","h":"ec303c927dc0","d":"2026-12-27"},
 {"p":"/tools/amc-visit-planner","k":"tool","w":1,"t":"Free AMC Management Software: Visits and Renewals","f":"amc-visit-planner.html","h":"33ab5f50044b","d":"2026-12-27"},
 {"p":"/tools/amount-in-words","k":"answer-tool","w":1,"t":"Amount in Words Converter: Rupees in English and Hindi","f":"amount-in-words/index.html","h":"dfa397816e96","d":"2026-12-27"},
@@ -125,7 +125,7 @@
 {"p":"/tools/business-desk","k":"tool","w":1,"t":"Free Small Business Dashboard: Everything Due Today","f":"business-desk.html","h":"cb68cdc80058","d":"2026-12-27"},
 {"p":"/tools/cache-header-explainer","k":"tool","w":1,"t":"Cache-Control Header Explained: Paste and Check","f":"cache-header-explainer.html","h":"ffe67ee3cd63","d":"2026-12-27"},
 {"p":"/tools/cagr-calculator","k":"answer-tool","w":1,"t":"CAGR Calculator: Yearly Growth, Doubling Time, Steps","f":"cagr-calculator/index.html","h":"e636c9d586cc","d":"2026-12-27"},
-{"p":"/tools/canada-gst-hst-calculator","k":"answer-tool","w":1,"t":"Canada GST/HST Calculator by Province: Add or Remove Tax","f":"canada-gst-hst-calculator.html","h":"22f0be3ea444","d":"2026-12-30"},
+{"p":"/tools/canada-gst-hst-calculator","k":"answer-tool","w":1,"t":"Canada GST/HST Calculator by Province: Add or Remove Tax","f":"canada-gst-hst-calculator.html","h":"110568551f24","d":"2026-12-30"},
 {"p":"/tools/canada-gst-hst-calculator/hst-on-1000-in-ontario","k":"answer","w":1,"t":"HST on $1,000 in Ontario: $130.00, Total $1,130.00","f":"canada-gst-hst-calculator/hst-on-1000-in-ontario.html","h":"44133be315e4","d":"2026-12-30"},
 {"p":"/tools/canada-gst-hst-calculator/hst-on-1000-in-nova-scotia","k":"answer","w":1,"t":"HST on $1,000 in Nova Scotia: $140.00, Total $1,140.00","f":"canada-gst-hst-calculator/hst-on-1000-in-nova-scotia.html","h":"9382e405bdb2","d":"2026-12-30"},
 {"p":"/tools/canada-gst-hst-calculator/hst-on-1000-in-new-brunswick","k":"answer","w":1,"t":"HST on $1,000 in New Brunswick: $150.00, Total $1,150.00","f":"canada-gst-hst-calculator/hst-on-1000-in-new-brunswick.html","h":"acb58e7b1a6d","d":"2026-12-30"},
@@ -1304,6 +1304,7 @@
 {"p":"/tools/truck-trip-book","k":"tool","w":1,"t":"Truck Trip Expense Sheet: Profit and Driver Hisab","f":"truck-trip-book.html","h":"a84ccc4fe55f","d":"2026-12-27"},
 {"p":"/tools/two-sheet-matcher","k":"tool","w":1,"t":"Compare Two Excel Sheets: Missing and Mismatched Rows","f":"two-sheet-matcher.html","h":"965810a74793","d":"2026-12-27"},
 {"p":"/tools/udhaar-ledger","k":"tool","w":1,"t":"Udhaar Khata Book Online, Free and Private","f":"udhaar-ledger.html","h":"b808e80c1187","d":"2026-12-27"},
+{"p":"/tools/uk-late-payment-interest-calculator","k":"tool","w":1,"t":"UK Late Payment Interest Calculator for Unpaid Invoices","f":"uk-late-payment-interest-calculator.html","h":"b1c42f6c2b45","d":"2026-12-30"},
 {"p":"/tools/units-per-hour","k":"answer-tool","w":1,"t":"Units Per Hour Calculator: Motor, AC, Heater, Fan, Fridge","f":"units-per-hour/index.html","h":"ec701d1c5fb3","d":"2026-12-27"},
 {"p":"/tools/units-per-hour/1-hp-motor","k":"answer","w":1,"t":"1 HP Motor 1 Hour Running: How Much Unit It Really Takes","f":"units-per-hour/1-hp-motor.html","h":"a3b482ad8e84","d":"2026-12-27"},
 {"p":"/tools/units-per-hour/1.5-ton-ac","k":"answer","w":1,"t":"1.5 Ton AC Units Per Hour, Day and Month (Inverter)","f":"units-per-hour/1.5-ton-ac.html","h":"25952c317d32","d":"2026-12-27"},

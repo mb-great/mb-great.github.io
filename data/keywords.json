@@ -1425,5 +1425,6 @@
  "/tools/canada-gst-hst-calculator/remove-hst-from-1130-in-ontario": "remove HST from $1,130 in Ontario",
  "/tools/canada-gst-hst-calculator/remove-hst-from-1140-in-nova-scotia": "remove HST from $1,140 in Nova Scotia",
  "/tools/canada-gst-hst-calculator/remove-hst-from-1150-in-new-brunswick": "remove HST from $1,150 in New Brunswick",
- "/tools/canada-gst-hst-calculator/remove-gst-from-1050-in-alberta": "remove GST from $1,050 in Alberta"
+ "/tools/canada-gst-hst-calculator/remove-gst-from-1050-in-alberta": "remove GST from $1,050 in Alberta",
+ "/tools/uk-late-payment-interest-calculator": "UK Late Payment Interest Calculator"
 }
