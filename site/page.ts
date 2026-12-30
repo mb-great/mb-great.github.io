@@ -66,7 +66,9 @@ export function page(slug: string, fill: Record<string, string> = {}, crumbs: [s
   const desc = head("desc");
   if (!title || !desc) throw new Error(`site/${slug}.html: title or description is missing`);
   const all: Record<string, string> = { body, title, desc, slug, css: css.inner, script: js.all, pic: head("pic") || slug, ld: ld(slug, title, desc, [...crumbs, [head("name"), slug]], extra) };
-  const html = Object.keys(all).reduce((h, k) => h.split(`{{${k}}}`).join(all[k]), read("shell"));
+  let html = Object.keys(all).reduce((h, k) => h.split(`{{${k}}}`).join(all[k]), read("shell"));
+  // on /contact a Contact link in the header points to itself, so that spot links to the services instead
+  if (slug === "contact") html = html.replace('<a href="/contact">Contact</a></nav>', '<a href="/hire">Services</a></nav>');
   const left = /\{\{\w+\}\}/.exec(html);
   if (left) throw new Error(`site/${slug}.html: ${left[0]} was not filled in`);
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
