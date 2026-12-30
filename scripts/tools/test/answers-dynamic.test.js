@@ -131,6 +131,23 @@ test('photo print answers: every made page reads back from its own address, and 
   assert.strictEqual(A.inch(A.size({ w: 4000, h: 3000 }, 30)), '13.7 x 10.3 in');
 });
 
+test('video size and discount answers: pages read back from their addresses, and the sums are the tools\' own', () => {
+  for (const s of ['video-size-bitrate', 'discount-break-even']) { const spec = require('../answers/specs/' + s + '.js'), A = spec.api; for (const v of spec.values) assert.strictEqual(JSON.stringify(A.parse(A.slug(v))), JSON.stringify(v)); }
+  const V = require('../answers/video.js')({}), D = require('../answers/discount.js')({});
+  assert.deepStrictEqual([V.fit({ mb: 16, s: 90 }).vb, V.fit({ mb: 16, s: 90 }).res], [1283, '1280 x 720']); // the tool shows 1,283 kbps at 1280 x 720
+  assert.strictEqual(V.parse('1mb-3600-seconds'), null); // nothing left for the picture
+  assert.strictEqual(D.run(30, 10).need, 150); // 300 profit becomes 200, so 150 pieces where 100 sold
+  assert.strictEqual(D.parse('30-percent-discount-20-percent-margin'), null); // a discount above the margin is a loss on every piece
+});
+
+test('CGPA answers: pages read back from their addresses, and the sum is the tool\'s own', () => {
+  const spec = require('../answers/specs/cgpa-target-planner.js'), A = spec.api;
+  for (const v of spec.values) assert.strictEqual(JSON.stringify(A.parse(A.slug(v))), JSON.stringify(v));
+  assert.deepStrictEqual(A.run({ a: 7, g: 8, left: 4, done: 4 }), { need: 9, ok: true, top: 8.5 });
+  assert.strictEqual(A.run({ a: 8, g: 9, left: 2, done: 6 }).ok, false); // it would take 12 out of 10
+  assert.strictEqual(A.parse('cgpa-8-to-7-in-2-semesters-after-6'), null); // going down is no target
+});
+
 test('every made answer page opens with its own numbers in the form, text areas included', () => {
   const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '../answers/specs'), bad = [];
   for (const f of fs.readdirSync(dir).filter(f => !f.startsWith('_'))) {
