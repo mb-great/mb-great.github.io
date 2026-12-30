@@ -47,7 +47,7 @@ const CAREER_DATA = [
 export default function Timeline() {
   return (
     <section id="career" className="page py-14 sm:py-20 scroll-mt-12">
-      <h2 className="font-heading font-extrabold text-[clamp(30px,4vw,44px)] leading-[1.1] tracking-[-0.03em]">Career Timeline</h2>
+      <h2 className="font-heading font-extrabold text-[clamp(30px,4vw,44px)] leading-[1.1] tracking-[-0.03em]">Career timeline</h2>
 
       <ol className="relative mt-8 ml-[5px] border-l border-border-strong space-y-10">
         {CAREER_DATA.map((item) => (

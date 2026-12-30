@@ -52,7 +52,7 @@ const CLIENT_PROJECTS = [
 export default function Projects() {
   return (
     <section id="proof" className="page py-14 sm:py-20 scroll-mt-12">
-      <h2 className="font-heading font-extrabold text-[clamp(30px,4vw,44px)] leading-[1.1] tracking-[-0.03em]">Client Work</h2>
+      <h2 className="font-heading font-extrabold text-[clamp(30px,4vw,44px)] leading-[1.1] tracking-[-0.03em]">Client work</h2>
       <p className="text-muted text-[17px] mt-2">Proof, not promises.</p>
 
       {/* Everything in view, nothing to swipe: two on top, three below. Two in a row on a tablet, one on a phone */}
