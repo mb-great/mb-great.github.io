@@ -19,7 +19,7 @@ export default function Services() {
         ))}
       </ul>
       <p className="mt-6 text-[16px] text-muted max-w-[68ch]">
-        Node.js is my main stack and where most of my work has been. I also work in PHP, and take bug fixes in PHP, WordPress, Yii2 and Python.
+        Node.js is my main stack and where most of my work has been. I also work in PHP, and take bug fixes in PHP, WordPress and Python.
       </p>
       <p className="mt-3 text-[16px] text-muted max-w-[68ch]">
         I take on clients anywhere: in India, where I&apos;m based, and abroad, including{" "}

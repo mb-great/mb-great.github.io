@@ -14,7 +14,7 @@
     "Forms, logins and payments that stop working",
     "Slow pages and slow database calls",
     "Builds that pass locally and fail on Vercel or a server",
-    "Bugs in PHP sites, WordPress, Yii2 apps and Python scripts"
+    "Bugs in PHP sites, WordPress and Python scripts"
    ],
    "proof": [
     "Ran two Node.js services alone for 12 months at Pintude: async job queues with retry isolation, a news crawler on cron",
