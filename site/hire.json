@@ -1,0 +1,143 @@
+{
+ "services": [
+  {
+   "slug": "bug-fixing",
+   "type": "Bug fixing",
+   "phrase": "Node.js and Next.js bug fixing",
+   "title": "Node.js and Next.js Bug Fixing by a Freelance Developer",
+   "desc": "A Node.js, Next.js or React app that breaks in production? I find the cause, fix it with a test, and tell you what went wrong. Freelance, from Delhi.",
+   "h1": "Node.js and Next.js bug fixing",
+   "lead": "Something broke and you need it working again. Send me the error, the repo or a screen recording, and I find the cause first. Then I fix it, test it and explain it in plain words.",
+   "does": [
+    "Errors in Node.js, Express and TypeScript APIs",
+    "Next.js and React pages that fail to build, render blank or break after a deploy",
+    "Webhooks and payments that fire twice or not at all",
+    "Slow pages and slow database calls",
+    "Builds that pass locally and fail on Vercel or a server"
+   ],
+   "proof": [
+    "Ran two Node.js services alone for 12 months at Pintude: async job queues with retry isolation, a news crawler on cron",
+    "Cleaned up slow queries on high traffic endpoints at Infinite Locus (Node.js, Express, Sequelize, MySQL)"
+   ]
+  },
+  {
+   "slug": "razorpay-integration",
+   "type": "Payment integration",
+   "phrase": "Razorpay integration developer",
+   "title": "Razorpay Integration Developer: Payments, Webhooks, Subscriptions",
+   "desc": "Razorpay checkout, subscriptions and webhooks set up or fixed, with verified signatures and no double orders. By the developer of a SaaS billing engine.",
+   "h1": "Razorpay integration and fixes",
+   "lead": "Payments are the part that has to be right every time. I set up Razorpay checkout, subscriptions and webhooks, or fix the ones that misbehave, so an order is paid once and marked once.",
+   "does": [
+    "Checkout on a website or app, with the signature checked on your server",
+    "Subscriptions and their renewals, failures and cancellations",
+    "Webhooks that are verified, retried safely and never create a second order",
+    "Matching settlements with your orders",
+    "Moving from a plugin to your own code, or the other way"
+   ],
+   "proof": [
+    "Built the billing engine and payment state machine of InvoPilot, an invoicing SaaS: Razorpay subscriptions and webhooks",
+    "Free tools on this site: a Razorpay fee calculator and a webhook signature verifier"
+   ]
+  },
+  {
+   "slug": "postgresql-supabase",
+   "type": "Database development",
+   "phrase": "PostgreSQL and Supabase developer",
+   "title": "PostgreSQL and Supabase Developer for Hire, Freelance",
+   "desc": "PostgreSQL and Supabase work: schema design, row level security, slow queries made fast, migrations and backups. Freelance developer in Delhi, India.",
+   "h1": "PostgreSQL and Supabase development",
+   "lead": "Your data decides how far an app can go. I design tables that fit the business, secure them, and make slow queries fast, on plain PostgreSQL or on Supabase.",
+   "does": [
+    "Schema design and migrations",
+    "Supabase auth, row level security and storage",
+    "Slow queries found with EXPLAIN and fixed with the right index or a rewrite",
+    "Backups and a restore that has been tried",
+    "Moving data from sheets or another database"
+   ],
+   "proof": [
+    "InvoPilot, an invoicing SaaS on Supabase and PostgreSQL with Google sign-in",
+    "Query clean-up on high traffic endpoints at Infinite Locus"
+   ]
+  },
+  {
+   "slug": "shopify-store-setup",
+   "type": "Online store setup",
+   "phrase": "Shopify store setup",
+   "title": "Shopify Store Setup in India: Payments, Domain and Launch",
+   "desc": "Shopify store set up and launched: theme, products, payments, shipping, your own domain and DNS. Live stores I built are linked below. Freelance, Delhi.",
+   "h1": "Shopify store setup and launch",
+   "lead": "You want to sell online without fighting the setup. I set up the store, connect payments and shipping, point your domain at it and check it from the first visit to the order mail.",
+   "does": [
+    "Theme set up and changed to fit your brand",
+    "Products, collections and discount codes",
+    "Payments and shipping for India",
+    "Your own domain, DNS and email records",
+    "A launch check on phone and laptop"
+   ],
+   "proof": [
+    "Trydent: Shopify store made production ready, Cloudflare DNS and server checks",
+    "Soulfultaara: Shopify store built and launched from scratch",
+    "Shopify Liquid layouts and storefront features at Infinite Locus"
+   ]
+  },
+  {
+   "slug": "aws-deployment",
+   "type": "Deployment",
+   "phrase": "deploy Node.js app on AWS",
+   "title": "Deploy a Node.js or Next.js App on AWS, Fixed and Monitored",
+   "desc": "Node.js and Next.js apps deployed on AWS EC2 with Nginx, PM2 and SSL, or on Vercel. Domain, DNS and restarts that work. Freelance developer in India.",
+   "h1": "Deploy a Node.js or Next.js app on AWS",
+   "lead": "It runs on your laptop but not on the server. I put it on AWS or Vercel, behind your domain with SSL, and set it up so it comes back after a crash or a reboot.",
+   "does": [
+    "AWS EC2 with Nginx, PM2 and SSL",
+    "S3 for files and images",
+    "Vercel or Cloudflare for Next.js and static sites",
+    "Domain, DNS and email records",
+    "Logs and alerts so you hear of a failure before your users"
+   ],
+   "proof": [
+    "EC2, PM2, Nginx and S3 in production for 12 months at Pintude",
+    "Luxentra Homes: Next.js on Vercel with domain and DNS"
+   ]
+  },
+  {
+   "slug": "web-scraping",
+   "type": "Web scraping",
+   "phrase": "Python web scraping",
+   "title": "Python Web Scraping and Data Extraction, Freelance",
+   "desc": "Public data pulled from websites into clean CSV, sheets or a database, with Python or Node.js. Runs on a schedule, polite to the site. Freelance, India.",
+   "h1": "Web scraping and data extraction",
+   "lead": "You need data that sits on websites, in a sheet you can use. I write a scraper that reads public pages, cleans what it finds and delivers it on the schedule you need.",
+   "does": [
+    "Python or Node.js scrapers, Playwright for pages built with JavaScript",
+    "Clean output to CSV, Google Sheets or a database",
+    "Runs on a schedule, with a note when a site changes",
+    "A gentle pace that respects the site"
+   ],
+   "proof": [
+    "A news crawler on cron with a multilingual classifier for all 17 IPTC categories, 12 months in production at Pintude"
+   ]
+  },
+  {
+   "slug": "small-business-apps",
+   "type": "Business software",
+   "phrase": "custom ERP for small business",
+   "title": "Small Business Apps and Simple ERP, Built to Fit",
+   "desc": "Stock, orders, invoices, dues and staff in one simple web app for a small business. Runs on phone and laptop, no big ERP licence. Freelance developer, Delhi.",
+   "h1": "Small business apps and simple ERP",
+   "lead": "A big ERP is too much for a small business, and a pile of sheets is too little. I build the few screens you need, in a web app that runs on phone and laptop.",
+   "does": [
+    "Stock, orders and invoices",
+    "Customer dues and reminders on WhatsApp",
+    "Staff attendance and pay sheets",
+    "Razorpay or UPI payments",
+    "Reports you can print or export"
+   ],
+   "proof": [
+    "Free small business apps on this site, like the asset register and the AMC visit planner",
+    "InvoPilot, an invoicing SaaS with subscriptions"
+   ]
+  }
+ ]
+}
