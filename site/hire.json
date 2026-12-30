@@ -22,6 +22,69 @@
    "demand": "Upwork job posts 'Website Bug Fix Expert Needed', 'Node.js Developer for Express.js API Fixes', 'Fix a Small Issue in My Node.js API'; Fiverr category 'website bug fixes'; Next.js bug-fix job on Workana (seen 30 Dec 2026)"
   },
   {
+   "slug": "frontend-bug-fixing",
+   "type": "Bug fixing",
+   "phrase": "React, Vue and Angular bug fixing",
+   "title": "React, Vue and Angular Bug Fixing, Freelance",
+   "desc": "A React, Vue or Angular app that renders blank, breaks a form or slows down? I find the cause, fix it and explain it plainly. Freelance developer, Delhi.",
+   "h1": "React, Vue and Angular bug fixing",
+   "lead": "The page loads blank, a form stops sending, or the app slows to a crawl. Send me the error or a screen recording, and I find the cause before I change anything.",
+   "does": [
+    "Blank screens, crashes and console errors",
+    "Forms, logins and state that go wrong",
+    "Builds that fail after an upgrade",
+    "Slow lists, heavy bundles and too many API calls",
+    "Small features added to an app that already works"
+   ],
+   "proof": [
+    "Luxentra Homes: Next.js and React frontend, deployed on Vercel",
+    "Every fix comes with the cause in plain words and a test where the code has tests"
+   ],
+   "demand": "Upwork services 'bug fixing and debugging in Next.js, React, or Angular', 'React, Next.js or Vue bugs fixed fast'; Fiverr 'fix bugs in angular, vue, or react app'; Freelancer project 'fix angular site functionality' (seen 30 Dec 2026)"
+  },
+  {
+   "slug": "sql-database",
+   "type": "Database development",
+   "phrase": "SQL database help; fix slow SQL queries; PostgreSQL, MySQL and Supabase developer",
+   "title": "SQL Database Help: PostgreSQL, MySQL and Supabase",
+   "desc": "Slow SQL queries made fast, schemas and migrations, Supabase row level security fixed. PostgreSQL and MySQL. Freelance database developer in Delhi.",
+   "h1": "SQL database help: PostgreSQL, MySQL and Supabase",
+   "lead": "Your data decides how far an app can go. I make slow queries fast, design tables that fit the business and lock them down, on PostgreSQL, MySQL or Supabase.",
+   "does": [
+    "Slow queries found with EXPLAIN and fixed with the right index or a rewrite",
+    "Schema design and migrations, with Prisma, Sequelize or plain SQL",
+    "Supabase auth, row level security and storage policies",
+    "MySQL and PostgreSQL behind Node.js",
+    "Backups and a restore that has been tried"
+   ],
+   "proof": [
+    "InvoPilot, an invoicing SaaS on Supabase and PostgreSQL with Google sign-in",
+    "Slow queries cleaned up on high traffic endpoints at Infinite Locus (Node.js, Express, Sequelize, MySQL)"
+   ],
+   "demand": "Upwork jobs 'Supabase RLS / Multi-Tenant Security Review', 'PostgreSQL Table Partitioning and Performance Optimization'; Freelancer project 'optimize MySQL select query performance'; Freelancer and Fiverr 'hire SQL experts' pages (seen 30 Dec 2026); Fiverr 'fix Prisma database and migration errors' gigs"
+  },
+  {
+   "slug": "mongodb",
+   "type": "Database development",
+   "phrase": "MongoDB query and schema fixes",
+   "title": "MongoDB Help: Slow Queries, Indexes and Schema Fixes",
+   "desc": "Slow MongoDB queries and aggregations made fast with the right indexes, schemas that fit the app, and Node.js code that talks to them well. Freelance, Delhi.",
+   "h1": "MongoDB queries, indexes and schema fixes",
+   "lead": "A MongoDB app gets slow as the data grows. I find the queries that hurt, add the indexes they need, and reshape documents where that is the real cause.",
+   "does": [
+    "Slow queries and aggregation pipelines, read with explain()",
+    "Indexes that match how the app reads",
+    "Schema changes and data migrations",
+    "Node.js code with the MongoDB driver or Mongoose",
+    "Moving data between MongoDB and SQL"
+   ],
+   "proof": [
+    "Same approach as the slow-query work on high traffic Node.js endpoints shown on the home page",
+    "You get the before and after timings for each query I change"
+   ],
+   "demand": "Upwork jobs 'MongoDB Expert, Optimize Slow Queries/Aggregations on Production Atlas', 'MongoDB & Node.js Developer Needed for Database Optimization'; Freelancer 'real time MongoDB performance tuning' (seen 30 Dec 2026)"
+  },
+  {
    "slug": "razorpay-integration",
    "type": "Payment integration",
    "phrase": "Razorpay integration developer",
@@ -41,27 +104,6 @@
     "Free tools on this site: a Razorpay fee calculator and a webhook signature verifier"
    ],
    "demand": "Freelancer.in projects 'Razorpay integration for service site', 'Shopify Razorpay gateway integration'; Upwork job 'PHP Developer for Razorpay Integration' (seen 30 Dec 2026)"
-  },
-  {
-   "slug": "sql-database",
-   "type": "Database development",
-   "phrase": "SQL database help; fix slow SQL queries; PostgreSQL, MySQL and Supabase developer",
-   "title": "SQL Database Help: PostgreSQL, MySQL and Supabase",
-   "desc": "Slow SQL queries made fast, schemas and migrations, Supabase row level security fixed. PostgreSQL and MySQL. Freelance database developer in Delhi.",
-   "h1": "SQL database help: PostgreSQL, MySQL and Supabase",
-   "lead": "Your data decides how far an app can go. I make slow queries fast, design tables that fit the business and lock them down, on PostgreSQL, MySQL or Supabase.",
-   "does": [
-    "Slow queries found with EXPLAIN and fixed with the right index or a rewrite",
-    "Schema design and migrations",
-    "Supabase auth, row level security and storage policies",
-    "MySQL and PostgreSQL behind Node.js, with Sequelize or plain SQL",
-    "Backups and a restore that has been tried"
-   ],
-   "proof": [
-    "InvoPilot, an invoicing SaaS on Supabase and PostgreSQL with Google sign-in",
-    "Slow queries cleaned up on high traffic endpoints at Infinite Locus (Node.js, Express, Sequelize, MySQL)"
-   ],
-   "demand": "Upwork jobs 'Supabase RLS / Multi-Tenant Security Review', 'PostgreSQL Table Partitioning and Performance Optimization'; Freelancer project 'optimize MySQL select query performance'; Freelancer and Fiverr 'hire SQL experts' pages (seen 30 Dec 2026)"
   },
   {
    "slug": "shopify-store-setup",
