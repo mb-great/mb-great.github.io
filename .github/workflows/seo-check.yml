@@ -1,0 +1,51 @@
+name: SEO check
+
+# Lighthouse on a few page types, served from the repo files, on every pull request and after each push to main.
+# A pull request fails when a page scores under 90 for SEO. Scores go to the run summary and to seo-scores.json, so
+# before and after a change can be compared run by run.
+
+on:
+  pull_request:
+    paths: ["public/**", "site/**", "app/**", "data/**", ".github/workflows/seo-check.yml"]
+  push:
+    branches: [main]
+    paths: ["public/**", "site/**", "app/**", "data/**"]
+  workflow_dispatch:
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save --no-package-lock --no-audit --no-fund --prefix "$RUNNER_TEMP/lh" lighthouse@12
+      - name: Score pages
+        run: |
+          python3 -m http.server 8080 -d public >/dev/null 2>&1 &
+          sleep 2
+          LH="$RUNNER_TEMP/lh/node_modules/.bin/lighthouse"
+          echo "[]" > seo-scores.json
+          echo "| Page | SEO | Performance | Accessibility | Best practices |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          fail=0
+          for p in tools/index.html tools/sip-calculator.html tools/sip-calculator/1000-a-month-for-10-years.html tools/gratuity-calculator/1-year.html tools/label-sheet-planner/50x25-mm-labels-a4.html tools/percent-of-amount/8-percent-of-10-lakh.html; do
+            "$LH" "http://localhost:8080/$p" --quiet --chrome-path=/usr/bin/google-chrome --chrome-flags="--headless=new --no-sandbox" \
+              --only-categories=seo,performance,accessibility,best-practices --output=json --output-path=lh.json || { echo "| $p | failed to run | | | |" >> "$GITHUB_STEP_SUMMARY"; fail=1; continue; }
+            node -e '
+              const r = require("./lh.json"), c = r.categories, s = k => Math.round(c[k].score * 100);
+              const row = { page: process.argv[1], seo: s("seo"), performance: s("performance"), accessibility: s("accessibility"), best: s("best-practices"), lcp_ms: Math.round(r.audits["largest-contentful-paint"].numericValue), cls: r.audits["cumulative-layout-shift"].numericValue };
+              const all = require("./seo-scores.json"); all.push(row); require("fs").writeFileSync("seo-scores.json", JSON.stringify(all, null, 1));
+              require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, `| ${row.page} | ${row.seo} | ${row.performance} | ${row.accessibility} | ${row.best} |\n`);
+              if (row.seo < 90) { console.log("SEO under 90 on " + row.page); process.exitCode = 1; }' "$p" || fail=1
+          done
+          exit $fail
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-scores
+          path: seo-scores.json
