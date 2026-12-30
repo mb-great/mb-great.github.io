@@ -3,22 +3,23 @@
   {
    "slug": "bug-fixing",
    "type": "Bug fixing",
-   "phrase": "Node.js and Next.js bug fixing",
-   "title": "Node.js and Next.js Bug Fixing by a Freelance Developer",
-   "desc": "A Node.js, Next.js or React app that breaks in production? I find the cause, fix it with a test, and tell you what went wrong. Freelance, from Delhi.",
-   "h1": "Node.js and Next.js bug fixing",
+   "phrase": "fix website bug; Node.js and Next.js bug fixing",
+   "title": "Fix a Website or App Bug: Node.js, Express, Next.js, React",
+   "desc": "Website or app broken? I find the cause, fix it with a test and explain it plainly. Node.js, Express, TypeScript, Next.js and React. Freelance, Delhi.",
+   "h1": "Website and app bug fixing",
    "lead": "Something broke and you need it working again. Send me the error, the repo or a screen recording, and I find the cause first. Then I fix it, test it and explain it in plain words.",
    "does": [
-    "Errors in Node.js, Express and TypeScript APIs",
+    "Errors and crashes in Node.js, Express and TypeScript APIs",
     "Next.js and React pages that fail to build, render blank or break after a deploy",
-    "Webhooks and payments that fire twice or not at all",
+    "Forms, logins and payments that stop working",
     "Slow pages and slow database calls",
     "Builds that pass locally and fail on Vercel or a server"
    ],
    "proof": [
     "Ran two Node.js services alone for 12 months at Pintude: async job queues with retry isolation, a news crawler on cron",
     "Cleaned up slow queries on high traffic endpoints at Infinite Locus (Node.js, Express, Sequelize, MySQL)"
-   ]
+   ],
+   "demand": "Upwork job posts 'Website Bug Fix Expert Needed', 'Node.js Developer for Express.js API Fixes', 'Fix a Small Issue in My Node.js API'; Fiverr category 'website bug fixes'; Next.js bug-fix job on Workana (seen 30 Dec 2026)"
   },
   {
    "slug": "razorpay-integration",
@@ -38,27 +39,29 @@
    "proof": [
     "Built the billing engine and payment state machine of InvoPilot, an invoicing SaaS: Razorpay subscriptions and webhooks",
     "Free tools on this site: a Razorpay fee calculator and a webhook signature verifier"
-   ]
+   ],
+   "demand": "Freelancer.in projects 'Razorpay integration for service site', 'Shopify Razorpay gateway integration'; Upwork job 'PHP Developer for Razorpay Integration' (seen 30 Dec 2026)"
   },
   {
-   "slug": "postgresql-supabase",
+   "slug": "sql-database",
    "type": "Database development",
-   "phrase": "PostgreSQL and Supabase developer",
-   "title": "PostgreSQL and Supabase Developer for Hire, Freelance",
-   "desc": "PostgreSQL and Supabase work: schema design, row level security, slow queries made fast, migrations and backups. Freelance developer in Delhi, India.",
-   "h1": "PostgreSQL and Supabase development",
-   "lead": "Your data decides how far an app can go. I design tables that fit the business, secure them, and make slow queries fast, on plain PostgreSQL or on Supabase.",
+   "phrase": "SQL database help; fix slow SQL queries; PostgreSQL, MySQL and Supabase developer",
+   "title": "SQL Database Help: PostgreSQL, MySQL and Supabase",
+   "desc": "Slow SQL queries made fast, schemas and migrations, Supabase row level security fixed. PostgreSQL and MySQL. Freelance database developer in Delhi.",
+   "h1": "SQL database help: PostgreSQL, MySQL and Supabase",
+   "lead": "Your data decides how far an app can go. I make slow queries fast, design tables that fit the business and lock them down, on PostgreSQL, MySQL or Supabase.",
    "does": [
-    "Schema design and migrations",
-    "Supabase auth, row level security and storage",
     "Slow queries found with EXPLAIN and fixed with the right index or a rewrite",
-    "Backups and a restore that has been tried",
-    "Moving data from sheets or another database"
+    "Schema design and migrations",
+    "Supabase auth, row level security and storage policies",
+    "MySQL and PostgreSQL behind Node.js, with Sequelize or plain SQL",
+    "Backups and a restore that has been tried"
    ],
    "proof": [
     "InvoPilot, an invoicing SaaS on Supabase and PostgreSQL with Google sign-in",
-    "Query clean-up on high traffic endpoints at Infinite Locus"
-   ]
+    "Slow queries cleaned up on high traffic endpoints at Infinite Locus (Node.js, Express, Sequelize, MySQL)"
+   ],
+   "demand": "Upwork jobs 'Supabase RLS / Multi-Tenant Security Review', 'PostgreSQL Table Partitioning and Performance Optimization'; Freelancer project 'optimize MySQL select query performance'; Freelancer and Fiverr 'hire SQL experts' pages (seen 30 Dec 2026)"
   },
   {
    "slug": "shopify-store-setup",
@@ -79,7 +82,8 @@
     "Trydent: Shopify store made production ready, Cloudflare DNS and server checks",
     "Soulfultaara: Shopify store built and launched from scratch",
     "Shopify Liquid layouts and storefront features at Infinite Locus"
-   ]
+   ],
+   "demand": "Freelancer.in and Upwork job posts for Shopify store setup (seen 30 Dec 2026)"
   },
   {
    "slug": "aws-deployment",
@@ -99,7 +103,8 @@
    "proof": [
     "EC2, PM2, Nginx and S3 in production for 12 months at Pintude",
     "Luxentra Homes: Next.js on Vercel with domain and DNS"
-   ]
+   ],
+   "demand": "Upwork job 'Fix AWS EC2 Deployment Issues for Node.js Web'; Freelancer projects 'complete node site deployment' (seen 30 Dec 2026)"
   },
   {
    "slug": "web-scraping",
@@ -117,7 +122,8 @@
    ],
    "proof": [
     "A news crawler on cron with a multilingual classifier for all 17 IPTC categories, 12 months in production at Pintude"
-   ]
+   ],
+   "demand": "PeoplePerHour job 'freelance Python and Selenium web scraping'; Freelancer 'web scraper search dashboard' (seen 30 Dec 2026)"
   },
   {
    "slug": "small-business-apps",
@@ -137,7 +143,8 @@
    "proof": [
     "Free small business apps on this site, like the asset register and the AMC visit planner",
     "InvoPilot, an invoicing SaaS with subscriptions"
-   ]
+   ],
+   "demand": "IndiaMART custom ERP listings (supply side, weakest signal) (seen 30 Dec 2026)"
   }
  ]
 }
