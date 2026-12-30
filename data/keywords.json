@@ -1415,5 +1415,15 @@
  "/tools/label-sheet-planner/99-1x38-1-mm-labels-a4": "99.1 x 38.1 mm labels on A4",
  "/tools/label-sheet-planner/100x50-mm-labels-a4": "100 x 50 mm labels on A4",
  "/tools/label-sheet-planner/100x70-mm-labels-a4": "100 x 70 mm labels on A4",
- "/tools/label-sheet-planner/150x100-mm-labels-a4": "150 x 100 mm labels on A4"
+ "/tools/label-sheet-planner/150x100-mm-labels-a4": "150 x 100 mm labels on A4",
+ "/tools/canada-gst-hst-calculator": "Canada GST/HST Calculator",
+ "/tools/canada-gst-hst-calculator/hst-on-1000-in-ontario": "HST on $1,000 in Ontario",
+ "/tools/canada-gst-hst-calculator/hst-on-1000-in-nova-scotia": "HST on $1,000 in Nova Scotia",
+ "/tools/canada-gst-hst-calculator/hst-on-1000-in-new-brunswick": "HST on $1,000 in New Brunswick",
+ "/tools/canada-gst-hst-calculator/gst-on-1000-in-alberta": "GST on $1,000 in Alberta",
+ "/tools/canada-gst-hst-calculator/gst-on-1000-in-british-columbia": "GST on $1,000 in British Columbia",
+ "/tools/canada-gst-hst-calculator/remove-hst-from-1130-in-ontario": "remove HST from $1,130 in Ontario",
+ "/tools/canada-gst-hst-calculator/remove-hst-from-1140-in-nova-scotia": "remove HST from $1,140 in Nova Scotia",
+ "/tools/canada-gst-hst-calculator/remove-hst-from-1150-in-new-brunswick": "remove HST from $1,150 in New Brunswick",
+ "/tools/canada-gst-hst-calculator/remove-gst-from-1050-in-alberta": "remove GST from $1,050 in Alberta"
 }
