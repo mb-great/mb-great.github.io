@@ -1,0 +1,194 @@
+{
+ "slug": "postgresql-vs-mongodb",
+ "aliases": [
+  "mongodb-vs-postgresql"
+ ],
+ "group": "Databases",
+ "title": "PostgreSQL vs MongoDB for a new app, with real numbers",
+ "desc": "PostgreSQL vs MongoDB side by side: data model fit, JSON limits, survey usage, DB-Engines rank and support dates, each number sourced. Which one I'd pick.",
+ "h1": "PostgreSQL vs MongoDB, where each one wins",
+ "lead": "A lot of teams pick MongoDB because their data looks like JSON. PostgreSQL's jsonb handles JSON fine, so that reason is weaker than it sounds. Here's where each one actually wins, with numbers and where they came from.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "PostgreSQL",
+   "tag": "Relational, multi-model",
+   "stat": "57.9%",
+   "label": "of devs use it, SO 2026"
+  },
+  {
+   "name": "MongoDB",
+   "tag": "Document, multi-model",
+   "stat": "19.0%",
+   "label": "of devs use it, SO 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "PostgreSQL",
+   "MongoDB"
+  ],
+  "rows": [
+   [
+    "DB-Engines rank, Dec 2026",
+    "4",
+    "5"
+   ],
+   [
+    "DB-Engines score, Dec 2026",
+    "689.23",
+    "366.21"
+   ],
+   [
+    "Model, per DB-Engines",
+    "Relational, multi-model",
+    "Document, multi-model"
+   ],
+   [
+    "Used it, SO 2026",
+    "57.9%",
+    "19.0%"
+   ],
+   [
+    "Admired, SO 2026",
+    "62.3%",
+    "38.5%"
+   ],
+   [
+    "Desired, SO 2026",
+    "43.9%",
+    "11.4%"
+   ],
+   [
+    "Largest single value",
+    "1 GB per field",
+    "16 MiB per document"
+   ],
+   [
+    "Latest major",
+    "19.0, Nov 19 2026",
+    "9.0, September 2026"
+   ],
+   [
+    "Support for that major ends",
+    "Nov 19 2031",
+    "Oct 31 2031"
+   ],
+   [
+    "Majors since 2023",
+    "4 (16, 17, 18, 19)",
+    "3 (7.0, 8.0, 9.0)"
+   ]
+  ],
+  "note": "Survey rows: Stack Overflow 2026 Developer Survey, all respondents, n = 12,061. DB-Engines rows: the December 2026 ranking, the latest one on Jan 1 2027. MongoDB's support date is for Enterprise Advanced and Atlas Dedicated. On Atlas auto upgrade, versions follow the rapid release track with much shorter dates. PostgreSQL limits are from the version 19 docs."
+ },
+ "wins": [
+  {
+   "name": "PostgreSQL",
+   "points": [
+    "Used by 57.9% of survey respondents, about 3x MongoDB's 19.0%",
+    "One field holds up to 1 GB. A MongoDB document stops at 16 MiB",
+    "Joins, foreign keys and jsonb in the same database",
+    "Admired by 62.3% of its users vs 38.5%"
+   ]
+  },
+  {
+   "name": "MongoDB",
+   "points": [
+    "Highest ranked document database on DB-Engines, 5th overall",
+    "Fits data that gets read and written as one whole object",
+    "Up to 100 levels of nesting in a single document",
+    "GridFS for files past the 16 MiB limit",
+    "Rapid releases on Atlas if you want features early"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "fit",
+   "h2": "Data model fit decides it",
+   "html": "<p>Ask one thing first. Does your data point at other data? Orders point at users. Invoices point at clients, and line items point at invoices. That's relational, and PostgreSQL handles it with joins and foreign keys you don't have to rebuild in app code.</p><p>MongoDB fits when a record gets read and written as one chunk and rarely needs joining. Think a product catalog where every item has different attributes, or event logs. Just know the ceiling. One document maxes out at 16 MiB and 100 levels deep. Past that, MongoDB's own docs point you to GridFS.</p>"
+  },
+  {
+   "id": "json",
+   "h2": "What about JSON in PostgreSQL",
+   "html": "<p>PostgreSQL has two JSON types, and its docs tell most apps to use jsonb. It's stored in a binary format and it can be indexed. A GIN index on a jsonb column covers containment, key-exists and jsonpath queries.</p><p>So you keep the flexible bits in jsonb and the stuff you filter and join on in normal columns. I do this all the time. Settings and webhook payloads go in jsonb, and the rest stays typed.</p><p>One MongoDB detail catches people: a multi-document transaction has a default lifetime of 60 seconds. Fine for a web request. Not fine for a long batch job written as one transaction.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>PostgreSQL, for almost any product I'd start today. I build on it, mostly through Supabase, and jsonb covers the cases that used to push me toward a document store.</p><p>I also take on MongoDB fixes for clients, and when the data really is one object per record it's nice to work with. I wouldn't rip it out of an app that works. But if you're picking fresh for a SaaS with users and billing, that's relational data. Pick PostgreSQL.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is PostgreSQL better than MongoDB?",
+   "a": "For relational data, yes, and most business apps are relational. MongoDB fits data that's stored and read as whole documents."
+  },
+  {
+   "q": "Can PostgreSQL replace MongoDB?",
+   "a": "For a lot of apps, yes. Store the flexible data in jsonb and index it with GIN. It won't copy MongoDB's API though, so existing code needs rewriting."
+  },
+  {
+   "q": "What is the MongoDB document size limit?",
+   "a": "16 MiB per BSON document, with up to 100 levels of nesting. Bigger files go in GridFS."
+  },
+  {
+   "q": "Which is more popular, PostgreSQL or MongoDB?",
+   "a": "PostgreSQL. 57.9% of Stack Overflow 2026 respondents used it, against 19.0% for MongoDB. On DB-Engines in December 2026, PostgreSQL ranked 4th and MongoDB 5th."
+  },
+  {
+   "q": "How long is MongoDB 9.0 supported?",
+   "a": "Until Oct 31 2031 on Enterprise Advanced and Atlas Dedicated, per MongoDB's lifecycle page."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL versioning policy",
+   "url": "https://www.postgresql.org/support/versioning/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL docs, JSON types",
+   "url": "https://www.postgresql.org/docs/current/datatype-json.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL docs, limits",
+   "url": "https://www.postgresql.org/docs/current/limits.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB software lifecycle schedules",
+   "url": "https://mongodb.com/legal/support-policy/lifecycles",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB manual, limits and thresholds",
+   "url": "https://www.mongodb.com/docs/manual/reference/limits/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "MongoDB fixes",
+   "href": "/hire/mongodb"
+  },
+  {
+   "text": "PostgreSQL and SQL work",
+   "href": "/hire/sql-database"
+  }
+ ]
+}

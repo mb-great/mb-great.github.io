@@ -1,0 +1,194 @@
+{
+ "slug": "nodejs-vs-python",
+ "aliases": [
+  "python-vs-nodejs"
+ ],
+ "group": "Languages",
+ "title": "Node.js vs Python for backends, with real numbers",
+ "desc": "Node.js vs Python for a backend: hiring pool, framework use, support windows and release dates, all sourced. Where each one wins and which I'd pick.",
+ "h1": "Node.js vs Python, where each one wins",
+ "lead": "Most teams I talk to aren't asking which one is faster. They want to know who they can hire, how long a version stays patched and what breaks first. So that's what this page counts.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Node.js",
+   "tag": "JavaScript runtime, new LTS line every year",
+   "stat": "v26.15.1",
+   "label": "latest LTS, Dec 17 2026"
+  },
+  {
+   "name": "Python",
+   "tag": "Language, new version every October",
+   "stat": "3.15",
+   "label": "newest branch, Oct 9 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Node.js",
+   "Python"
+  ],
+  "rows": [
+   [
+    "Language used last year, SO 2026",
+    "JavaScript 62.0%, TypeScript 43.8%",
+    "58.0%"
+   ],
+   [
+    "Backend framework used, SO 2026",
+    "Node.js 46.4%, Express 15.6%",
+    "FastAPI 18.5%, Flask 12.5%, Django 11.3%"
+   ],
+   [
+    "Framework admired, SO 2026",
+    "Node.js 46.1%, Express 39.8%",
+    "FastAPI 51.3%, Django 43.8%, Flask 38.1%"
+   ],
+   [
+    "Want to use it next year, SO 2026",
+    "JavaScript 27.8%, TypeScript 27.5%",
+    "33.4%"
+   ],
+   [
+    "Most used language, JetBrains 2026",
+    "JavaScript lost first place (no % given)",
+    "65%, first place"
+   ],
+   [
+    "Newest line",
+    "v26 Lithium, out May 5 2026",
+    "3.15, out Oct 9 2026"
+   ],
+   [
+    "Support, line released in 2025",
+    "v24: May 6 2025 to Apr 30 2028",
+    "3.14: Oct 7 2025 to Oct 2030"
+   ],
+   [
+    "Support phases",
+    "12 months Active LTS, then 18 months Maintenance (v26 and older)",
+    "2 years of bug fixes, then security fixes until year 5"
+   ],
+   [
+    "End of life, newest line",
+    "v26: Apr 30 2029",
+    "3.15: Oct 2031"
+   ],
+   [
+    "Oldest line still patched",
+    "v22, until Apr 30 2027",
+    "3.11, until Oct 2027"
+   ]
+  ],
+  "note": "Stack Overflow 2026 rows are the share of respondents who used it in the past year: languages n=14,099, web frameworks n=10,281 (the survey lists Node.js as a web framework). JetBrains surveyed 28,945 developers. Support dates come from nodejs/release on GitHub and the Python devguide, read Jan 1 2027. Node marks its dates as subject to change, and future Python dates are scheduled ones. I couldn't find a current independent speed test of Node.js and Python web stacks on the same hardware, so there are no speed rows."
+ },
+ "wins": [
+  {
+   "name": "Node.js",
+   "points": [
+    "Node.js is at 46.4% in the SO 2026 framework question. The top Python one, FastAPI, is at 18.5%",
+    "One language, JavaScript or TypeScript, on the browser and the server",
+    "Node runs .ts files on its own now, type stripping is stable from v24.12.0",
+    "From v27, every line gets 30 months of Active LTS"
+   ]
+  },
+  {
+   "name": "Python",
+   "points": [
+    "58.0% used it last year on SO, and JetBrains puts it first at 65%",
+    "Five years of patches per release. A Node LTS line gets about three",
+    "FastAPI is admired by 51.3%, the highest of any backend framework in this table",
+    "More people want to use it next year, 33.4% against 27.8% for JavaScript",
+    "Scripts, scraping and data jobs"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "hiring",
+   "h2": "The hiring pool is a tie, the framework pool isn't",
+   "html": "<p>Look at languages alone and it's close. 62.0% of Stack Overflow's 2026 respondents used JavaScript and 58.0% used Python. JetBrains ran its own survey of 28,945 developers and found Python in first place at 65%. First time it beat JavaScript there.</p><p>Go one level down, to what people build backends with, and it splits. Node.js sits at 46.4%. FastAPI, the biggest Python framework, is at 18.5%. Flask is 12.5% and Django 11.3%. So hiring for a Python backend also means picking a camp. Hiring for Node mostly means Express or something that looks a lot like it.</p><p>Happiness runs the other way. 51.3% of FastAPI users want to keep using it, against 46.1% for Node.js. I get it, FastAPI is pleasant to write.</p>"
+  },
+  {
+   "id": "support",
+   "h2": "How long a version stays patched",
+   "html": "<p>Nobody puts this in the pitch deck, and it's the thing that costs money two years in. A Python release gets two years of bug fixes, then security fixes only, then it's done at year five. 3.14 came out Oct 7 2025 and runs to Oct 2030.</p><p>Node.js is shorter. Node 24 came out May 6 2025 and reaches end of life Apr 30 2028. About three years. From Node 27 on, every line goes straight to 30 months of Active LTS with no maintenance phase, so 36 months start to finish.</p><p>So on a Node backend, budget for a major version bump every couple of years. A Python app can sit longer between upgrades. That's nice right up until nobody remembers how it deploys.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>For a client backend, Node.js with TypeScript. Same language as the frontend, a bigger pool of people who've shipped with it, and types that catch the dumb stuff before a deploy. Node even runs .ts files by itself now. It strips the types without checking them though, so tsc still runs in CI.</p><p>Python is what I open for scripts and scraping. A cron job that pulls data, cleans it and drops it into Postgres? Python, every time. And if your product is mostly data work or ML, flip the whole answer and go with FastAPI.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Node.js faster than Python?",
+   "a": "I couldn't find a current independent benchmark that runs both web stacks on the same hardware, so I'm not putting a number on it. Test your own workload."
+  },
+  {
+   "q": "Is it easier to hire Node.js or Python developers?",
+   "a": "In Stack Overflow's 2026 survey 62.0% used JavaScript and 58.0% used Python. For backend frameworks, Node.js was at 46.4% and FastAPI, the top Python one, at 18.5%."
+  },
+  {
+   "q": "How long is a Python version supported?",
+   "a": "Five years from release. Two years of bug fixes, then security fixes only, per the Python devguide."
+  },
+  {
+   "q": "How long is a Node.js LTS version supported?",
+   "a": "Node 24 runs from May 6 2025 to Apr 30 2028. From Node 27 on, each line gets 30 months of Active LTS and 36 months in total."
+  },
+  {
+   "q": "Should I use Python or Node.js for web scraping?",
+   "a": "I use Python for scraping and one-off scripts, and Node.js for the backend that serves the data."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Node.js releases",
+   "url": "https://nodejs.org/en/about/releases/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "nodejs/release on GitHub, release schedule",
+   "url": "https://github.com/nodejs/release",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Node.js docs, Modules: TypeScript",
+   "url": "https://nodejs.org/api/typescript.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Python Developer's Guide, status of Python versions",
+   "url": "https://devguide.python.org/versions/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (web frameworks, admired and desired)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "JetBrains, State of Developer Ecosystem 2026",
+   "url": "https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  },
+  {
+   "text": "Web scraping in Python",
+   "href": "/hire/web-scraping"
+  }
+ ]
+}

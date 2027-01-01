@@ -1,0 +1,199 @@
+{
+ "slug": "supabase-vs-firebase",
+ "aliases": [
+  "firebase-vs-supabase"
+ ],
+ "group": "Databases",
+ "title": "Supabase vs Firebase free tier and real cost in 2027",
+ "desc": "Supabase vs Firebase free tier limits, paid pricing and what a 120,000 user app pays, from both pricing pages on Jan 1 2027. Plus lock-in and my pick.",
+ "h1": "Supabase vs Firebase, where each one wins",
+ "lead": "Both free tiers look generous until you hit the one limit that matters for your app. I read both pricing pages on Jan 1 2027 and worked out what a small SaaS pays on each.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Supabase",
+   "tag": "Postgres, Pro from $25/month",
+   "stat": "500 MB",
+   "label": "free database per project"
+  },
+  {
+   "name": "Firebase",
+   "tag": "Firestore, Blaze pay as you go",
+   "stat": "1 GiB",
+   "label": "free Firestore storage"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Supabase",
+   "Firebase"
+  ],
+  "rows": [
+   [
+    "Free plan",
+    "Free, $0/month",
+    "Spark, $0/month"
+   ],
+   [
+    "Paid plan",
+    "Pro, from $25/month",
+    "Blaze, pay as you go"
+   ],
+   [
+    "Free database",
+    "500 MB per project",
+    "1 GiB Firestore storage"
+   ],
+   [
+    "Free reads and writes",
+    "No per-query limit on the pricing page",
+    "50,000 reads and 20,000 writes a day"
+   ],
+   [
+    "Free egress",
+    "5 GB",
+    "10 GiB a month (Firestore)"
+   ],
+   [
+    "Free auth users",
+    "50,000 MAU",
+    "50,000 MAU with Identity Platform"
+   ],
+   [
+    "Auth users past that",
+    "$0.00325 per MAU past 100,000 (Pro)",
+    "$0.0055 per MAU to 100,000, then $0.0046"
+   ],
+   [
+    "Free file storage",
+    "1 GB",
+    "Not on Spark"
+   ],
+   [
+    "Free functions",
+    "500,000 Edge Function calls",
+    "Not on Spark. Blaze: 2M a month, then $0.40 per million"
+   ],
+   [
+    "Free realtime",
+    "200 connections, 2M messages a month",
+    "100 connections (Realtime Database)"
+   ],
+   [
+    "Idle free projects",
+    "Paused after 1 week",
+    "Not mentioned on the page"
+   ],
+   [
+    "Used it, SO 2026",
+    "7.7%",
+    "4.8% Firestore, 4.2% Realtime Database"
+   ]
+  ],
+  "note": "Prices in USD exactly as the pricing pages showed them on Jan 1 2027. Firebase MAU prices come from Google Cloud Identity Platform pricing and apply once Identity Platform is on. Firebase's page lists no MAU cap for plain Firebase Auth. Supabase Pro includes $10 of compute credit, enough for one Micro instance. Survey: Stack Overflow 2026, all respondents, n = 12,061."
+ },
+ "wins": [
+  {
+   "name": "Supabase",
+   "points": [
+    "Pro's $25 includes 100,000 MAU, 8 GB of database and 250 GB egress",
+    "No per-read or per-write charge on its pricing page",
+    "It's Postgres, so your data and your SQL leave with you",
+    "Self-hosting is documented, Docker is the recommended way",
+    "Admired by 41.3% of its users. Firestore gets 34.0%"
+   ]
+  },
+  {
+   "name": "Firebase",
+   "points": [
+    "1 GiB free database, twice Supabase's 500 MB",
+    "10 GiB of free Firestore egress a month vs 5 GB",
+    "No base fee on Blaze, a quiet app pays only for what it uses",
+    "Realtime Database takes 200,000 connections per database on Blaze"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "cost",
+   "h2": "What a small SaaS pays on each",
+   "html": "<p>Say your app has 120,000 monthly active users. Each day it does about 1,000,000 database reads and 100,000 writes. Storage and traffic stay inside what's included.</p><div class=\"tbl\"><table><thead><tr><th scope=\"col\"></th><th scope=\"col\">Supabase Pro</th><th scope=\"col\">Firebase Blaze</th></tr></thead><tbody><tr><th scope=\"row\">Base fee</th><td>$25</td><td>$0</td></tr><tr><th scope=\"row\">Auth, 120,000 MAU</th><td>$65 (20,000 x $0.00325)</td><td>$367 with Identity Platform, nothing listed without it</td></tr><tr><th scope=\"row\">Reads and writes, 30 days</th><td>$0, not billed per query</td><td>$10.71 (28.5M reads and 2.4M writes past the free quota)</td></tr><tr><th scope=\"row\">Total a month</th><td>$90</td><td>$10.71, or $377.71 with Identity Platform</td></tr></tbody></table></div><p>The gap is almost all auth. Firebase's page only prices users under Identity Platform, and SAML or OIDC sign-in sits under that heading. If plain email and Google sign-in is enough, Firebase can be the cheaper one at this size.</p><p>Supabase's risk sits somewhere else. The $10 compute credit covers one Micro instance. A busy app will outgrow it and bigger compute costs extra. I didn't price that here because it depends on load, and I won't guess it.</p>"
+  },
+  {
+   "id": "lock-in",
+   "h2": "Lock-in costs more than the bill",
+   "html": "<p>Supabase is Postgres underneath. If you leave, you take a Postgres database with you and any host can run it. Its docs also cover self-hosting the whole stack, with Docker Compose as the recommended route.</p><p>Firestore is Google's own document database. Leaving means rewriting every query and reshaping the data. Firebase now sells SQL Connect on Cloud SQL for PostgreSQL too, starting at $9.37 a month on Blaze. Even Google sees people want SQL here.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Supabase. I build on it, and for a SaaS with users and billing I want Postgres with real SQL from day one. Pro projects also never pause, which you'll care about the first time a client's demo goes to sleep on a free tier.</p><p>Firebase still makes sense for a mobile app that lives on realtime sync and uses plain sign-in. Check whether you'll need Identity Platform before you commit, though. That one switch changes the math more than anything else on either page.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Supabase cheaper than Firebase?",
+   "a": "It depends on auth. In my example with 120,000 MAU, Supabase Pro came to $90 a month. Firebase came to $10.71 with plain auth or $377.71 with Identity Platform, going by the pricing pages on Jan 1 2027."
+  },
+  {
+   "q": "What are the Supabase free tier limits?",
+   "a": "500 MB of database per project, 5 GB egress, 50,000 MAU, 1 GB of file storage and 500,000 Edge Function calls. You get 2 active projects, and they pause after a week idle."
+  },
+  {
+   "q": "What are the Firebase Spark limits for Firestore?",
+   "a": "1 GiB stored, 50,000 reads, 20,000 writes and 20,000 deletes a day, and 10 GiB of egress a month."
+  },
+  {
+   "q": "Can I self-host Supabase?",
+   "a": "Yes. Its docs cover self-hosting, and Docker is the recommended way."
+  },
+  {
+   "q": "Does Supabase pause free projects?",
+   "a": "Yes, free projects pause after 1 week of inactivity. Pro projects don't pause."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Supabase pricing",
+   "url": "https://supabase.com/pricing",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Supabase docs, self-hosting",
+   "url": "https://supabase.com/docs/guides/self-hosting",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Firebase pricing",
+   "url": "https://firebase.google.com/pricing",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Google Cloud, Firestore pricing",
+   "url": "https://cloud.google.com/firestore/pricing",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Google Cloud, Identity Platform pricing",
+   "url": "https://cloud.google.com/identity-platform/pricing",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends on Supabase and Node.js",
+   "href": "/hire"
+  },
+  {
+   "text": "PostgreSQL and SQL work",
+   "href": "/hire/sql-database"
+  }
+ ]
+}

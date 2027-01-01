@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...hire.services.map((s) => ({ url: SITE + "/hire/" + s.slug, lastModified: "2026-12-30" })),
     ...hire.regions.map((r) => ({ url: SITE + "/hire/remote-developer-" + r.slug, lastModified: "2026-12-30" })),
     { url: SITE + "/blog", lastModified: compares()[0]?.modified ?? "2027-01-01" },
+    { url: SITE + "/blog/compare", lastModified: compares()[0]?.modified ?? "2027-01-01" },
     // the comparisons, not the pages for the other order, which point at these
     ...compares().map((c) => ({ url: SITE + "/blog/" + c.slug, lastModified: c.modified })),
     { url: SITE + "/privacy", lastModified: "2026-12-27" },

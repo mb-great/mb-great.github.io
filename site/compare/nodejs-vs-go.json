@@ -1,0 +1,199 @@
+{
+ "slug": "nodejs-vs-go",
+ "aliases": [
+  "go-vs-nodejs"
+ ],
+ "group": "Languages",
+ "title": "Node.js vs Go for backends, with real numbers",
+ "desc": "Node.js vs Go for a backend: hiring pool, how long each release is supported, admired scores and framework throughput, each number sourced.",
+ "h1": "Node.js vs Go, where each one wins",
+ "lead": "Go is the usual answer when a Node service gets slow. Sometimes that's right. But the switch costs you hiring reach and a second language in the codebase, so here's what the numbers look like.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Node.js",
+   "tag": "JavaScript runtime, new LTS line every year",
+   "stat": "v26.15.1",
+   "label": "latest LTS, Dec 17 2026"
+  },
+  {
+   "name": "Go",
+   "tag": "Compiled, majors in February and August",
+   "stat": "1.27.5",
+   "label": "latest, Dec 8 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Node.js",
+   "Go"
+  ],
+  "rows": [
+   [
+    "Language used last year, SO 2026",
+    "JavaScript 62.0%, TypeScript 43.8%",
+    "16.5%"
+   ],
+   [
+    "Admired, SO 2026",
+    "Node.js 46.1%, TypeScript 53.0%",
+    "49.5%"
+   ],
+   [
+    "Want to use it next year, SO 2026",
+    "JavaScript 27.8%, TypeScript 27.5%",
+    "17.7%"
+   ],
+   [
+    "Newest release",
+    "v26.15.1, Dec 17 2026",
+    "1.27.5, Dec 8 2026"
+   ],
+   [
+    "Major releases in 2026",
+    "v26 on May 5, v27 alpha on Oct 29",
+    "1.26 on Feb 10, 1.27 on Aug 19"
+   ],
+   [
+    "Support, release from 2025",
+    "v24: May 6 2025 to Apr 30 2028",
+    "1.25: Aug 12 2025 to Aug 19 2026"
+   ],
+   [
+    "JSON serialization, req/s",
+    "949,717 (Express)",
+    "2,363,294 (Fiber v3)"
+   ],
+   [
+    "Plaintext, req/s",
+    "1,204,969 (Express)",
+    "11,987,976 (Fiber v3)"
+   ],
+   [
+    "Single query, req/s",
+    "441,543 (Express)",
+    "953,016 (Fiber v3)"
+   ],
+   [
+    "Multiple queries, req/s",
+    "85,011 (Express)",
+    "54,002 (Fiber v3)"
+   ],
+   [
+    "Data updates, req/s",
+    "54,887 (Express)",
+    "29,984 (Fiber v3)"
+   ]
+  ],
+  "note": "Throughput rows are TechEmpower results as Fiber publishes them in its own docs: three ProLiant DL360 Gen10 Plus servers, 56 core Xeon Gold 6330 at 2.00GHz, 64 GB RAM, 40 Gbps network. Fiber's page doesn't say which round, and it's one Go framework against one Node framework picked by the Go side, so read it as a hint. I couldn't read TechEmpower's own results page. SO 2026: languages n=14,099, web frameworks n=10,281. Go's rule is that a major is supported until two newer majors ship. Node dates are from nodejs/release on GitHub and marked subject to change."
+ },
+ "wins": [
+  {
+   "name": "Node.js",
+   "points": [
+    "Hiring reach. 62.0% used JavaScript last year, 16.5% used Go",
+    "About three years of support per LTS line, against about one year per Go major",
+    "Faster than Fiber on multiple queries and data updates, in Fiber's own table",
+    "Same language as your frontend, so one team can own both"
+   ]
+  },
+  {
+   "name": "Go",
+   "points": [
+    "2.5x Express on JSON serialization, 2,363,294 vs 949,717 req/s",
+    "About 10x on plaintext",
+    "Single query at 953,016 req/s, more than double Express",
+    "Admired by 49.5%, a bit above Node.js at 46.1%",
+    "Compiles to one binary, no node_modules on the server"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "hiring",
+   "h2": "The hiring gap is bigger than the speed gap",
+   "html": "<p>62.0% of Stack Overflow's 2026 respondents used JavaScript last year. 16.5% used Go. That's close to four to one. If you need two backend people next quarter, that ratio matters more than any benchmark.</p><p>Go people do like Go though. 49.5% of them want to keep using it, a little above the 46.1% Node.js gets. And JetBrains' 2026 report names Go, along with Rust, as one of the two languages developers most want to pick up next. Small pool. Growing, and pretty happy.</p>"
+  },
+  {
+   "id": "speed",
+   "h2": "Where Go is actually faster",
+   "html": "<p>On raw HTTP work Go wins and it isn't close. In the TechEmpower numbers Fiber publishes, Fiber served 2,363,294 JSON responses a second to Express's 949,717. Plaintext was about ten times faster.</p><p>Then the database tests flip. Express did 85,011 req/s on multiple queries to Fiber's 54,002, and 54,887 on updates to 29,984. I didn't expect that. Once the database is the bottleneck, the language matters a lot less than your queries, your pool size and your indexes.</p><p>Most client backends I see are the second kind. They sit there waiting on Postgres.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Node.js with TypeScript, for nearly every client backend. Bigger hiring pool, one language across the stack and about three years of patches per LTS line. If one hot path really needs raw throughput, say a proxy or a high volume ingest service, I'd write that single service in Go and leave the rest alone.</p><p>One thing to budget for with Go. A major is only supported until two newer ones ship. Go 1.25 came out Aug 12 2025 and stopped getting fixes when 1.27 landed Aug 19 2026. So plan on an upgrade about once a year.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Go faster than Node.js?",
+   "a": "On plain HTTP and JSON, yes. In TechEmpower numbers published by Fiber, Fiber did 2,363,294 JSON req/s to Express's 949,717. In the same table Express was faster on the multiple query and update tests."
+  },
+  {
+   "q": "Is it harder to hire Go developers than Node.js developers?",
+   "a": "The pool is smaller. 16.5% of Stack Overflow's 2026 respondents used Go, against 62.0% for JavaScript and 43.8% for TypeScript."
+  },
+  {
+   "q": "How long is a Go version supported?",
+   "a": "Until two newer major versions are out. With majors in February and August, that's about a year."
+  },
+  {
+   "q": "How long is a Node.js LTS version supported?",
+   "a": "Node 24 is supported from May 6 2025 to Apr 30 2028. From Node 27, each line gets 36 months from first release to end of life."
+  },
+  {
+   "q": "Should I rewrite my Node.js backend in Go?",
+   "a": "Only the part that's CPU or network bound and measured as slow. If it's waiting on the database, fix the queries first."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Node.js releases",
+   "url": "https://nodejs.org/en/about/releases/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "nodejs/release on GitHub, release schedule",
+   "url": "https://github.com/nodejs/release",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Go release history",
+   "url": "https://go.dev/doc/devel/release",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (web frameworks, admired and desired)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "JetBrains, State of Developer Ecosystem 2026",
+   "url": "https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Fiber docs, benchmarks (TechEmpower results)",
+   "url": "https://docs.gofiber.io/extra/benchmarks",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  },
+  {
+   "text": "AWS deployment",
+   "href": "/hire/aws-deployment"
+  }
+ ]
+}
