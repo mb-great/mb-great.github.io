@@ -10,6 +10,7 @@ export default function Navbar() {
         </a>
 
         <div className="flex gap-0.5 items-center">
+          <a href="#stack" className={`${link} max-sm:hidden`}>Stack</a>
           <a href="#proof" className={`${link} max-sm:hidden`}>Work</a>
           <a href="#career" className={`${link} max-sm:hidden`}>Career</a>
           <a href="/tools" className={link}>Tools</a>
