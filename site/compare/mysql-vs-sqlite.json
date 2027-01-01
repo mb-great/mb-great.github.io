@@ -1,0 +1,224 @@
+{
+ "slug": "mysql-vs-sqlite",
+ "aliases": [
+  "sqlite-vs-mysql"
+ ],
+ "group": "Databases",
+ "title": "MySQL vs SQLite for a small site or PHP app",
+ "desc": "MySQL vs SQLite for small sites and PHP apps: traffic guidance, write limits, size caps and what WordPress expects, all from official docs. Plus my pick.",
+ "h1": "MySQL vs SQLite, which one a small site actually needs",
+ "lead": "Plenty of small PHP sites run MySQL because the host set it up that way, not because anyone picked it. SQLite could carry a lot of them. Here's where that holds and where it falls over, with numbers from both projects' own docs.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "MySQL",
+   "tag": "9.7 LTS, extended support to 2034",
+   "stat": "8.4+",
+   "label": "the MySQL version WordPress recommends"
+  },
+  {
+   "name": "SQLite",
+   "tag": "3.55.0, out Dec 7 2026",
+   "stat": "100K",
+   "label": "hits a day, SQLite's own safe estimate"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "MySQL",
+   "SQLite"
+  ],
+  "rows": [
+   [
+    "Used it, SO 2026",
+    "35.1%",
+    "42.1%"
+   ],
+   [
+    "Admired, SO 2026",
+    "38.2%",
+    "56.4%"
+   ],
+   [
+    "Desired, SO 2026",
+    "15.3%",
+    "28.8%"
+   ],
+   [
+    "DB-Engines rank, Dec 2026",
+    "2 (812.88)",
+    "11 (95.06)"
+   ],
+   [
+    "What you run",
+    "A server process",
+    "A library and one file"
+   ],
+   [
+    "Writers at once",
+    "Many connections",
+    "1 per database file"
+   ],
+   [
+    "Traffic guidance in the docs",
+    "No single figure",
+    "Under 100K hits a day is fine, shown at 10x that"
+   ],
+   [
+    "Max size",
+    "64 TB per table at 16 KB pages",
+    "About 281 TB per file at 64 KB pages, 17.5 TB at 4 KB"
+   ],
+   [
+    "Columns per table",
+    "1,017 (InnoDB)",
+    "2,000 by default"
+   ],
+   [
+    "Big values",
+    "About 8,000 bytes of a row in-page, TEXT and BLOB stored off-page",
+    "1,000,000,000 bytes per string or BLOB by default"
+   ],
+   [
+    "WordPress",
+    "Recommended, 8.4 or newer (or MariaDB 10.11+)",
+    "Not mentioned on the requirements page"
+   ],
+   [
+    "Latest release",
+    "26.10 Innovation, Oct 20 2026. 9.7 LTS, Apr 21 2026",
+    "3.55.0, Dec 7 2026"
+   ]
+  ],
+  "note": "Survey: Stack Overflow 2026, all respondents, n = 12,061. DB-Engines: December 2026. MySQL limits from the MySQL 8.4 manual, InnoDB with the default 16 KB page. MySQL release and support dates from endoflife.date, a secondary source. SQLite limits are compile-time defaults from sqlite.org, and its traffic figures date from 2015. WordPress requirements read on wordpress.org. No speed benchmark, I didn't find a fair head-to-head."
+ },
+ "wins": [
+  {
+   "name": "MySQL",
+   "points": [
+    "WordPress recommends it, 8.4 or newer, or MariaDB 10.11+",
+    "Many app servers can write at the same time",
+    "9.7 LTS has extended support until Apr 30 2034",
+    "2nd on DB-Engines. SQLite is 11th"
+   ]
+  },
+  {
+   "name": "SQLite",
+   "points": [
+    "No server to patch or lock down, the whole database is one file",
+    "56.4% of its users want to keep it. MySQL gets 38.2%",
+    "Docs say sites under 100K hits a day are fine",
+    "Unlimited readers at once",
+    "PHP's PDO ships a driver for it, same as MySQL"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "small-site",
+   "h2": "Can a small site just run on SQLite?",
+   "html": "<p>Probably, if it mostly reads. SQLite's docs say any site under 100K hits a day should be fine, call that number conservative, and say it's been shown handling 10 times as much. When they wrote that page, the SQLite site itself served about 400K to 500K requests a day from one shared VM. That was 2015. Hardware hasn't gotten slower.</p><p>Writes are the catch. One writer at a time per file. A blog, a brochure site or a docs site barely writes. A shop with carts, a forum, a members area where people save stuff all day, that's where the queue forms.</p><p>Need two web servers behind a load balancer? Stop there. WAL mode needs every process on the same machine and doesn't work over a network filesystem, and the docs point you to a client/server database for this.</p>"
+  },
+  {
+   "id": "php-wordpress",
+   "h2": "The PHP and WordPress question",
+   "html": "<p>WordPress is the easy call. Its requirements page recommends MySQL 8.4 or newer, or MariaDB 10.11 or newer, and doesn't mention SQLite anywhere. Client on WordPress? It's MySQL or MariaDB. Done.</p><p>A custom PHP app is a real choice. PDO has a driver for each, so the query code barely changes. What changes is the upkeep. MySQL is a server you patch, back up and keep current. If it's still on 8.0, that line's extended support ended on Apr 30 2026, so plan the move to 8.4 LTS before anything else. SQLite is a library and a file. There's no database server to keep patched, you update it along with PHP and the OS.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Anything with logins, payments or more than one server gets MySQL. Or PostgreSQL, if it's a fresh build and not WordPress. I take on MySQL and WordPress fixes, and I'd never move a working WordPress site off it just to save a server.</p><p>For a small read-mostly PHP site on one box, a side project, or an internal tool that five people use, I'd pick SQLite. One less server to keep patched counts for a lot when nobody's on call.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is SQLite faster than MySQL?",
+   "a": "I didn't find a fair head-to-head benchmark from either project, so I won't give a number. SQLite skips the network hop. MySQL takes many writers at once. Which one matters more depends on your traffic."
+  },
+  {
+   "q": "Can WordPress use SQLite?",
+   "a": "WordPress's requirements page recommends MySQL 8.4 or newer, or MariaDB 10.11 or newer, and doesn't mention SQLite. I'd stick with MySQL or MariaDB."
+  },
+  {
+   "q": "How much traffic can SQLite handle?",
+   "a": "Its docs say sites under 100K hits a day should be fine and that it's been shown at 10 times that. Write-heavy or multi-server sites should use a client/server database."
+  },
+  {
+   "q": "What's the max table size in MySQL?",
+   "a": "With InnoDB's default 16 KB pages, 64 TB per tablespace. Your filesystem can set a lower cap."
+  },
+  {
+   "q": "Is MySQL 8.0 still supported?",
+   "a": "No. Extended support ended Apr 30 2026, per endoflife.date. 8.4 and 9.7 are the LTS lines now."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "SQLite, appropriate uses",
+   "url": "https://www.sqlite.org/whentouse.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "SQLite, limits",
+   "url": "https://www.sqlite.org/limits.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "SQLite, write-ahead logging",
+   "url": "https://www.sqlite.org/wal.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "SQLite home page, latest release",
+   "url": "https://www.sqlite.org/index.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MySQL 8.4 manual, column count and row size limits",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/column-count-limit.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MySQL 8.4 manual, InnoDB limits",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-limits.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "endoflife.date, MySQL",
+   "url": "https://endoflife.date/mysql",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "WordPress requirements",
+   "url": "https://wordpress.org/about/requirements/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PHP manual, PDO drivers",
+   "url": "https://www.php.net/manual/en/pdo.drivers.php",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "PHP, WordPress and MySQL fixes",
+   "href": "/hire/bug-fixing"
+  },
+  {
+   "text": "MySQL and SQL database work",
+   "href": "/hire/sql-database"
+  }
+ ]
+}

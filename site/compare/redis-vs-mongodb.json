@@ -1,0 +1,199 @@
+{
+ "slug": "redis-vs-mongodb",
+ "aliases": [
+  "mongodb-vs-redis"
+ ],
+ "group": "Databases",
+ "title": "Redis vs MongoDB, cache or primary database",
+ "desc": "Redis vs MongoDB on durability, memory limits, document size and transactions, every number sourced. Which one can hold your data on its own.",
+ "h1": "Redis vs MongoDB, where each one wins",
+ "lead": "These two get compared because both take JSON-ish data without a schema. That's about where the overlap ends. One keeps everything in RAM. The other, by default, waits for its on-disk journal before it says OK.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Redis",
+   "tag": "Key-value, in memory",
+   "stat": "512 MB",
+   "label": "largest string value"
+  },
+  {
+   "name": "MongoDB",
+   "tag": "Document store",
+   "stat": "16 MiB",
+   "label": "largest document"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Redis",
+   "MongoDB"
+  ],
+  "rows": [
+   [
+    "DB-Engines rank, Dec 2026",
+    "8",
+    "5"
+   ],
+   [
+    "DB-Engines score, Dec 2026",
+    "168.06",
+    "366.21"
+   ],
+   [
+    "Used it, SO 2026",
+    "28.3%",
+    "19.0%"
+   ],
+   [
+    "Admired, SO 2026",
+    "51.0%",
+    "38.5%"
+   ],
+   [
+    "Desired, SO 2026",
+    "20.5%",
+    "11.4%"
+   ],
+   [
+    "Largest unit of data",
+    "512 MB string value",
+    "16 MiB document"
+   ],
+   [
+    "Durability by default",
+    "AOF everysec can lose up to 1 s",
+    "w: majority, waits for on-disk journaling"
+   ],
+   [
+    "When memory is full",
+    "Evicts by 1 of 10 policies, or errors with noeviction",
+    "Not a cache, nothing evicted"
+   ],
+   [
+    "Multi-key transaction",
+    "MULTI/EXEC, no rollback",
+    "Multi-document, 60 s default lifetime"
+   ],
+   [
+    "Indexes",
+    "Lookup by key",
+    "Up to 64 per collection"
+   ],
+   [
+    "Nesting depth",
+    "Flat values",
+    "Up to 100 levels"
+   ]
+  ],
+  "note": "Survey rows: Stack Overflow 2026 Developer Survey, all respondents, n = 12,061 for databases. DB-Engines rows: the December 2026 ranking, the latest one on Jan 1 2027. Limits, durability and transaction rows come from the Redis docs and the MongoDB manual. MongoDB's w: majority default applies to replica sets and drops to w: 1 when an arbiter leaves too few data-bearing voters. Redis row on durability assumes AOF is on. No head-to-head benchmark, they aren't doing the same job."
+ },
+ "wins": [
+  {
+   "name": "Redis",
+   "points": [
+    "Used by 28.3% of devs, MongoDB by 19.0%",
+    "Admired by 51.0% of its users, against 38.5%",
+    "TTLs and 10 eviction policies make it a real cache",
+    "A single value can be 512 MB"
+   ]
+  },
+  {
+   "name": "MongoDB",
+   "points": [
+    "Default write concern is w: majority, journaled on disk",
+    "Multi-document transactions that actually roll back",
+    "5th on DB-Engines with 366.21, Redis 8th with 168.06",
+    "Up to 64 indexes per collection, so you can query by more than a key"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "only-database",
+   "h2": "Can Redis be the only database",
+   "html": "<p>People try it for an MVP because it's quick to set up and very fast. The docs say be careful. With AOF on the default everysec fsync, Redis can drop 1 second of writes in a crash. With snapshots alone, usually taken every five minutes or more, you lose the latest minutes. For a cart or a signup table that's a support ticket waiting to happen.</p><p>Memory is the other wall. Redis on 64-bit sets no maxmemory by default, so it grows until the machine runs out. You can cap it. Then you have to decide what happens at the cap. Evict keys, which is fine for a cache and awful for user data. Or use noeviction and watch writes fail with errors.</p><p>MongoDB goes the other way. Its implicit default write concern is w: majority, which on a replica set waits for on-disk journaling. One catch worth knowing: with an arbiter and not enough data-bearing voters, the default falls back to w: 1.</p>"
+  },
+  {
+   "id": "transactions",
+   "h2": "Transactions and queries, where the gap gets wide",
+   "html": "<p>Redis queues commands inside MULTI and runs them on EXEC. If one fails at run time, the rest still run, and nothing is undone. The Redis docs say rollbacks were left out to keep it simple and fast. Fair trade for a cache. Bad trade for orders.</p><p>MongoDB has real multi-document transactions, with a default lifetime of 60 seconds set by transactionLifetimeLimitSeconds. Keep them short. A collection can carry up to 64 indexes and a document can nest 100 levels deep. That's what you want when the product team asks for a new filter every sprint.</p><ul><li>Lookups by key with a TTL: Redis.</li><li>Queries by status, date and owner: MongoDB.</li><li>Both? MongoDB as the store, with Redis in front as a cache.</li></ul>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>For user data, never Redis alone. I take on MongoDB fixes for clients, and when a project already runs on it I'd keep it as the source of truth. Redis only goes in front once a read path is measurably slow.</p><p>For a brand new client backend I'd honestly pick neither as the main database. I'd start on PostgreSQL. But between these two the roles are clear. MongoDB keeps your data, Redis makes some of it fast. Mix those up and you'll find out during the first crash.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can Redis replace MongoDB?",
+   "a": "Not for data you can't lose. With AOF everysec Redis can lose up to 1 second of writes in a crash, and its transactions don't roll back. It works well as a cache in front of MongoDB."
+  },
+  {
+   "q": "What's the maximum document size in MongoDB?",
+   "a": "16 mebibytes for a BSON document. For bigger files MongoDB points you to GridFS. Redis caps a string value at 512 MB."
+  },
+  {
+   "q": "What happens when Redis runs out of memory?",
+   "a": "It depends on maxmemory-policy. An eviction policy drops keys until memory is back under the limit. With noeviction, commands that add data return an error. On 64-bit systems no limit is set by default."
+  },
+  {
+   "q": "Does MongoDB wait for disk before acknowledging a write?",
+   "a": "By default on a replica set, yes. The implicit default write concern is w: majority, which waits for on-disk journaling. With an arbiter and too few data-bearing voters it falls back to w: 1."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Redis docs, strings",
+   "url": "https://redis.io/docs/latest/develop/data-types/strings/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Redis docs, persistence",
+   "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Redis docs, key eviction",
+   "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Redis docs, transactions",
+   "url": "https://redis.io/docs/latest/develop/using-commands/transactions/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB manual, limits and thresholds",
+   "url": "https://www.mongodb.com/docs/manual/reference/limits/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB manual, write concern",
+   "url": "https://www.mongodb.com/docs/manual/reference/write-concern/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "MongoDB and backend bug fixes",
+   "href": "/hire/bug-fixing"
+  },
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  }
+ ]
+}

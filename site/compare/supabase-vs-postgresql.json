@@ -1,0 +1,193 @@
+{
+ "slug": "supabase-vs-postgresql",
+ "aliases": [
+  "postgresql-vs-supabase"
+ ],
+ "group": "Databases",
+ "title": "Supabase vs plain PostgreSQL on AWS RDS, monthly cost",
+ "desc": "Supabase Pro vs running Postgres yourself on AWS RDS: same 2 vCPU box priced from both pricing pages on Jan 1 2027, plus backups, auth and pooling.",
+ "h1": "Supabase vs plain PostgreSQL, what the extra money buys",
+ "lead": "Supabase is Postgres. So this isn't a database fight, it's a question of who runs the box. I priced the same 2 vCPU, 8 GB setup on Supabase and on AWS RDS, and the gap was smaller than I expected.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Supabase",
+   "tag": "Pro plan + Large compute",
+   "stat": "$130.25",
+   "label": "a month, 2 vCPU, 8 GB, 50 GB"
+  },
+  {
+   "name": "PostgreSQL on RDS",
+   "tag": "db.m7g.large, us-east-1",
+   "stat": "$128.39",
+   "label": "a month, 2 vCPU, 8 GiB, 50 GB"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Supabase Pro",
+   "Postgres on RDS"
+  ],
+  "rows": [
+   [
+    "Base fee",
+    "$25/month, includes $10 compute credit",
+    "$0"
+   ],
+   [
+    "Smallest box",
+    "Micro, 1 GB, shared CPU, $10",
+    "db.t4g.micro, 1 GiB, $0.016/hr"
+   ],
+   [
+    "2 dedicated vCPU, 8 GB",
+    "Large, $110/month",
+    "db.m7g.large, $0.168/hr"
+   ],
+   [
+    "Disk",
+    "8 GB included, then $0.125/GB",
+    "gp3, $0.115/GB-month"
+   ],
+   [
+    "Month at 2 vCPU + 50 GB",
+    "$130.25",
+    "$128.39"
+   ],
+   [
+    "Daily backups",
+    "Kept 7 days on Pro",
+    "Free up to 100% of provisioned storage"
+   ],
+   [
+    "Point-in-time restore",
+    "$100/month for 7 days",
+    "Included within retention"
+   ],
+   [
+    "Auth users",
+    "100,000 MAU, then $0.00325 each",
+    "Not included"
+   ],
+   [
+    "Connection pooler",
+    "Shared Supavisor + dedicated PgBouncer",
+    "RDS Proxy, $0.015 per vCPU-hour"
+   ],
+   [
+    "Free start",
+    "500 MB, pauses after 1 week idle",
+    "750 hrs a month for 12 months, new accounts"
+   ]
+  ],
+  "note": "USD, read Jan 1 2027. Supabase from supabase.com/pricing (compute listed monthly). RDS from the AWS Price List file for us-east-1 published Dec 18 2026, on-demand, Single-AZ, 730 hours. Supabase month: $25 + $110 Large - $10 credit + 42 GB x $0.125. RDS month: 730 x $0.168 + 50 x $0.115. Egress left out of both."
+ },
+ "wins": [
+  {
+   "name": "Supabase",
+   "points": [
+    "Auth for 100,000 monthly users comes in the $25",
+    "Also in Pro: 100 GB file storage, 2M edge function calls, realtime",
+    "Connection pooling is already there. RDS Proxy would add $21.90 a month on a 2 vCPU box",
+    "Pro projects never pause"
+   ]
+  },
+  {
+   "name": "Postgres on RDS",
+   "points": [
+    "$1.86 a month cheaper at 2 vCPU and 50 GB",
+    "Point-in-time restore inside your backup window at no extra fee. Supabase charges $100 a month",
+    "A small box costs $11.68 for 730 hours, db.t4g.micro",
+    "Multi-AZ is one setting, $0.337/hr for the same size"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "same-box",
+   "h2": "Same box, nearly the same bill",
+   "html": "<p>Take an app with 30,000 monthly users and 50 GB of data that needs 2 real vCPUs and 8 GB of memory.</p><div class=\"tbl\"><table><thead><tr><th scope=\"col\"></th><th scope=\"col\">Supabase Pro</th><th scope=\"col\">RDS, Single-AZ</th></tr></thead><tbody><tr><th scope=\"row\">Plan or base</th><td>$25</td><td>$0</td></tr><tr><th scope=\"row\">Compute</th><td>$110 Large, minus $10 credit</td><td>$122.64 (730 x $0.168)</td></tr><tr><th scope=\"row\">Disk, 50 GB</th><td>$5.25 (42 GB over 8 x $0.125)</td><td>$5.75 (50 x $0.115)</td></tr><tr><th scope=\"row\">Auth, 30,000 MAU</th><td>$0, inside 100,000</td><td>Not included, pick a service</td></tr><tr><th scope=\"row\">Total</th><td>$130.25</td><td>$128.39</td></tr></tbody></table></div><p>A $1.86 gap. For that, Supabase hands you auth, file storage, a pooler and daily backups. On RDS you'd wire up each of those yourself, and your time isn't free.</p><p>Where RDS pulls ahead is recovery. Point-in-time restore is part of RDS automated backups. On Supabase it's an add-on at $100 a month for 7 days, $200 for 14, $400 for 28. If a client asks for PITR, the Supabase bill jumps to about $230.</p>"
+  },
+  {
+   "id": "when-rds",
+   "h2": "When I'd run plain Postgres instead",
+   "html": "<p>A few things push me toward RDS.</p><ul><li>The client wants a standby in a second zone. On RDS that's Multi-AZ at $0.337/hr for db.m7g.large, and storage doubles to $0.23/GB. The same setup comes to $257.51 a month.</li><li>Everything else already lives in their AWS account and they want the database inside it.</li><li>Network setup. Supabase direct connections are IPv6 unless you add the IPv4 add-on, and that add-on swaps the IPv6 record out instead of running both. On an IPv4-only server you end up on the pooler.</li><li>Tiny internal tools. db.t4g.micro is $11.68 for a month, and new AWS accounts get 750 free hours a month for a year on selected instances. Just know t4g classes can also bill CPU credits, at $0.075 per vCPU-hour.</li></ul><p>Moving later isn't scary either way. It's Postgres on both sides, so a dump and restore carries the data.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Supabase, for most client backends. I build on it, and the month I'd spend rebuilding auth, storage and pooling on AWS is worth far more than $1.86.</p><p>I'd switch to RDS the day a client needs Multi-AZ, strict AWS-only networking, or PITR on a tight budget. At that point you're paying for ops either way, so put the database next to everything else.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Supabase just PostgreSQL?",
+   "a": "The database is Postgres. On top, the Pro plan adds auth for 100,000 MAU, 100 GB of file storage, 2 million edge function calls, realtime and daily backups kept 7 days."
+  },
+  {
+   "q": "Is Supabase more expensive than AWS RDS?",
+   "a": "Barely, at the size I priced. 2 vCPU, 8 GB and 50 GB came to $130.25 a month on Supabase Pro and $128.39 on RDS db.m7g.large in us-east-1, on Jan 1 2027."
+  },
+  {
+   "q": "Does Supabase include point-in-time recovery?",
+   "a": "No, it's an add-on on Pro and above: about $100 a month for 7 days, $200 for 14 and $400 for 28. RDS includes point-in-time restore within the backup retention period."
+  },
+  {
+   "q": "How many connections does Supabase allow?",
+   "a": "It depends on compute size. Micro allows 60 direct and 200 pooler connections. Large allows 160 direct and 800 pooler connections, per the pricing page."
+  },
+  {
+   "q": "Can I move from Supabase to RDS later?",
+   "a": "Yes. Both run PostgreSQL, so a standard dump and restore moves the data. Auth and storage are the parts you'd have to replace."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Supabase pricing",
+   "url": "https://supabase.com/pricing",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Supabase docs, database backups",
+   "url": "https://supabase.com/docs/guides/platform/backups",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Supabase docs, connecting to Postgres",
+   "url": "https://supabase.com/docs/guides/database/connecting-to-postgres",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "AWS Price List, Amazon RDS us-east-1 (published Dec 18 2026)",
+   "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/us-east-1/index.csv",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon RDS for PostgreSQL pricing",
+   "url": "https://aws.amazon.com/rds/postgresql/pricing/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon RDS docs, automated backups",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL versioning policy",
+   "url": "https://www.postgresql.org/support/versioning/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends on Supabase and Node.js",
+   "href": "/hire"
+  },
+  {
+   "text": "Postgres on AWS",
+   "href": "/hire/aws-deployment"
+  }
+ ]
+}
