@@ -12,9 +12,9 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <Stack />
         <Projects />
         <Services />
-        <Stack />
         <Timeline />
       </main>
       <Footer />
