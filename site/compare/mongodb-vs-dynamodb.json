@@ -1,0 +1,224 @@
+{
+ "slug": "mongodb-vs-dynamodb",
+ "aliases": [
+  "dynamodb-vs-mongodb"
+ ],
+ "group": "Databases",
+ "title": "MongoDB Atlas vs DynamoDB cost at two workload sizes",
+ "desc": "MongoDB Atlas vs DynamoDB priced from both pricing pages on Jan 1 2027 at 50M and 500M requests a month, plus item limits, query rules and consistency.",
+ "h1": "MongoDB vs DynamoDB, where each one wins on cost and limits",
+ "lead": "Both store JSON-shaped records. The bills work nothing alike. Atlas charges for capacity and DynamoDB charges per request. I priced the same two workloads on each, straight off the pricing pages on Jan 1 2027.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "MongoDB",
+   "tag": "Atlas Flex, capped at $30 a month",
+   "stat": "16 MiB",
+   "label": "max document size"
+  },
+  {
+   "name": "DynamoDB",
+   "tag": "On-demand, US East (N. Virginia)",
+   "stat": "400 KB",
+   "label": "max item size, names included"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "MongoDB",
+   "DynamoDB"
+  ],
+  "rows": [
+   [
+    "Used it, SO 2026",
+    "19.0%",
+    "9.3%"
+   ],
+   [
+    "Admired, SO 2026",
+    "38.5%",
+    "37.5%"
+   ],
+   [
+    "DB-Engines rank, Dec 2026",
+    "5 (366.21)",
+    "18 (50.25)"
+   ],
+   [
+    "Max record size",
+    "16 MiB per document",
+    "400 KB per item, attribute names count"
+   ],
+   [
+    "Nesting depth",
+    "100 levels",
+    "32 levels"
+   ],
+   [
+    "Secondary indexes",
+    "64 per collection",
+    "20 global + 5 local per table"
+   ],
+   [
+    "Querying",
+    "Aggregation pipelines up to 1,000 stages",
+    "No JOIN, 1 MB per Query or Scan call"
+   ],
+   [
+    "Transaction size",
+    "No item cap listed, 60 s default lifetime",
+    "100 items or 4 MB"
+   ],
+   [
+    "Free tier",
+    "512 MB cluster",
+    "25 GB storage, 25 read and 25 write capacity units"
+   ],
+   [
+    "Entry paid pricing",
+    "Flex, $8 to $30 per 30 days, 5 GB included",
+    "$0.625 per million writes, $0.125 per million reads"
+   ],
+   [
+    "Storage past that",
+    "Leave Flex for Dedicated, from $56.94 a month",
+    "$0.25 per GB-month"
+   ],
+   [
+    "Version upgrades",
+    "9.0 supported to Oct 31 2031",
+    "None, AWS says it has no versions"
+   ]
+  ],
+  "note": "Prices in USD as the pages showed them on Jan 1 2027. DynamoDB: on-demand, Standard table class, US East (N. Virginia), rates taken from the worked examples on AWS's on-demand pricing page. Atlas: neither the pricing page nor the Flex billing doc names a region, and both say prices vary by cloud and region. The $56.94 Dedicated figure isn't tied to a named cluster size on the page. MongoDB support date from endoflife.date, a secondary source. Survey: Stack Overflow 2026, all respondents, n = 12,061."
+ },
+ "wins": [
+  {
+   "name": "MongoDB",
+   "points": [
+    "16 MiB documents, about 40 times DynamoDB's 400 KB item",
+    "Flex tops out at $30 a month, so a traffic spike can't run up the bill",
+    "Real aggregation, up to 1,000 pipeline stages",
+    "Self-managed Community Edition costs nothing"
+   ]
+  },
+  {
+   "name": "DynamoDB",
+   "points": [
+    "No versions and no maintenance windows, per AWS",
+    "25 GB of free storage vs a 512 MB free cluster",
+    "99.99% availability SLA by default, 99.999% with global tables",
+    "A quiet table costs close to nothing, you pay per request",
+    "No practical limit on table size"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "cost",
+   "h2": "What the same workload costs on each",
+   "html": "<p>Two workloads, both over 30 days, items of 1 KB or less, reads eventually consistent, traffic spread evenly. The small one averages about 19 requests a second. The big one is 10 times that, about 193 a second.</p><div class=\"tbl\"><table><thead><tr><th scope=\"col\"></th><th scope=\"col\">MongoDB Atlas</th><th scope=\"col\">DynamoDB on-demand</th></tr></thead><tbody><tr><th scope=\"row\">Small: 4 GB, 10M writes, 40M reads</th><td>$8.00 on Flex (the 0 to 100 ops/sec tier)</td><td>$8.75 ($6.25 writes + $2.50 reads, storage in the free tier). $9.75 if you pay for the 4 GB</td></tr><tr><th scope=\"row\">10x: 40 GB, 100M writes, 400M reads</th><td>Too big for Flex (5 GB cap). Dedicated starts at $56.94 a month</td><td>$91.25 ($62.50 writes + $25.00 reads + $3.75 for 15 GB past the free 25). $97.50 with all 40 GB paid</td></tr></tbody></table></div><p>At the small size it's a wash, within a dollar. At 10x the shapes split. DynamoDB's bill grows in a straight line with every request. Atlas grows in steps, by cluster size, and the step out of Flex happens at 5 GB including indexes, not at some traffic number.</p><p>I didn't price the exact Dedicated cluster for 40 GB. The pricing page gives a starting price and a storage range of 10 GB to 4 TB without saying which size starts where, and I won't guess. Run it through Atlas's calculator for your region.</p><p>One catch on Flex. It bills hourly by ops per second, so a spiky app pays the higher tier for its busy hours. And past 500 ops per second there's a hard limit where requests queue instead of costing more.</p>"
+  },
+  {
+   "id": "query-model",
+   "h2": "The query model costs more than the bill",
+   "html": "<p>AWS says it plainly. DynamoDB has no JOIN operator, and they recommend denormalizing. So you design partition keys, sort keys and up to 20 global indexes around the exact questions your screens ask. Miss one and you're adding an index later, or reshaping data.</p><p>Then there are the hard edges. An item can't pass 400 KB. A Query hands back at most 1 MB per call, so anything longer gets paged:</p><pre><code>let key\ndo {\n  const r = await db.send(new QueryCommand({ ...params, ExclusiveStartKey: key }))\n  rows.push(...r.Items)\n  key = r.LastEvaluatedKey\n} while (key)</code></pre><p>And reads from a global secondary index are always eventually consistent. Fine for a feed. Not what you want for a stock count.</p><p>MongoDB lets you query whatever field you indexed and run aggregation pipelines when product asks for a new report. That freedom is the main reason I'd reach for it over DynamoDB when requirements are still moving.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Between just these two, for a new product, MongoDB Atlas. Product people change their minds about queries every sprint, and DynamoDB makes you pay for that in redesign time. I take on MongoDB fixes for clients too. If you pick it, turn on schema validation early.</p><p>DynamoDB wins when the access patterns are few and fixed and the app already runs on AWS. Sessions, carts, rate limits, per-user settings. Key in, item out, nothing to upgrade. For a Node.js backend on Lambda that's a clean fit.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is DynamoDB cheaper than MongoDB Atlas?",
+   "a": "At my small workload, 4 GB and 50M requests a month, Atlas Flex came to $8.00 and DynamoDB on-demand to $8.75 with free-tier storage. At 10 times that, DynamoDB was $91.25 and Atlas needed a Dedicated cluster, which starts at $56.94 a month. Prices read Jan 1 2027."
+  },
+  {
+   "q": "What's the DynamoDB item size limit?",
+   "a": "400 KB per item, and attribute names count toward it."
+  },
+  {
+   "q": "What's the MongoDB document size limit?",
+   "a": "16 MiB per BSON document."
+  },
+  {
+   "q": "Does DynamoDB support joins?",
+   "a": "No. AWS says DynamoDB doesn't have a JOIN operator and recommends denormalizing your data."
+  },
+  {
+   "q": "Are DynamoDB reads strongly consistent?",
+   "a": "Not by default. Eventually consistent is the default and costs half as much as a strong read. Reads from global secondary indexes and streams are always eventually consistent."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB pricing",
+   "url": "https://www.mongodb.com/pricing",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB Atlas docs, Flex cluster costs",
+   "url": "https://www.mongodb.com/docs/atlas/billing/atlas-flex-costs/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB manual, limits and thresholds",
+   "url": "https://www.mongodb.com/docs/manual/reference/limits/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "endoflife.date, MongoDB",
+   "url": "https://endoflife.date/mongodb",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon DynamoDB on-demand pricing",
+   "url": "https://aws.amazon.com/dynamodb/pricing/on-demand",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DynamoDB developer guide, constraints",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DynamoDB developer guide, service quotas",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DynamoDB developer guide, read consistency",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DynamoDB developer guide, what is DynamoDB",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Node.js backends on AWS",
+   "href": "/hire/aws-deployment"
+  },
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  }
+ ]
+}

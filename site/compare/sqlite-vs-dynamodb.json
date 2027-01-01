@@ -1,0 +1,214 @@
+{
+ "slug": "sqlite-vs-dynamodb",
+ "aliases": [
+  "dynamodb-vs-sqlite"
+ ],
+ "group": "Databases",
+ "title": "SQLite vs DynamoDB, when to move off a single file",
+ "desc": "SQLite vs DynamoDB with sourced limits and a priced small workload: one writer per file, 400 KB items, 281 TB files. When it's time to switch.",
+ "h1": "SQLite vs DynamoDB, and when to switch",
+ "lead": "This pairing looks odd until you've built something on SQLite and then tried to run it on two servers. That's usually when people search for it. So most of this page is about that moment.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "SQLite",
+   "tag": "Embedded, public domain",
+   "stat": "42.1%",
+   "label": "of devs use it, SO 2026"
+  },
+  {
+   "name": "DynamoDB",
+   "tag": "Serverless, AWS only",
+   "stat": "9.3%",
+   "label": "of devs use it, SO 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "SQLite",
+   "DynamoDB"
+  ],
+  "rows": [
+   [
+    "DB-Engines rank, Dec 2026",
+    "11",
+    "18"
+   ],
+   [
+    "DB-Engines score, Dec 2026",
+    "95.06",
+    "50.25"
+   ],
+   [
+    "Used it, SO 2026",
+    "42.1%",
+    "9.3%"
+   ],
+   [
+    "Admired, SO 2026",
+    "56.4%",
+    "37.5%"
+   ],
+   [
+    "Desired, SO 2026",
+    "28.8%",
+    "5.8%"
+   ],
+   [
+    "Total data",
+    "281 TB per database file",
+    "No item count limit, hundreds of TB or more"
+   ],
+   [
+    "Largest value or item",
+    "1,000,000,000 bytes by default",
+    "400 KB per item"
+   ],
+   [
+    "Writers at once",
+    "1 per database file",
+    "Up to 1,000 write units/s per partition"
+   ],
+   [
+    "Traffic guidance",
+    "Under 100K hits/day is fine, called conservative",
+    "40,000 request units each way per on-demand table, adjustable"
+   ],
+   [
+    "Where it runs",
+    "Inside your app, one machine",
+    "AWS service, reached over the network"
+   ],
+   [
+    "Price",
+    "Public domain, no license",
+    "$0.625/M writes, $0.125/M reads, $0.25/GB-month"
+   ]
+  ],
+  "note": "Survey rows: Stack Overflow 2026 Developer Survey, all respondents, n = 12,061 for databases. DB-Engines rows: the December 2026 ranking, the latest one on Jan 1 2027. SQLite rows from sqlite.org. The 281 TB figure assumes the max page size of 65536 bytes, at the default 4096 byte page it's about 17.5 TB. DynamoDB table size wording is from the AWS FAQ. DynamoDB prices: on-demand, Standard table class, US East (N. Virginia), as shown in the worked example on the AWS on-demand pricing page on Jan 1 2027. A read request unit covers 4 KB, a write request unit 1 KB."
+ },
+ "wins": [
+  {
+   "name": "SQLite",
+   "points": [
+    "42.1% of devs use it, more than 4 times DynamoDB's 9.3%",
+    "Admired by 56.4% of its users",
+    "Up to 281 TB in one file, and no server to run",
+    "Public domain, no license at all",
+    "A single value can be 1 billion bytes by default"
+   ]
+  },
+  {
+   "name": "DynamoDB",
+   "points": [
+    "Many writers at once, spread over partitions",
+    "Any number of app servers can reach it",
+    "Global tables are listed at 99.999% availability",
+    "Cheap at small scale, about $2.50 a month in the example below"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "when-to-move",
+   "h2": "When SQLite stops being enough",
+   "html": "<p>SQLite's own docs are blunt about this, which I like. Any site under 100K hits a day should work fine, they say, and they call that conservative. They also say it's been shown to handle 10 times that. So traffic alone is rarely the reason to move.</p><p>The real triggers are on the same page:</p><ul><li>The data sits across a network from the app. Then they say go client/server.</li><li>Lots of processes need to write at the same instant and can't take turns. SQLite allows one writer per file, though a write usually takes milliseconds.</li><li>Data creeping toward a terabyte.</li><li>You need more than one app server. This is the one that usually forces it.</li></ul><p>That last one is the classic. You add a second server behind a load balancer and the database file lives on one box. Putting it on a network filesystem doesn't fix it. The SQLite docs warn that file locking is buggy in many network filesystems, and two clients writing at once can corrupt the file.</p>"
+  },
+  {
+   "id": "cost",
+   "h2": "What DynamoDB costs at SQLite-sized traffic",
+   "html": "<p>People expect the move to be expensive. At small scale it isn't. Say 1 million writes and 10 million eventually consistent reads a month, items under 1 KB, 5 GB stored. On-demand, Standard table class, US East (N. Virginia):</p><div class=\"tbl\"><table><thead><tr><th>Line</th><th>Math</th><th>Per month</th></tr></thead><tbody><tr><td>Writes</td><td>1M x $0.625 per million</td><td>$0.625</td></tr><tr><td>Reads</td><td>10M x 0.5 RRU = 5M RRU x $0.125 per million</td><td>$0.625</td></tr><tr><td>Storage</td><td>5 GB x $0.25</td><td>$1.25</td></tr><tr><td>Total</td><td>Before backups, transfer and free tier</td><td>$2.50</td></tr></tbody></table></div><p>The bill isn't the catch. The data model is. You design keys around your access patterns up front, a Query hands back 1 MB per call, and tables get 20 global secondary indexes by default. You don't get joins. A new report the business asks for can mean a new index and a backfill.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>SQLite for a single-server app or an MVP. It's free, it's public domain and there's nothing to run. I'd keep it until one of the triggers above actually shows up.</p><p>When one does, be honest about where you're headed. On AWS with a few fixed access patterns, like sessions or event logs? DynamoDB is cheap and hands off. If the app is relational, full of reports and joins, I'd move it to PostgreSQL instead. That's what I'd do for most client backends, because the SQL you wrote for SQLite mostly comes along with you.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can SQLite run a production website?",
+   "a": "The SQLite docs say any site under 100K hits a day should work fine, call that a conservative figure, and say it's been shown to handle 10 times more. What limits it is writers and servers, not reads."
+  },
+  {
+   "q": "How many writers can SQLite handle at once?",
+   "a": "One per database file. Other writers queue, and the docs say a write transaction usually takes milliseconds."
+  },
+  {
+   "q": "What is DynamoDB's item size limit?",
+   "a": "400 KB including attribute names. SQLite's default limit for one string or BLOB is 1,000,000,000 bytes."
+  },
+  {
+   "q": "How much does a small DynamoDB table cost?",
+   "a": "At 1 million writes, 10 million eventually consistent reads and 5 GB stored a month, on demand in US East (N. Virginia), about $2.50 before free tier, backups and transfer. Prices read from AWS's pricing page on Jan 1 2027."
+  },
+  {
+   "q": "How big can a SQLite database get?",
+   "a": "About 281 TB at the max page size of 65536 bytes. At the default 4096 byte page it's about 17.5 TB, and your filesystem may cap file size lower than either."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "SQLite, appropriate uses for SQLite",
+   "url": "https://www.sqlite.org/whentouse.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "SQLite, limits in SQLite",
+   "url": "https://www.sqlite.org/limits.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "SQLite, copyright",
+   "url": "https://www.sqlite.org/copyright.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon DynamoDB on-demand pricing",
+   "url": "https://aws.amazon.com/dynamodb/pricing/on-demand",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon DynamoDB developer guide, constraints",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon DynamoDB developer guide, partition key design",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon DynamoDB developer guide, service quotas",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon DynamoDB FAQs",
+   "url": "https://aws.amazon.com/dynamodb/faqs/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "AWS setup and deploys",
+   "href": "/hire/aws-deployment"
+  },
+  {
+   "text": "SQL database work",
+   "href": "/hire/sql-database"
+  }
+ ]
+}

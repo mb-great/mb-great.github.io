@@ -1,0 +1,228 @@
+{
+ "slug": "clickhouse-vs-postgresql",
+ "aliases": [
+  "postgresql-vs-clickhouse"
+ ],
+ "group": "Databases",
+ "title": "ClickHouse vs PostgreSQL for analytics, with real costs",
+ "desc": "ClickHouse vs PostgreSQL: transactions, updates, storage and compute prices read on Jan 1 2027, and when adding ClickHouse next to Postgres pays off.",
+ "h1": "ClickHouse vs PostgreSQL, where each one wins",
+ "lead": "These two rarely compete for the same job. Postgres runs the app. ClickHouse takes the giant dashboard queries that make Postgres sweat. So the real question isn't which one. It's when the second bill is worth paying.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "PostgreSQL",
+   "tag": "Row store, 19 out Nov 19 2026",
+   "stat": "57.9%",
+   "label": "of devs use it, SO 2026"
+  },
+  {
+   "name": "ClickHouse",
+   "tag": "Column store, 26.11 out Nov 24 2026",
+   "stat": "3.6%",
+   "label": "of devs use it, SO 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "PostgreSQL",
+   "ClickHouse"
+  ],
+  "rows": [
+   [
+    "Model, per DB-Engines",
+    "Relational, multi-model",
+    "Columnar, multi-model"
+   ],
+   [
+    "DB-Engines rank, Dec 2026",
+    "4 (score 689.23)",
+    "25 (score 27.19)"
+   ],
+   [
+    "Used it, SO 2026",
+    "57.9%",
+    "3.6%"
+   ],
+   [
+    "Admired, SO 2026",
+    "62.3%",
+    "50.6%"
+   ],
+   [
+    "Multi-statement transactions",
+    "Yes",
+    "Experimental, not in ClickHouse Cloud"
+   ],
+   [
+    "Update a sorting key column",
+    "Yes",
+    "Not possible"
+   ],
+   [
+    "Latest release",
+    "19, Nov 19 2026",
+    "26.11, Nov 24 2026"
+   ],
+   [
+    "Managed 2 vCPU + 8 GiB, us-east-1",
+    "$0.168/hr, RDS db.m7g.large",
+    "$0.2181/hr, Cloud Basic, 1 unit"
+   ],
+   [
+    "Managed storage price",
+    "$0.115 per GB-month, RDS gp3",
+    "$25.30 per TB-month"
+   ],
+   [
+    "30 days, 730 hrs + 100 GB",
+    "$134.14",
+    "$161.74"
+   ],
+   [
+    "Free start",
+    "750 hrs a month for 12 months, new AWS accounts",
+    "$300 credit for 30 days"
+   ]
+  ],
+  "note": "Prices in USD for us-east-1 (N. Virginia) as read on Jan 1 2027: RDS from the AWS Price List file published Dec 18 2026 (on-demand, Single-AZ), ClickHouse from its Cloud pricing page. One ClickHouse compute unit is 8 GiB and 2 vCPUs per its FAQ. The 30-day rows assume the service runs all 730 hours and ignore egress. No speed row: ClickBench is run by ClickHouse and its page showed no results when I opened it. Survey: Stack Overflow 2026, n = 12,061."
+ },
+ "wins": [
+  {
+   "name": "PostgreSQL",
+   "points": [
+    "57.9% of survey respondents use it. ClickHouse sits at 3.6%",
+    "Real multi-statement transactions. ClickHouse marks them experimental and doesn't offer them in its Cloud",
+    "Update any column you like",
+    "$134.14 for a month of a 2 vCPU, 8 GiB RDS box with 100 GB, vs $161.74 on ClickHouse Cloud Basic"
+   ]
+  },
+  {
+   "name": "ClickHouse",
+   "points": [
+    "Storage lists at $25.30 per TB-month. 1,000 GB of RDS gp3 is $115",
+    "50.6% of the people using it want to keep going",
+    "Can read Postgres tables live with its PostgreSQL table engine, or copy them with the Postgres CDC ClickPipe",
+    "Lightweight deletes hide rows straight away and clean up in the background"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "when-to-add",
+   "h2": "When Postgres stops being enough for reports",
+   "html": "<p>Here's the usual story. The app is fine. Then someone wants a dashboard that groups six months of events by customer and day, and that one query starts eating the same box your checkout runs on.</p><p>ClickHouse was built for that query. It stores data by column, per DB-Engines, and it's what people reach for when they want scans over huge tables. What it gives up is the stuff your app leans on. Multi-statement transactions are experimental and not available in ClickHouse Cloud. Clients outside a transaction read uncommitted data. And you can't update a column that's part of the primary or sorting key at all. Its own docs suggest deduplication if you need frequent updates.</p><p>So don't move the app. Keep writes in Postgres and feed ClickHouse a copy. The docs list two ways: the PostgreSQL table engine for live reads from ClickHouse, and the Postgres CDC connector in ClickPipes for replication. The older MaterializedPostgreSQL engine is experimental and not supported in Cloud, so I'd skip it.</p><p>I wanted a fair speed number for this page. I don't have one. ClickBench is the benchmark everyone quotes, it's run by ClickHouse, and when I opened it today it showed no results. I'm not going to make one up.</p>"
+  },
+  {
+   "id": "cost",
+   "h2": "What the second database costs",
+   "html": "<p>Same shape on both sides: 2 vCPUs, 8 GiB of memory, 100 GB of data, running all month in us-east-1.</p><div class=\"tbl\"><table><thead><tr><th scope=\"col\"></th><th scope=\"col\">Postgres on RDS</th><th scope=\"col\">ClickHouse Cloud Basic</th></tr></thead><tbody><tr><th scope=\"row\">Compute</th><td>$122.64 (730 x $0.168)</td><td>$159.21 (730 x $0.2181)</td></tr><tr><th scope=\"row\">Storage</th><td>$11.50 (100 x $0.115)</td><td>$2.53 (0.1 TB x $25.30)</td></tr><tr><th scope=\"row\">Backups</th><td>Free up to 100% of provisioned storage</td><td>1 a day, kept 1 day</td></tr><tr><th scope=\"row\">Total</th><td>$134.14</td><td>$161.74</td></tr></tbody></table></div><p>Storage is where ClickHouse looks cheap. At 1 TB it's $25.30 a month against $115 for the same gigabytes on gp3. Compute is the opposite, about 30% more per hour for the same size.</p><p>Watch the Basic tier limits. It's one zone, it caps at 1 TB per service, and it doesn't scale, automatic or manual. Scale tier runs in 2 or more zones at $0.2985 per unit-hour. That's what you'd want before a client ever sees the dashboard.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Postgres for the app, every time. That's what I build on, and I wouldn't put orders or user accounts in a database that can't update its own sort key.</p><p>I'd add ClickHouse only once a report actually hurts. Before that, try a read replica or a summary table. If the report still drags, spin up a Basic service on the $300 trial, pipe a copy over with ClickPipes, and compare the same query on both. Thirty days is enough to know.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can ClickHouse replace PostgreSQL?",
+   "a": "Not for a normal app backend. Multi-statement transactions are experimental in ClickHouse and not supported in ClickHouse Cloud, and you can't update primary or sorting key columns."
+  },
+  {
+   "q": "How do I get Postgres data into ClickHouse?",
+   "a": "ClickHouse lists the PostgreSQL table engine for live reads and the Postgres CDC connector in ClickPipes for replication. MaterializedPostgreSQL is experimental and not in Cloud."
+  },
+  {
+   "q": "How much does ClickHouse Cloud cost?",
+   "a": "On Jan 1 2027 the pricing page showed $0.2181 per compute unit-hour on Basic and $0.2985 on Scale in us-east-1, plus $25.30 per TB-month of storage. One unit is 8 GiB and 2 vCPUs."
+  },
+  {
+   "q": "Is ClickHouse faster than PostgreSQL?",
+   "a": "For big analytical scans that's what it's built for, but I don't have a neutral head-to-head number. ClickBench is run by ClickHouse and showed no results when I checked."
+  },
+  {
+   "q": "Does ClickHouse support UPDATE and DELETE?",
+   "a": "Yes, as ALTER TABLE mutations, plus lightweight DELETE FROM that hides rows right away. Columns in the primary or sorting key can't be updated."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "ClickHouse Cloud pricing",
+   "url": "https://clickhouse.com/pricing",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "ClickHouse Cloud docs, service tiers",
+   "url": "https://clickhouse.com/docs/cloud/manage/cloud-tiers",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "ClickHouse docs, transactional (ACID) support",
+   "url": "https://clickhouse.com/docs/guides/developer/transactional",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "ClickHouse docs, updating and deleting data",
+   "url": "https://clickhouse.com/docs/guides/developer/mutations",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "ClickHouse docs, PostgreSQL integration",
+   "url": "https://clickhouse.com/docs/integrations/postgresql",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "ClickHouse changelog",
+   "url": "https://clickhouse.com/docs/whats-new/changelog",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "ClickBench, run by ClickHouse",
+   "url": "https://benchmark.clickhouse.com/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "AWS Price List, Amazon RDS us-east-1 (published Dec 18 2026)",
+   "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/us-east-1/index.csv",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon RDS for PostgreSQL pricing",
+   "url": "https://aws.amazon.com/rds/postgresql/pricing/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon RDS docs, automated backups",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL versioning policy",
+   "url": "https://www.postgresql.org/support/versioning/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "PostgreSQL and SQL work",
+   "href": "/hire/sql-database"
+  },
+  {
+   "text": "Deploys on AWS",
+   "href": "/hire/aws-deployment"
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "slug": "mysql-vs-mongodb",
+ "aliases": [
+  "mongodb-vs-mysql"
+ ],
+ "group": "Databases",
+ "title": "MySQL vs MongoDB, schema changes and hard limits",
+ "desc": "MySQL vs MongoDB on what matters a year in: row vs document limits, instant ALTER TABLE, transaction rules and support dates, all from official docs.",
+ "h1": "MySQL vs MongoDB, where each one wins a year in",
+ "lead": "People pick MongoDB to skip schema work and MySQL because it's already on the server. Both reasons wear off after the first year. What's left is how each one handles schema changes, big records and transactions, so that's what I compared.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "MySQL",
+   "tag": "9.7 LTS, extended to Apr 30 2034",
+   "stat": "65,535",
+   "label": "bytes per row, TEXT and BLOB stored apart"
+  },
+  {
+   "name": "MongoDB",
+   "tag": "9.0, out Sep 30 2026",
+   "stat": "16 MiB",
+   "label": "per document"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "MySQL",
+   "MongoDB"
+  ],
+  "rows": [
+   [
+    "Used it, SO 2026",
+    "35.1%",
+    "19.0%"
+   ],
+   [
+    "Admired, SO 2026",
+    "38.2%",
+    "38.5%"
+   ],
+   [
+    "DB-Engines rank, Dec 2026",
+    "2 (812.88)",
+    "5 (366.21)"
+   ],
+   [
+    "Largest record",
+    "65,535-byte row, TEXT and BLOB count 9 to 12 bytes",
+    "16 MiB per document"
+   ],
+   [
+    "How wide or deep",
+    "1,017 columns (InnoDB)",
+    "100 levels of nesting"
+   ],
+   [
+    "Indexes",
+    "64 secondary per table",
+    "64 per collection"
+   ],
+   [
+    "Fields in one index",
+    "16",
+    "32"
+   ],
+   [
+    "Adding a column or field",
+    "INSTANT by default in 8.4, no rebuild",
+    "No DDL, new fields just appear"
+   ],
+   [
+    "Instant column changes per table",
+    "64 in 8.4, 255 from 9.1.0",
+    "Not applicable"
+   ],
+   [
+    "Schema enforcement",
+    "Always on",
+    "Opt-in validation, rejects bad writes by default once set"
+   ],
+   [
+    "Transactions",
+    "Multi-row, built in",
+    "Multi-document ACID, 60 s default lifetime"
+   ],
+   [
+    "Current long-term line",
+    "9.7 LTS, extended support to Apr 30 2034",
+    "9.0, supported to Oct 31 2031"
+   ]
+  ],
+  "note": "Survey: Stack Overflow 2026, all respondents, n = 12,061. DB-Engines: December 2026. MySQL limits from the 8.4 manual, InnoDB with the default 16 KB page. MongoDB limits from its current manual, which covers 9.0. Release and support dates from endoflife.date, a secondary source. No speed benchmark here, I didn't find a head-to-head from either vendor that I'd trust."
+ },
+ "wins": [
+  {
+   "name": "MySQL",
+   "points": [
+    "ADD COLUMN is INSTANT by default in 8.4, no table rebuild",
+    "The schema is enforced on every row, no opt-in needed",
+    "WordPress recommends it, 8.4 or newer",
+    "9.7 LTS has extended support until Apr 30 2034",
+    "2nd on DB-Engines, MongoDB is 5th"
+   ]
+  },
+  {
+   "name": "MongoDB",
+   "points": [
+    "16 MiB per document against a 65,535-byte row",
+    "Nested data up to 100 levels, read in one go with no join",
+    "32 fields per compound index vs 16",
+    "Admired by 38.5% of its users, a hair over MySQL's 38.2%"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "schema-changes",
+   "h2": "Schema changes, the part people think MongoDB skips",
+   "html": "<p>MongoDB doesn't make you declare fields. New ones just appear. That feels fast in month one. By month twelve you've got three spellings of the same field and code that checks for all of them. MongoDB's own docs suggest schema validation to stop exactly that, and once it's on, bad inserts and updates are rejected by default.</p><p>MySQL went the other way and made ALTER TABLE cheap. In 8.4, adding or dropping a column uses ALGORITHM=INSTANT by default and only touches metadata.</p><pre><code>ALTER TABLE orders ADD COLUMN coupon_code VARCHAR(32), ALGORITHM=INSTANT</code></pre><p>There's a ceiling though. Every instant change adds a row version, and a table gets 64 of those in 8.4, 255 from 9.1.0. Hit it and the instant path is refused, so you're back to a rebuild. Worth knowing before you add columns one sprint at a time for two years.</p><p>So neither one is really schema-free. One enforces it in the database. The other asks you to opt in.</p>"
+  },
+  {
+   "id": "records-transactions",
+   "h2": "Big records and transactions",
+   "html": "<p>A MySQL row tops out at 65,535 bytes, and with the default 16 KB page InnoDB keeps only about 8,000 bytes of it in the page. TEXT and BLOB columns are stored apart and count just 9 to 12 bytes toward the limit. So a wide record doesn't get blocked, it gets split.</p><p>MongoDB's cap is 16 MiB per document. That's roomy. It stops being roomy when someone embeds an array that only grows, every comment on a post or every event for a user, inside one document. I'd rather hit a clear limit early than find that one in production.</p><p>Both do ACID across records now. MongoDB's docs are frank about it, though. A distributed transaction usually costs more than a single-document write, and they say good schema design should keep you from needing many. Default lifetime is 60 seconds. If your core logic is orders, stock and payments changing together, that advice is telling you something.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>For orders, invoices, users and anything with money in it, MySQL. Or PostgreSQL, for a fresh build. The relations are the whole point of that data and I want the database holding the line on them. I've worked with MySQL and take on MySQL work for clients.</p><p>MongoDB fits data that really is one nested thing, read whole. A product catalog where every category has different attributes. Event logs. I take on MongoDB fixes for clients too. If you go that way, switch on schema validation from the first collection. It takes ten minutes and saves you the three-spellings mess.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is MongoDB faster than MySQL?",
+   "a": "Neither vendor publishes a head-to-head that I'd trust, so I won't give a number. Your schema and indexes will matter far more than the engine."
+  },
+  {
+   "q": "What's the maximum document size in MongoDB?",
+   "a": "16 MiB per BSON document, nested up to 100 levels."
+  },
+  {
+   "q": "What's the maximum row size in MySQL?",
+   "a": "65,535 bytes across all columns. TEXT and BLOB columns count only 9 to 12 bytes because they're stored separately. With InnoDB's default 16 KB page, about 8,000 bytes of a row stay in the page."
+  },
+  {
+   "q": "Does MongoDB support transactions?",
+   "a": "Yes, multi-document ACID transactions. The default lifetime is 60 seconds, and MongoDB's docs say they usually cost more than single-document writes."
+  },
+  {
+   "q": "Can MySQL add a column without a table rebuild?",
+   "a": "Yes. In MySQL 8.4, ADD COLUMN uses ALGORITHM=INSTANT by default and allows writes during it, except for auto-increment columns. A table can take 64 instant changes in 8.4, or 255 from 9.1.0."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MySQL 8.4 manual, column count and row size limits",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/column-count-limit.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MySQL 8.4 manual, InnoDB limits",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-limits.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MySQL 8.4 manual, online DDL operations",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "endoflife.date, MySQL",
+   "url": "https://endoflife.date/mysql",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB manual, limits and thresholds",
+   "url": "https://www.mongodb.com/docs/manual/reference/limits/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB manual, transactions",
+   "url": "https://www.mongodb.com/docs/manual/core/transactions/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB manual, schema validation",
+   "url": "https://www.mongodb.com/docs/manual/core/schema-validation/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "endoflife.date, MongoDB",
+   "url": "https://endoflife.date/mongodb",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "WordPress requirements",
+   "url": "https://wordpress.org/about/requirements/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "MySQL and SQL database work",
+   "href": "/hire/sql-database"
+  },
+  {
+   "text": "MySQL and MongoDB bug fixes",
+   "href": "/hire/bug-fixing"
+  }
+ ]
+}

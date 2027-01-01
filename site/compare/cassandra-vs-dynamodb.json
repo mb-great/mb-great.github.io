@@ -1,0 +1,224 @@
+{
+ "slug": "cassandra-vs-dynamodb",
+ "aliases": [
+  "dynamodb-vs-cassandra"
+ ],
+ "group": "Databases",
+ "title": "Cassandra vs DynamoDB, run it yourself or pay per request",
+ "desc": "Cassandra vs DynamoDB: a priced DynamoDB workload from the AWS page, the 400 KB item cap, per-partition throughput and consistency, all sourced.",
+ "h1": "Cassandra vs DynamoDB, where each one wins",
+ "lead": "Both spread data across partitions by key, and both punish a bad key. The real split is who gets paged at 3 AM. With DynamoDB it's AWS. With Cassandra it's you, or whoever you hired.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Cassandra",
+   "tag": "Open source, runs anywhere",
+   "stat": "2 billion",
+   "label": "cells per partition, hard cap"
+  },
+  {
+   "name": "DynamoDB",
+   "tag": "Managed, AWS only",
+   "stat": "1,000",
+   "label": "writes/s per partition"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Cassandra",
+   "DynamoDB"
+  ],
+  "rows": [
+   [
+    "DB-Engines rank, Dec 2026",
+    "10",
+    "18"
+   ],
+   [
+    "DB-Engines score, Dec 2026",
+    "95.61",
+    "50.25"
+   ],
+   [
+    "Used it, SO 2026",
+    "2.5%",
+    "9.3%"
+   ],
+   [
+    "Admired, SO 2026",
+    "30.0%",
+    "37.5%"
+   ],
+   [
+    "Desired, SO 2026",
+    "3.8%",
+    "5.8%"
+   ],
+   [
+    "Largest value or item",
+    "2 GB per column, 1 MB recommended",
+    "400 KB per item, attribute names included"
+   ],
+   [
+    "Per-partition limit",
+    "2 billion cells",
+    "3,000 read units and 1,000 write units a second"
+   ],
+   [
+    "Read consistency",
+    "9 levels, set per operation",
+    "Eventual (half an RRU per 4 KB) or strong (1 RRU)"
+   ],
+   [
+    "Multi-item writes",
+    "Lightweight transactions on Paxos",
+    "Up to 100 items or 4 MB per transaction"
+   ],
+   [
+    "Request pricing",
+    "No per-request fee, you pay for servers",
+    "$0.625 per million writes, $0.125 per million reads"
+   ],
+   [
+    "Storage pricing",
+    "Your own disks",
+    "$0.25 per GB-month"
+   ],
+   [
+    "Versions to manage",
+    "Latest 3 lines supported, now 5.0, 4.1, 4.0",
+    "None, AWS runs it"
+   ]
+  ],
+  "note": "Survey rows: Stack Overflow 2026 Developer Survey, all respondents, n = 12,061 for databases. DB-Engines rows: the December 2026 ranking, the latest one on Jan 1 2027. DynamoDB prices: on-demand, Standard table class, US East (N. Virginia), as shown in the worked example on the AWS on-demand pricing page on Jan 1 2027. A read request unit covers 4 KB, a write request unit 1 KB. Cassandra's 2 GB column figure is from DataStax's CQL limits page for HCD, a Cassandra-based product. The 2 billion cell cap is from the Apache Cassandra 4.0 docs. Cassandra versions from endoflife.date, a secondary source. Self-run Cassandra cost depends on your servers, so there's no number for it here."
+ },
+ "wins": [
+  {
+   "name": "Cassandra",
+   "points": [
+    "No 400 KB ceiling. A column can hold up to 2 GB",
+    "Runs on any cloud or your own racks",
+    "Consistency chosen per operation, including LOCAL_QUORUM",
+    "No per-request bill, only the machines and the people"
+   ]
+  },
+  {
+   "name": "DynamoDB",
+   "points": [
+    "Nothing to patch, upgrade or repair",
+    "9.3% of devs use it, nearly 4 times Cassandra's 2.5%",
+    "$0.625 per million writes on demand in US East (N. Virginia)",
+    "Transactions across up to 100 items",
+    "On-demand tables start with a 40,000 unit quota each way, and it can be raised"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "cost",
+   "h2": "What a mid-sized workload costs on DynamoDB",
+   "html": "<p>Here's a workload for a product with real users. 100 million writes and 300 million eventually consistent reads a month, items under 1 KB, 50 GB stored. On-demand pricing, Standard table class, US East (N. Virginia), from AWS's own worked example.</p><div class=\"tbl\"><table><thead><tr><th>Line</th><th>Math</th><th>Per month</th></tr></thead><tbody><tr><td>Writes</td><td>100M x $0.625 per million</td><td>$62.50</td></tr><tr><td>Reads</td><td>300M x 0.5 RRU = 150M RRU x $0.125 per million</td><td>$18.75</td></tr><tr><td>Storage</td><td>50 GB x $0.25</td><td>$12.50</td></tr><tr><td>Total</td><td>Before backups, streams, transfer and free tier</td><td>$93.75</td></tr></tbody></table></div><p>Call it $94 a month. Switch every read to strongly consistent and the read line doubles to $37.50. Make every write transactional and each one takes 2 write units, so writes become $125.</p><p>I can't give a Cassandra number the same way. It depends on how many servers you run, your replication factor and who looks after them. That last one is the big line. A cluster needs someone who understands compaction and repair, and with 2.5% of developers using Cassandra, that person isn't easy to hire.</p>"
+  },
+  {
+   "id": "limits",
+   "h2": "The limits you'll design around",
+   "html": "<p>DynamoDB's walls are small and clearly documented. An item tops out at 400 KB, attribute names included. A Query or a Scan returns 1 MB per call, then you page with LastEvaluatedKey. Every partition is designed for up to 3,000 read units and 1,000 write units a second. One hot key, say a viral post's like counter, can hit that ceiling.</p><p>Cassandra's walls are bigger and softer. 2 billion cells per partition is the hard cap, but the docs warn about performance long before it. DataStax's limits page allows 2 GB in one column and recommends under 1 MB. Nobody stops you writing a 50 MB blob. You just find out later, usually at a bad time.</p><ul><li>Items over 400 KB: Cassandra, or DynamoDB with the big part stored elsewhere and a pointer in the item.</li><li>Must run outside AWS: Cassandra.</li><li>Nobody on the team wants to run a cluster: DynamoDB.</li></ul>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>DynamoDB, if you're already on AWS and the access patterns are known up front. No cluster, no upgrades, and the workload above comes in under $100 a month. For most teams that's cheaper than the people time a self-run cluster eats.</p><p>Cassandra earns it in two cases. You can't be on AWS, or you've got a heavy write load across regions and a team that already runs it. I wouldn't pick it for a first product.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "How much does DynamoDB cost per million writes?",
+   "a": "$0.625 per million write request units on demand, Standard table class, US East (N. Virginia), as shown on AWS's pricing page on Jan 1 2027. Reads are $0.125 per million read request units."
+  },
+  {
+   "q": "What is the DynamoDB item size limit?",
+   "a": "400 KB, and attribute names count toward it. DataStax's CQL limits page lists 2 GB for a single Cassandra column, with 1 MB recommended."
+  },
+  {
+   "q": "Why does DynamoDB throttle a single hot key?",
+   "a": "Each partition is designed for up to 3,000 read units and 1,000 write units a second. One key lives in one partition, so heavy traffic on it can hit that ceiling."
+  },
+  {
+   "q": "Can I pick consistency per request in both?",
+   "a": "Cassandra, yes, with 9 consistency levels from ANY to EACH_QUORUM. DynamoDB gives eventually or strongly consistent reads, and a strong read costs twice as many read units."
+  },
+  {
+   "q": "Is Cassandra free?",
+   "a": "There's no per-request or storage fee like DynamoDB's. You pay for the servers, disks and the people who run the cluster, and that's the number to estimate before you choose it."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon DynamoDB on-demand pricing",
+   "url": "https://aws.amazon.com/dynamodb/pricing/on-demand",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon DynamoDB developer guide, constraints",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon DynamoDB developer guide, partition key design",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon DynamoDB developer guide, service quotas",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Apache Cassandra docs, Dynamo architecture and consistency levels",
+   "url": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Apache Cassandra docs, guarantees",
+   "url": "https://cassandra.apache.org/doc/latest/cassandra/architecture/guarantees.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Apache Cassandra 4.0 docs, refining a data model",
+   "url": "https://cassandra.apache.org/doc/4.0/cassandra/data_modeling/data_modeling_refining.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DataStax docs, CQL limits (HCD, a Cassandra-based product)",
+   "url": "https://docs.datastax.com/en/cql/hcd/reference/cql-limits.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "endoflife.date, Apache Cassandra (secondary source)",
+   "url": "https://endoflife.date/apache-cassandra",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "AWS setup and deploys",
+   "href": "/hire/aws-deployment"
+  },
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  }
+ ]
+}

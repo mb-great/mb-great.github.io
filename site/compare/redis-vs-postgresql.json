@@ -1,0 +1,224 @@
+{
+ "slug": "redis-vs-postgresql",
+ "aliases": [
+  "postgresql-vs-redis"
+ ],
+ "group": "Databases",
+ "title": "Redis vs PostgreSQL in 2027, and when you need both",
+ "desc": "Redis vs PostgreSQL with sourced numbers: crash loss windows, value size caps, queues with SKIP LOCKED and NOTIFY limits. When a Postgres app needs Redis.",
+ "h1": "Redis vs PostgreSQL, where each one wins",
+ "lead": "Most teams don't pick one of these over the other. They run Postgres, things get slow, and someone asks if they need Redis too. That's the real question on this page. Sometimes the answer is no.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Redis",
+   "tag": "8.12, out Nov 22 2026",
+   "stat": "28.3%",
+   "label": "of devs use it, SO 2026"
+  },
+  {
+   "name": "PostgreSQL",
+   "tag": "19.0, out Nov 19 2026",
+   "stat": "57.9%",
+   "label": "of devs use it, SO 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Redis",
+   "PostgreSQL"
+  ],
+  "rows": [
+   [
+    "DB-Engines rank, Dec 2026",
+    "8",
+    "4"
+   ],
+   [
+    "DB-Engines score, Dec 2026",
+    "168.06",
+    "689.23"
+   ],
+   [
+    "Used it, SO 2026",
+    "28.3%",
+    "57.9%"
+   ],
+   [
+    "Admired, SO 2026",
+    "51.0%",
+    "62.3%"
+   ],
+   [
+    "Desired, SO 2026",
+    "20.5%",
+    "43.9%"
+   ],
+   [
+    "Largest single value",
+    "512 MB string",
+    "1 GB per field"
+   ],
+   [
+    "Writes lost in a crash",
+    "Up to 1 s with AOF everysec, the latest minutes with RDB snapshots",
+    "None once a normal commit returns"
+   ],
+   [
+    "Faster, riskier option",
+    "appendfsync no",
+    "Async commit, risk window up to 3x wal_writer_delay"
+   ],
+   [
+    "Memory cap out of the box",
+    "None on 64-bit (maxmemory 0)",
+    "Data lives on disk"
+   ],
+   [
+    "Eviction policies",
+    "10",
+    "None, rows stay until deleted"
+   ],
+   [
+    "One command fails mid-transaction",
+    "The rest still run, no rollback",
+    "The whole transaction rolls back"
+   ],
+   [
+    "Latest release",
+    "8.12, Nov 22 2026",
+    "19.0, Nov 19 2026"
+   ]
+  ],
+  "note": "Survey rows: Stack Overflow 2026 Developer Survey, all respondents, n = 12,061 for databases. DB-Engines rows: the December 2026 ranking, the latest one on Jan 1 2027. Redis release date from endoflife.date, a secondary source. PostgreSQL's from the notice on postgresql.org. Limits and durability rows come from each project's own docs. There's no head-to-head benchmark here because the two don't do the same job."
+ },
+ "wins": [
+  {
+   "name": "Redis",
+   "points": [
+    "Made to be a cache. Set maxmemory and pick one of 10 eviction policies",
+    "Values up to 512 MB, kept in memory",
+    "51.0% of the people using it want to keep going",
+    "From 8.0 you can take it under AGPLv3, one of three license options"
+   ]
+  },
+  {
+   "name": "PostgreSQL",
+   "points": [
+    "A normal commit waits for the WAL to hit disk before it says OK",
+    "57.9% of devs use it, against 28.3% for Redis",
+    "SKIP LOCKED gives you a job queue with no extra service",
+    "LISTEN and NOTIFY cover small events, payloads under 8000 bytes by default",
+    "A failed statement rolls the whole transaction back"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "need-both",
+   "h2": "Does a Postgres app even need Redis",
+   "html": "<p>I get this question a lot. A Node backend sits on Postgres, a page gets slow, and the first fix someone suggests is to add Redis. Sometimes that's right. Often the slow part is a missing index, and Redis just hides it for a while.</p><p>Postgres already does two jobs people bring Redis in for. A job queue is a table plus FOR UPDATE SKIP LOCKED. The Postgres docs say skipping locked rows isn't meant for general work, but it's fine for multiple consumers reading a queue-like table. Small events go through LISTEN and NOTIFY. The payload has to be shorter than 8000 bytes in the default setup, and the queue is 8GB in a standard install. If it ever fills, transactions calling NOTIFY fail at commit. So don't leave a listening session sitting in a long transaction.</p><pre><code>SELECT id, payload FROM jobs\nWHERE status = 'pending'\nORDER BY id\nLIMIT 1\nFOR UPDATE SKIP LOCKED;</code></pre><p>Where Redis earns its place is hot reads you can afford to lose. Session lookups. A rate limit counter every request bumps. A cached API response with a short TTL. That's memory work, and Redis does it better.</p>"
+  },
+  {
+   "id": "durability",
+   "h2": "What you lose when the box dies",
+   "html": "<p>This is the part that bites product teams later. Redis with AOF on the default everysec policy can lose 1 second of writes in a crash. Its own docs say so. Run it with RDB snapshots only, which people usually take every five minutes or more, and the docs tell you to expect losing the latest minutes of data.</p><p>Postgres waits for its WAL records to be flushed to permanent storage before it tells the client a commit worked. You can switch on async commit for speed. Then the worst case is three times wal_writer_delay of recent transactions, and it's data loss, not corruption. Either way it's a setting you chose, not a default you forgot about.</p><p>Memory is the other trap. On 64-bit systems Redis sets no maxmemory by default, so it keeps growing. Cap it and pick an eviction policy and it acts like a proper cache. Pick noeviction and commands that add data start returning errors.</p><p>And a Redis MULTI block doesn't roll back. If one command fails at run time, the others still run. I wouldn't keep anything like a balance in there.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>PostgreSQL first. It's what I build on, mostly through Supabase, and for a new product it's the only database I'd start with. Queues and small events can live in it for a long time.</p><p>I'd add Redis when I can point at a measured problem. A read path that's still too slow after indexing, or a counter that every request hits. Then Redis sits in front as a cache with maxmemory set, and Postgres stays the source of truth. If losing the cache would lose data, it isn't a cache anymore, and that data belongs in Postgres.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can PostgreSQL replace Redis?",
+   "a": "For queues and small pub/sub, often yes. SKIP LOCKED handles several consumers on a queue table and NOTIFY carries payloads under 8000 bytes by default. For an in-memory cache with TTLs and eviction, Redis is still the better tool."
+  },
+  {
+   "q": "How much data can Redis lose in a crash?",
+   "a": "With AOF and the default everysec fsync, up to 1 second of writes, per the Redis docs. With RDB snapshots alone, everything since the last snapshot, which is often minutes."
+  },
+  {
+   "q": "What's the largest value Redis can store?",
+   "a": "512 MB for a string value. PostgreSQL's limit is 1 GB per field."
+  },
+  {
+   "q": "Do Redis transactions roll back?",
+   "a": "No. MULTI and EXEC queue commands, but if one fails at run time the others still run. Redis left rollbacks out on purpose, for simplicity and speed."
+  },
+  {
+   "q": "Is Redis open source again?",
+   "a": "Redis 8.0 and later are tri-licensed under RSALv2, SSPLv1 or AGPLv3, your pick, per endoflife.date. Versions 7.4 to 7.8 were RSALv2 or SSPLv1 only, and 7.2 and earlier were BSD."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Redis docs, strings",
+   "url": "https://redis.io/docs/latest/develop/data-types/strings/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Redis docs, persistence",
+   "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Redis docs, key eviction",
+   "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Redis docs, transactions",
+   "url": "https://redis.io/docs/latest/develop/using-commands/transactions/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "endoflife.date, Redis (secondary source)",
+   "url": "https://endoflife.date/redis",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL 19 docs, limits",
+   "url": "https://www.postgresql.org/docs/current/limits.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL 19 docs, SELECT and the locking clause",
+   "url": "https://www.postgresql.org/docs/current/sql-select.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL 19 docs, NOTIFY",
+   "url": "https://www.postgresql.org/docs/current/sql-notify.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL 19 docs, asynchronous commit",
+   "url": "https://www.postgresql.org/docs/current/wal-async-commit.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "PostgreSQL and MySQL work",
+   "href": "/hire/sql-database"
+  },
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  }
+ ]
+}
