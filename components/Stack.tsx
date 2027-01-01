@@ -10,11 +10,12 @@ const tiles: { name: string; use: string; href?: string; icon?: string }[] = [
   { icon: "mysql", name: "MySQL", use: "Queries and schema fixes", href: "/hire/sql-database" },
   { icon: "supabase", name: "Supabase", use: "Postgres with auth built in", href: "/hire/sql-database" },
   { icon: "mongodb", name: "MongoDB", use: "Queries, indexes and schema", href: "/hire/mongodb" },
-  { icon: "razorpay", name: "Razorpay", use: "Subscriptions and signed webhooks", href: "/hire/razorpay-integration" },
+  { icon: "razorpay", name: "Razorpay", use: "Payments integration: subscriptions and webhooks", href: "/hire/razorpay-integration" },
   { name: "AWS", use: "Node.js and Next.js deploys", href: "/hire/aws-deployment" },
   { icon: "nextdotjs", name: "Next.js", use: "Sites and app front ends", href: "/hire/frontend-bug-fixing" },
   { icon: "vercel", name: "Vercel", use: "Next.js hosting" },
   { icon: "cloudflare", name: "Cloudflare", use: "DNS and routing" },
+  { icon: "shopify", name: "Shopify", use: "Store setup and custom themes", href: "/hire/shopify-store-setup" },
   { icon: "php", name: "PHP and WordPress", use: "Bug fixes on existing sites", href: "/hire/bug-fixing" },
 ];
 const tile = "flex h-full flex-col sm:flex-row items-start gap-2 sm:gap-3 rounded-[12px] border border-border bg-card p-4";
