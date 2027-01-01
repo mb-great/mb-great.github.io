@@ -1,0 +1,219 @@
+{
+ "slug": "postgresql-vs-dynamodb",
+ "aliases": [
+  "dynamodb-vs-postgresql"
+ ],
+ "group": "Databases",
+ "title": "PostgreSQL vs DynamoDB for a new product backend",
+ "desc": "PostgreSQL vs DynamoDB for a product backend: access patterns, the 400 KB item cap, consistency, upgrades and cost at 180M requests a month, all sourced.",
+ "h1": "PostgreSQL vs DynamoDB, where each one wins for a product team",
+ "lead": "DynamoDB wants your access patterns before your first write. PostgreSQL lets you work them out later. For a product that's still finding its shape, that one difference outweighs most of what else is on this page.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "PostgreSQL",
+   "tag": "19.0, supported to Nov 19 2031",
+   "stat": "32 TB",
+   "label": "per table, default 8 KB blocks"
+  },
+  {
+   "name": "DynamoDB",
+   "tag": "Serverless, no versions",
+   "stat": "1 MB",
+   "label": "returned per Query call, then you page"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "PostgreSQL",
+   "DynamoDB"
+  ],
+  "rows": [
+   [
+    "Used it, SO 2026",
+    "57.9%",
+    "9.3%"
+   ],
+   [
+    "Admired, SO 2026",
+    "62.3%",
+    "37.5%"
+   ],
+   [
+    "DB-Engines rank, Dec 2026",
+    "4 (689.23)",
+    "18 (50.25)"
+   ],
+   [
+    "Query model",
+    "SQL with joins",
+    "Key-based, no JOIN operator"
+   ],
+   [
+    "Largest record",
+    "1 GB per field",
+    "400 KB per item"
+   ],
+   [
+    "Table size",
+    "32 TB per table (8 KB blocks)",
+    "No practical limit, per AWS"
+   ],
+   [
+    "Per-call result",
+    "Whatever the query returns",
+    "1 MB per Query or Scan call"
+   ],
+   [
+    "Transaction size",
+    "Not capped in the limits table",
+    "100 items or 4 MB"
+   ],
+   [
+    "Index reads",
+    "Transactional, like the table",
+    "Global indexes are eventually consistent only"
+   ],
+   [
+    "Upgrades",
+    "A new major about yearly, each supported 5 years",
+    "No versions, no maintenance windows"
+   ],
+   [
+    "Availability SLA",
+    "Depends on your host",
+    "99.99%, or 99.999% with global tables"
+   ],
+   [
+    "Cost at the workload below",
+    "$25 to $30 a month on Supabase Pro",
+    "$28.13 a month on-demand"
+   ]
+  ],
+  "note": "Survey: Stack Overflow 2026, all respondents, n = 12,061. DB-Engines: December 2026. PostgreSQL limits from the version 19 docs, support dates from postgresql.org. DynamoDB limits and SLA from the AWS developer guide. Costs in USD from the Supabase pricing page and AWS's DynamoDB on-demand page (worked examples, US East N. Virginia, Standard table class), both read Jan 1 2027. Workload: 8 GB, 30M writes and 150M eventually consistent reads in 30 days, items of 1 KB or less."
+ },
+ "wins": [
+  {
+   "name": "PostgreSQL",
+   "points": [
+    "Ask new questions of your data with SQL, no redesign",
+    "1 GB per field against a 400 KB item",
+    "57.9% of surveyed devs use it, DynamoDB 9.3%",
+    "Flat pricing on a host like Supabase, no per-request meter"
+   ]
+  },
+  {
+   "name": "DynamoDB",
+   "points": [
+    "No versions to upgrade and no maintenance windows, per AWS",
+    "99.99% availability SLA out of the box",
+    "No practical limit on table size",
+    "Pay per request, so a quiet app costs close to nothing",
+    "Single-digit millisecond reads at any scale, per AWS"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "access-patterns",
+   "h2": "Access patterns first, or SQL later",
+   "html": "<p>AWS's own intro says DynamoDB has no JOIN operator and tells you to denormalize. In practice you list every screen's query up front, then shape partition keys, sort keys and up to 20 global indexes around them. Get it right and reads stay fast at any size. Miss one and you're backfilling a new index or copying data into a new layout.</p><p>PostgreSQL doesn't care what you ask next month. Product wants signups by week and plan? That's a GROUP BY, maybe an index. On DynamoDB I'd expect a new index or an export to somewhere that speaks SQL.</p><p>Two hard limits to plan around. An item caps at 400 KB with attribute names included, so no chat history or audit trail stuffed into one item. And a Query returns at most 1 MB per call, so any long list means paging with LastEvaluatedKey.</p><p>Then consistency. Reads are eventually consistent by default. You can ask for a strong read on the table at twice the price, but global secondary indexes only ever give you eventual reads. For a balance or a stock count read through an index, that's a real bug waiting to happen.</p>"
+  },
+  {
+   "id": "cost",
+   "h2": "What 180M requests a month costs on each",
+   "html": "<p>Say 8 GB of data, 30 million writes and 150 million eventually consistent reads over 30 days, items of 1 KB or less. That's about 69 requests a second on average.</p><div class=\"tbl\"><table><thead><tr><th scope=\"col\"></th><th scope=\"col\">PostgreSQL on Supabase Pro</th><th scope=\"col\">DynamoDB on-demand</th></tr></thead><tbody><tr><th scope=\"row\">Base</th><td>$25, with 8 GB disk and $10 of compute credit</td><td>$0</td></tr><tr><th scope=\"row\">30M writes</th><td>Not billed per request</td><td>$18.75 (30M x $0.625 per million)</td></tr><tr><th scope=\"row\">150M reads</th><td>Not billed per request</td><td>$9.38 (75M read units x $0.125 per million)</td></tr><tr><th scope=\"row\">8 GB stored</th><td>Included</td><td>$0 inside the 25 GB free tier, $2.00 without it</td></tr><tr><th scope=\"row\">Total a month</th><td>$25 on Micro, $30 on Small, $75 on Medium</td><td>$28.13, or $30.13 paying for storage</td></tr></tbody></table></div><p>They land in roughly the same spot. The shape is what differs. DynamoDB grows in a straight line, double the traffic and the bill doubles. Supabase stays flat until the compute size runs out, then steps up. Micro is 1 GB of shared RAM, and I won't pretend to know whether it holds 69 requests a second for your queries. Small is $15 a month, and the $10 credit brings the total to $30. Medium is $60, so $75.</p><p>One DynamoDB detail people miss. A transactional write uses 2 write units. If every write here were transactional, writes alone would be $37.50.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>PostgreSQL. It's what I build on, mostly through Supabase with a Node.js and TypeScript backend, and for a product still working out its screens I want to ask the data new questions without redesigning tables.</p><p>DynamoDB earns a spot when the access patterns are few and fixed and the app already lives on AWS. Sessions, carts, rate limits, per-user settings. Key in, item out, nothing to upgrade. If I needed that, I'd keep the business data in Postgres and give DynamoDB only that hot, simple path.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is DynamoDB cheaper than PostgreSQL?",
+   "a": "At my example of 180M requests a month, DynamoDB on-demand came to $28.13 and Supabase Pro to $25 or $30 depending on compute size, from the pricing pages on Jan 1 2027. DynamoDB scales in a straight line with requests, Postgres hosting scales in steps."
+  },
+  {
+   "q": "Can DynamoDB do joins?",
+   "a": "No. AWS says DynamoDB doesn't support a JOIN operator and recommends denormalizing your data."
+  },
+  {
+   "q": "What's the DynamoDB item size limit?",
+   "a": "400 KB per item, including attribute names."
+  },
+  {
+   "q": "Does DynamoDB need version upgrades?",
+   "a": "No. AWS says it has no major, minor or patch versions and no maintenance windows. PostgreSQL ships a new major about once a year and supports each one for 5 years."
+  },
+  {
+   "q": "Are DynamoDB reads strongly consistent?",
+   "a": "Only when you ask for it. Eventually consistent is the default and costs half as much. Reads from global secondary indexes and streams are always eventually consistent."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL docs, limits",
+   "url": "https://www.postgresql.org/docs/current/limits.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL versioning policy",
+   "url": "https://www.postgresql.org/support/versioning/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DynamoDB developer guide, what is DynamoDB",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DynamoDB developer guide, constraints",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DynamoDB developer guide, service quotas",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DynamoDB developer guide, read consistency",
+   "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon DynamoDB on-demand pricing",
+   "url": "https://aws.amazon.com/dynamodb/pricing/on-demand",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Supabase pricing",
+   "url": "https://supabase.com/pricing",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "PostgreSQL and SQL database work",
+   "href": "/hire/sql-database"
+  },
+  {
+   "text": "Node.js backends on AWS",
+   "href": "/hire/aws-deployment"
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "slug": "postgresql-vs-sqlite",
+ "aliases": [
+  "sqlite-vs-postgresql"
+ ],
+ "group": "Databases",
+ "title": "PostgreSQL vs SQLite, and when to move off SQLite",
+ "desc": "PostgreSQL vs SQLite from the official docs: one writer at a time, the 281 TB file cap, ALTER TABLE gaps and loose types. When to move, and my pick.",
+ "h1": "PostgreSQL vs SQLite, and when the file stops being enough",
+ "lead": "SQLite isn't a toy. 42.1% of developers in the Stack Overflow 2026 survey used it, and its own docs say most sites under 100K hits a day will be fine on it. So the real question is when you outgrow it. There are only a few honest signals.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "PostgreSQL",
+   "tag": "19.0, out Nov 19 2026",
+   "stat": "100",
+   "label": "connections by default, you can raise it"
+  },
+  {
+   "name": "SQLite",
+   "tag": "3.55.0, out Dec 7 2026",
+   "stat": "1",
+   "label": "writer at a time per database file"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "PostgreSQL",
+   "SQLite"
+  ],
+  "rows": [
+   [
+    "Used it, SO 2026",
+    "57.9%",
+    "42.1%"
+   ],
+   [
+    "Admired, SO 2026",
+    "62.3%",
+    "56.4%"
+   ],
+   [
+    "DB-Engines rank, Dec 2026",
+    "4 (689.23)",
+    "11 (95.06)"
+   ],
+   [
+    "Latest release",
+    "19.0, Nov 19 2026",
+    "3.55.0, Dec 7 2026"
+   ],
+   [
+    "Writers at the same time",
+    "Many, max_connections defaults to 100",
+    "1 per database file"
+   ],
+   [
+    "Max database size",
+    "Unlimited",
+    "About 281 TB at 64 KB pages, about 17.5 TB at 4 KB pages"
+   ],
+   [
+    "Columns per table",
+    "1,600",
+    "2,000 by default, up to 32,767 if compiled that way"
+   ],
+   [
+    "Largest single value",
+    "1 GB per field",
+    "1,000,000,000 bytes per string or BLOB by default"
+   ],
+   [
+    "Type checking",
+    "Enforced on every column",
+    "Loose, unless the table is STRICT (3.37.0 and later)"
+   ],
+   [
+    "ALTER TABLE",
+    "Change a type with USING, add constraints in place",
+    "Rename, add column, drop column, NOT NULL (3.53.0+). The rest is a 12-step rebuild"
+   ],
+   [
+    "Many machines writing over a network",
+    "What it's built for",
+    "Docs say pick client/server instead"
+   ]
+  ],
+  "note": "Survey rows: Stack Overflow 2026 Developer Survey, all respondents, n = 12,061. DB-Engines: the December 2026 ranking, the latest on Jan 1 2027. SQLite numbers are the compile-time defaults on sqlite.org. The SQLite team says the 281 TB ceiling is untested and most filesystems cap files lower. PostgreSQL limits are from the version 19 docs. There's no speed benchmark here because I didn't find a fair head-to-head from either project."
+ },
+ "wins": [
+  {
+   "name": "PostgreSQL",
+   "points": [
+    "Lots of writers at once, up to a connection limit you set (100 by default)",
+    "Types are enforced. A plain SQLite table will store 'xyz' in an INTEGER column as text",
+    "Change a column type with one ALTER TABLE and a USING clause",
+    "62.3% of its users want to keep it. SQLite gets 56.4%"
+   ]
+  },
+  {
+   "name": "SQLite",
+   "points": [
+    "No server at all. The database is one file next to your app",
+    "Unlimited readers, and in WAL mode a write doesn't block them",
+    "Its docs call it fine for sites under 100K hits a day, and say it's been shown at 10 times that",
+    "Public domain source code",
+    "42.1% of surveyed devs used it in 2026"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "signals",
+   "h2": "Four signs you've outgrown SQLite",
+   "html": "<p>SQLite's own \"when to use\" page is blunt about this, which I like. It takes an unlimited number of readers but only one writer at any instant. Writers queue up, and a lock rarely lasts more than a few dozen milliseconds. For most small apps you'll never notice.</p><ul><li>More than one server needs to write. WAL mode needs every process on the same host and doesn't work over a network filesystem.</li><li>Saves start waiting on each other. That's the single writer showing, and no setting fixes it.</li><li>Data is heading for the terabyte range. The docs themselves say to think about a client/server database at that point, even though the file cap is far higher.</li><li>You change tables a lot. SQLite's ALTER TABLE covers rename, add column, drop column and, since 3.53.0, setting or dropping NOT NULL. Anything else means copying into a new table.</li></ul><p>None of those apply? Stay put. Moving early just gives you a server to babysit.</p>"
+  },
+  {
+   "id": "moving",
+   "h2": "What actually changes when you move",
+   "html": "<p>Two things bite. First, types. A normal SQLite table tries to convert what you insert, and if it can't, it keeps the original value anyway. So an INTEGER column can quietly hold text. PostgreSQL will refuse those rows halfway through your import. I'd find them before moving:</p><pre><code>SELECT id, age, typeof(age) FROM users WHERE typeof(age) != 'integer'</code></pre><p>If you're staying on SQLite, STRICT tables (3.37.0 and later) stop this at insert time. Turn them on for new tables.</p><p>Second, schema changes. Changing a column type in PostgreSQL is one statement:</p><pre><code>ALTER TABLE users ALTER COLUMN age TYPE integer USING age::integer</code></pre><p>In SQLite it's the documented 12-step procedure. Create new_users, copy the rows, drop the old table, rename, then rebuild every index, trigger and view by hand. It works fine. It's also exactly the migration that breaks when someone forgets one trigger.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>For a client backend with real users, PostgreSQL, usually through Supabase. It's what I build on. A SaaS with two app servers writing at once is the normal case, and that's the one thing SQLite's docs tell you not to do.</p><p>For a CLI, a local cache for a scraping script, a desktop tool or a prototype on one box, I'd pick SQLite. Switch on WAL and STRICT tables on day one and the move later, if it ever comes, is boring. Boring is good.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can SQLite handle multiple users?",
+   "a": "For reads, yes, there's no limit on readers. Writes are one at a time per database file. Each write usually takes milliseconds, so most small apps never notice, according to SQLite's docs."
+  },
+  {
+   "q": "How big can a SQLite database get?",
+   "a": "About 281 TB at the largest 64 KB page size, or about 17.5 TB at 4 KB pages. The SQLite team says the top figure is untested and most filesystems cap a single file lower."
+  },
+  {
+   "q": "When should I switch from SQLite to PostgreSQL?",
+   "a": "When more than one server needs to write, when writes start queuing, when data heads toward a terabyte, or when you change your schema often enough that the 12-step rebuild gets old."
+  },
+  {
+   "q": "Is SQLite OK for a production website?",
+   "a": "SQLite's docs say sites under 100K hits a day should be fine and that it's been shown at 10 times that. Write-heavy sites, or ones spread over several servers, should use a client/server database."
+  },
+  {
+   "q": "Does SQLite enforce column types?",
+   "a": "Not by default. STRICT tables, added in SQLite 3.37.0, reject values that can't be converted to the declared type."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "SQLite, appropriate uses",
+   "url": "https://www.sqlite.org/whentouse.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "SQLite, limits",
+   "url": "https://www.sqlite.org/limits.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "SQLite, write-ahead logging",
+   "url": "https://www.sqlite.org/wal.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "SQLite, STRICT tables",
+   "url": "https://www.sqlite.org/stricttables.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "SQLite, ALTER TABLE",
+   "url": "https://www.sqlite.org/lang_altertable.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "SQLite home page, latest release",
+   "url": "https://www.sqlite.org/index.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL docs, limits",
+   "url": "https://www.postgresql.org/docs/current/limits.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL docs, connection settings",
+   "url": "https://www.postgresql.org/docs/current/runtime-config-connection.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL docs, ALTER TABLE",
+   "url": "https://www.postgresql.org/docs/current/sql-altertable.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL versioning policy",
+   "url": "https://www.postgresql.org/support/versioning/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "PostgreSQL setup and moves from SQLite",
+   "href": "/hire/sql-database"
+  },
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  }
+ ]
+}

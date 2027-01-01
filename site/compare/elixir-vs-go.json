@@ -1,0 +1,203 @@
+{
+ "slug": "elixir-vs-go",
+ "aliases": [
+  "go-vs-elixir"
+ ],
+ "group": "Languages",
+ "title": "Elixir vs Go, hiring pool and concurrency compared",
+ "desc": "Elixir vs Go for a real-time backend: Stack Overflow 2026 usage and admiration, how each runtime does concurrency, support windows and why no fair speed test exists.",
+ "h1": "Elixir vs Go, which one fits your backend",
+ "lead": "Both get picked for the same job, a backend holding lots of connections at once. They get there in very different ways. And one of them has about six times the people to hire from.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Elixir",
+   "tag": "Runs on the Erlang VM, gradually typed since 1.20",
+   "stat": "367",
+   "label": "SO 2026 respondents who used it"
+  },
+  {
+   "name": "Go",
+   "tag": "Compiled, majors in February and August",
+   "stat": "2,332",
+   "label": "same question, same survey"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Elixir",
+   "Go"
+  ],
+  "rows": [
+   [
+    "Used last year, SO 2026",
+    "2.6% (367 people)",
+    "16.5% (2,332 people)"
+   ],
+   [
+    "Admired, SO 2026",
+    "62.1%",
+    "49.5%"
+   ],
+   [
+    "Want to use next year, SO 2026",
+    "4.7%",
+    "17.7%"
+   ],
+   [
+    "Web framework in SO 2026",
+    "Phoenix, 2.5% used, 69.5% admired",
+    "none listed"
+   ],
+   [
+    "Newest release",
+    "1.20, Jun 3 2026",
+    "1.27.5, Dec 8 2026"
+   ],
+   [
+    "Bug fixes go to",
+    "latest minor only",
+    "each major until two newer ones ship"
+   ],
+   [
+    "Security patches go to",
+    "last 5 minors, 1.16 to 1.20",
+    "same supported majors"
+   ],
+   [
+    "Memory for a new process",
+    "327 words, 2,616 bytes in the Erlang docs example",
+    "a few kilobytes of stack (Go FAQ)"
+   ],
+   [
+    "Scale the docs call normal",
+    "tens or hundreds of thousands of processes",
+    "hundreds of thousands of goroutines"
+   ],
+   [
+    "In the Benchmarks Game",
+    "not listed",
+    "listed"
+   ]
+  ],
+  "note": "SO 2026: languages n=14,099, web frameworks n=10,281. No Go framework appears in SO's web framework table. Elixir's support policy is from its compatibility page, Go's from go.dev release history. The memory row compares different things: a whole process including its heap, from an example in the Erlang efficiency guide (Elixir runs on the same VM), against the starting goroutine stack the Go FAQ describes. The Benchmarks Game has no Elixir entries and I found no neutral head-to-head test, so there are no speed rows."
+ },
+ "wins": [
+  {
+   "name": "Elixir",
+   "points": [
+    "More admired, 62.1% vs 49.5%",
+    "Phoenix is admired by 69.5% of the people who use it",
+    "Processes share nothing, so one crash can't corrupt another, and supervisors restart what dies",
+    "Type checks every program since 1.20, with no annotations needed"
+   ]
+  },
+  {
+   "name": "Go",
+   "points": [
+    "About 6x the talent pool, 2,332 respondents to Elixir's 367",
+    "17.7% want to use it next year, against 4.7% for Elixir",
+    "In the Benchmarks Game, so you can check its speed. Elixir isn't",
+    "Fixes land on two majors at a time, not only the newest"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "hiring",
+   "h2": "The pool is tiny, and the people in it love it",
+   "html": "<p>367 people in Stack Overflow's 2026 survey said they used Elixir last year. 2,332 said Go. Out of the same 14,099 answers, that's 2.6% against 16.5%.</p><p>But look at who stays. 62.1% of Elixir users want to keep using it, and Phoenix, its main web framework, scores 69.5%. Go sits at 49.5%. So an Elixir team is hard to build and easy to keep. For a startup that's a real tradeoff. If your only Elixir developer leaves, the search for a replacement is slow.</p>"
+  },
+  {
+   "id": "concurrency",
+   "h2": "Two ways to hold a lot of connections",
+   "html": "<p>Elixir runs on the Erlang VM. Its docs say tens or even hundreds of thousands of processes running at once is not uncommon, and that processes share nothing, so a failure in one never corrupts another. You link them to supervisors that restart whatever dies. The Erlang docs show a fresh process at 327 words of memory, 2,616 bytes in their example, heap included.</p><p>Go uses goroutines over shared memory. The FAQ says a new one gets a few kilobytes of stack and that hundreds of thousands in one address space is practical. Same scale. Different safety net. Go has no supervisor tree out of the box, so recovery is on you.</p><p>What I can't give you is a fair speed number. The Benchmarks Game doesn't include Elixir and I didn't find a neutral head-to-head, so I'm not going to invent one.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Go, for most clients. Six times the hiring pool is hard to argue with, and it's quick enough for nearly any connection heavy service I can picture.</p><p>Elixir if the product is real-time at its core, think chat, presence or live dashboards, and the team already has someone who knows it well. Crash isolation and supervisors earn their keep there. Plan the upgrades though. Only the latest minor gets bug fixes, and the last five get security patches, nothing more.</p><p>One old objection is gone. Since 1.20 Elixir type checks every program through inference, no annotations required, which answers the usual worry about a dynamic language on a big codebase.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Elixir faster than Go?",
+   "a": "No neutral benchmark answers that. The Benchmarks Game doesn't include Elixir, and I didn't find an independent head-to-head test."
+  },
+  {
+   "q": "Is it hard to hire Elixir developers?",
+   "a": "Harder than Go. 2.6% of Stack Overflow's 2026 respondents used Elixir last year, against 16.5% for Go. The people who use it like it a lot though, 62.1% admired."
+  },
+  {
+   "q": "How long is an Elixir version supported?",
+   "a": "Bug fixes go only to the latest minor, 1.20 right now. Security patches cover the last five minors, 1.16 through 1.20."
+  },
+  {
+   "q": "Does Elixir have types now?",
+   "a": "Elixir 1.20, released June 3 2026, type checks every program through inference without type annotations. The release post calls it a gradually typed language."
+  },
+  {
+   "q": "Is Go good for real-time apps?",
+   "a": "It can be. The Go FAQ says hundreds of thousands of goroutines in one address space is practical, each starting with a few kilobytes of stack."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (admired, desired, web frameworks)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Elixir docs, compatibility and deprecations",
+   "url": "https://elixir.hexdocs.pm/compatibility-and-deprecations.md",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Elixir v1.20 release announcement",
+   "url": "https://elixir-lang.org/blog/2026/06/03/elixir-v1-20-0-released",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Elixir docs, processes",
+   "url": "https://elixir.hexdocs.pm/processes.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Erlang efficiency guide, processes",
+   "url": "https://www.erlang.org/doc/system/eff_guide_processes.md",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Go FAQ",
+   "url": "https://go.dev/doc/faq",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Go release history",
+   "url": "https://go.dev/doc/devel/release",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, languages list",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/index.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  },
+  {
+   "text": "AWS deployment",
+   "href": "/hire/aws-deployment"
+  }
+ ]
+}

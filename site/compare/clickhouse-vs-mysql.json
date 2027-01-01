@@ -1,0 +1,214 @@
+{
+ "slug": "clickhouse-vs-mysql",
+ "aliases": [
+  "mysql-vs-clickhouse"
+ ],
+ "group": "Databases",
+ "title": "ClickHouse vs MySQL for reporting, limits and cost",
+ "desc": "Slow MySQL reports? ClickHouse vs a second MySQL box at 500 GB, priced from AWS and ClickHouse pages on Jan 1 2027, plus row limits and hiring numbers.",
+ "h1": "ClickHouse vs MySQL, which one should run your reports",
+ "lead": "A MySQL app with a reports page that times out usually gets one of two fixes. Another MySQL box just for reports, or a ClickHouse copy. I priced both at the same size and looked at what each one won't do.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "MySQL",
+   "tag": "Rank 2 on DB-Engines, Dec 2026",
+   "stat": "35.1%",
+   "label": "of devs use it, SO 2026"
+  },
+  {
+   "name": "ClickHouse",
+   "tag": "Rank 25 on DB-Engines, Dec 2026",
+   "stat": "$25.30",
+   "label": "per TB-month, Cloud storage"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "MySQL",
+   "ClickHouse"
+  ],
+  "rows": [
+   [
+    "DB-Engines rank, Dec 2026",
+    "2 (score 812.88)",
+    "25 (score 27.19)"
+   ],
+   [
+    "Model, per DB-Engines",
+    "Relational, multi-model",
+    "Columnar, multi-model"
+   ],
+   [
+    "Used it, SO 2026",
+    "35.1%",
+    "3.6%"
+   ],
+   [
+    "Admired, SO 2026",
+    "38.2%",
+    "50.6%"
+   ],
+   [
+    "Desired, SO 2026",
+    "15.3%",
+    "4.1%"
+   ],
+   [
+    "2 vCPU + 8 GiB, us-east-1",
+    "$0.168/hr, RDS db.m7g.large",
+    "$0.2181/hr, Cloud Basic"
+   ],
+   [
+    "Across 2+ zones",
+    "$0.337/hr, RDS Multi-AZ",
+    "$0.2985 per unit-hr, Scale tier"
+   ],
+   [
+    "Storage price",
+    "$0.115 per GB-month, gp3",
+    "$25.30 per TB-month"
+   ],
+   [
+    "30 days, 730 hrs + 500 GB",
+    "$180.14",
+    "$171.86"
+   ],
+   [
+    "Backups",
+    "Free up to 100% of provisioned storage",
+    "Basic: 1 a day, kept 1 day"
+   ],
+   [
+    "Update any column in place",
+    "Yes",
+    "Not primary or sorting key columns"
+   ]
+  ],
+  "note": "USD, us-east-1 (N. Virginia), read Jan 1 2027. RDS prices from the AWS Price List file published Dec 18 2026, on-demand, Single-AZ unless marked. ClickHouse prices from its Cloud pricing page, 1 unit = 8 GiB and 2 vCPUs. The 30-day rows run all 730 hours and leave out egress. No speed row, I couldn't find a neutral benchmark with both. Survey: Stack Overflow 2026, n = 12,061."
+ },
+ "wins": [
+  {
+   "name": "MySQL",
+   "points": [
+    "About 10 times as many survey respondents use it, 35.1% vs 3.6%",
+    "2nd on DB-Engines with 812.88. ClickHouse is 25th",
+    "Backups on RDS are free up to your provisioned storage",
+    "Change any row in place. ClickHouse can't update sorting key columns"
+   ]
+  },
+  {
+   "name": "ClickHouse",
+   "points": [
+    "$171.86 for a month at 500 GB vs $180.14 for a same-size RDS MySQL box",
+    "Storage at $25.30 per TB-month, about a fifth of gp3",
+    "Admired by 50.6% of its users. MySQL gets 38.2%",
+    "Reads MySQL tables directly through its MySQL table engine"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "second-box",
+   "h2": "A second MySQL box or a ClickHouse copy",
+   "html": "<p>The second MySQL instance is the fix everyone knows. Same SQL, same drivers, same people. Point the reports page at it and the checkout stops fighting the monthly export. At 500 GB that costs about $180 a month on RDS with my numbers.</p><p>ClickHouse costs about the same at that size, $171.86, and the split is funny. Compute is pricier per hour, $0.2181 vs $0.168. Storage is way cheaper. So the bigger your history gets, the more ClickHouse wins on the bill.</p><div class=\"tbl\"><table><thead><tr><th scope=\"col\">500 GB, 730 hrs</th><th scope=\"col\">RDS MySQL</th><th scope=\"col\">ClickHouse Basic</th></tr></thead><tbody><tr><th scope=\"row\">Compute</th><td>$122.64</td><td>$159.21</td></tr><tr><th scope=\"row\">Storage</th><td>$57.50</td><td>$12.65</td></tr><tr><th scope=\"row\">Total</th><td>$180.14</td><td>$171.86</td></tr></tbody></table></div><p>But a cheaper bill isn't a reason on its own. The second MySQL box runs the same slow query, just somewhere else. ClickHouse is a column store, per DB-Engines. It's the one built for scanning a few columns across a lot of rows.</p>"
+  },
+  {
+   "id": "limits",
+   "h2": "Limits that decide it",
+   "html": "<p>Wide reporting tables are where MySQL pushes back. The MySQL 8.4 manual sets a 65,535-byte row size limit for every table and a hard cap of 4,096 columns. With InnoDB's default 16 KB page, the part of a row stored in the page has to stay just under 8 KB.</p><p>ClickHouse pushes back somewhere else. It doesn't like changing data. Updates and deletes run as mutations through ALTER TABLE, you can't update primary or sorting key columns, and multi-statement transactions are experimental and not in ClickHouse Cloud. So it's a copy for reading, not a new home for orders.</p><p>Getting data across is easy enough. The MySQL table engine lets ClickHouse run SELECT and INSERT against MySQL tables, and on ClickHouse Cloud there's a MySQL ClickPipe that moves tables over.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>For a client on MySQL with one slow report, neither yet. I take on MySQL fixes, and most of the time the report needs an index or a summary table, not a new database.</p><p>When the reports keep growing and they scan months of rows, I'd go with a ClickHouse copy over a second MySQL box. Start on Basic with the $300 trial, move to Scale before anyone depends on it, and keep every write in MySQL.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is ClickHouse a replacement for MySQL?",
+   "a": "No. It's a column store for analytics. Updates are mutations, sorting key columns can't be updated, and multi-statement transactions are experimental and not in ClickHouse Cloud."
+  },
+  {
+   "q": "Can ClickHouse query MySQL directly?",
+   "a": "Yes. The MySQL table engine lets you run SELECT and INSERT against a MySQL table from ClickHouse. On ClickHouse Cloud a MySQL ClickPipe can move the tables over."
+  },
+  {
+   "q": "What is the MySQL row size limit?",
+   "a": "65,535 bytes per row for every table, with a hard limit of 4,096 columns. InnoDB keeps the in-page part of a row just under 8 KB at the default 16 KB page size."
+  },
+  {
+   "q": "Which is cheaper for a 500 GB reporting database?",
+   "a": "In my example, ClickHouse Cloud Basic came to $171.86 for 30 days and a same-size RDS MySQL instance to $180.14, us-east-1 prices read Jan 1 2027, egress left out."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "ClickHouse Cloud pricing",
+   "url": "https://clickhouse.com/pricing",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "ClickHouse Cloud docs, service tiers",
+   "url": "https://clickhouse.com/docs/cloud/manage/cloud-tiers",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "ClickHouse docs, transactional (ACID) support",
+   "url": "https://clickhouse.com/docs/guides/developer/transactional",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "ClickHouse docs, updating and deleting data",
+   "url": "https://clickhouse.com/docs/guides/developer/mutations",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "ClickHouse docs, MySQL integration",
+   "url": "https://clickhouse.com/docs/integrations/mysql",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "AWS Price List, Amazon RDS us-east-1 (published Dec 18 2026)",
+   "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/us-east-1/index.csv",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon RDS for PostgreSQL pricing",
+   "url": "https://aws.amazon.com/rds/postgresql/pricing/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Amazon RDS docs, automated backups",
+   "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MySQL 8.4 manual, limits on table column count and row size",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/column-count-limit.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "MySQL and SQL fixes",
+   "href": "/hire/sql-database"
+  },
+  {
+   "text": "Bug fixing",
+   "href": "/hire/bug-fixing"
+  }
+ ]
+}

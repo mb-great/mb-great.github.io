@@ -1,0 +1,219 @@
+{
+ "slug": "kotlin-vs-java",
+ "aliases": [
+  "java-vs-kotlin"
+ ],
+ "group": "Languages",
+ "title": "Kotlin vs Java, Android, backends and support in numbers",
+ "desc": "Kotlin vs Java: over 60% of pro Android devs use Kotlin, Java has 2.5x the users overall, and the support windows differ a lot. All numbers sourced.",
+ "h1": "Kotlin vs Java, where each one wins",
+ "lead": "They run on the same JVM and call each other's code, so there's no speed race here. The question is whether Kotlin's safer syntax is worth a smaller pool and a shorter support window. On Android Google already answered that. On the server it's still open.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Kotlin",
+   "tag": "JVM, a language release every 6 months",
+   "stat": "60%+",
+   "label": "of professional Android developers use it"
+  },
+  {
+   "name": "Java",
+   "tag": "JVM, LTS every two years",
+   "stat": "27.6%",
+   "label": "used it last year, SO 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Kotlin",
+   "Java"
+  ],
+  "rows": [
+   [
+    "Used last year, SO 2026",
+    "10.8%",
+    "27.6%"
+   ],
+   [
+    "Admired, SO 2026",
+    "43.1%",
+    "38.5%"
+   ],
+   [
+    "Want to use next year, SO 2026",
+    "9.4%",
+    "13.1%"
+   ],
+   [
+    "Newest release",
+    "2.5.0, Dec 2 2026",
+    "Java 27, Sep 2026"
+   ],
+   [
+    "Release cadence",
+    "language release about every 6 months",
+    "feature release every 6 months, LTS every 2 years"
+   ],
+   [
+    "Support per release line",
+    "18 months (2.5 until Jun 2 2028)",
+    "LTS at least 4 years (Java 25 to Sep 2033)"
+   ],
+   [
+    "Spring Boot 4.2.1 needs",
+    "Kotlin 2.2.x or newer",
+    "Java 17, works up to 27"
+   ],
+   [
+    "Nulls in the type system",
+    "yes",
+    "no"
+   ],
+   [
+    "Checked exceptions",
+    "no",
+    "yes"
+   ],
+   [
+    "Data classes / records",
+    "data classes",
+    "records"
+   ],
+   [
+    "Head-to-head speed benchmark",
+    "none found",
+    "none found"
+   ]
+  ],
+  "note": "SO 2026 languages n=14,099. The over 60% Android figure is Google's own claim on developer.android.com, with no survey size given. Kotlin support is JetBrains' window for the JVM standard library, starting with 2.4.0. Java support is Eclipse Temurin's minimum end date for free builds. The Benchmarks Game doesn't include Kotlin, and I found no current independent head-to-head test. Both compile to JVM bytecode, so I'm not putting a speed number on it."
+ },
+ "wins": [
+  {
+   "name": "Kotlin",
+   "points": [
+    "Google says over 60% of professional Android developers use it, and Android has been Kotlin-first since 2019",
+    "Null safety is in the type system",
+    "Google's Home team cut code size 33% and NPE crashes 30% after moving new features to Kotlin",
+    "Admired by 43.1%, Java by 38.5%",
+    "Jetpack Compose is Kotlin only"
+   ]
+  },
+  {
+   "name": "Java",
+   "points": [
+    "2.5 times the users. 27.6% against 10.8% on SO 2026",
+    "Java 25 LTS builds to at least Sep 2033. A Kotlin line gets 18 months",
+    "More people want to learn it next year, 13.1% against 9.4%",
+    "No compiler plugins needed for Spring proxies"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "android",
+   "h2": "On Android this is settled",
+   "html": "<p>Google made Android Kotlin-first in 2019. Android Studio starts new projects in Kotlin, Jetpack Compose is Kotlin only, and Java gets best effort for samples and training. Google's own page says over 60% of professional Android developers use Kotlin.</p><p>The one hard number Google gives is from its Home app. After the team moved new feature work to Kotlin, code size dropped 33% and null pointer crashes dropped 30%. That's one team, reported by the vendor, so take it as a direction, not a promise.</p><p>If you're starting an Android app in 2027 and someone pitches Java, ask why.</p>"
+  },
+  {
+   "id": "server",
+   "h2": "On the server, Java still has the numbers",
+   "html": "<p>Away from Android the picture flips. 27.6% of Stack Overflow's 2026 respondents used Java last year. 10.8% used Kotlin. Kotlin users like it more, 43.1% admired against 38.5%, but fewer people want to pick it up next year. 9.4% against 13.1%.</p><p>Support is the other gap. Starting with 2.4.0, each Kotlin line gets 18 months of standard library fixes. Kotlin 2.5 is covered until Jun 2 2028. Java 25 LTS has free Temurin builds planned to at least Sep 2033. So a Kotlin backend needs a dependency bump roughly every year and a half.</p><p>Spring Boot supports both. Version 4.2.1 needs Kotlin 2.2.x or Java 17 and up. With Kotlin you add the kotlin-spring plugin, because Kotlin classes are final by default and Spring needs to proxy them.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Kotlin, for new code on the JVM. Null safety in the type system catches the exact bug I spend the most time chasing in other people's apps. The compiler won't let you use a nullable value until you handle the null, here with a default:</p><pre><code>val nickname: String? = user.nickname\nval shown = nickname ?: \"guest\"</code></pre><p>And because Kotlin calls Java directly, you don't rewrite anything. New files in Kotlin, old files stay Java.</p><p>I'd keep Java if the team is large and Java only, or the system is meant to sit untouched for years. That long LTS is hard to argue with.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Kotlin faster than Java?",
+   "a": "I found no current independent head-to-head benchmark, and the Benchmarks Game doesn't include Kotlin. Both compile to JVM bytecode and run on the same JVM."
+  },
+  {
+   "q": "Should I use Kotlin or Java for Android?",
+   "a": "Kotlin. Android has been Kotlin-first since 2019, Jetpack Compose is Kotlin only, and Google says over 60% of professional Android developers use it."
+  },
+  {
+   "q": "Can Kotlin and Java live in the same project?",
+   "a": "Yes. Kotlin is built to call Java and be called from it. The Kotlin docs list Java interop as one of the few remaining ways to hit a NullPointerException in Kotlin."
+  },
+  {
+   "q": "How long is a Kotlin version supported?",
+   "a": "From 2.4.0 on, each release line gets 18 months of JVM standard library support. Kotlin 2.5 runs until Jun 2 2028."
+  },
+  {
+   "q": "Does Spring Boot support Kotlin?",
+   "a": "Yes. Spring Boot 4.2.1 needs Kotlin 2.2.x or newer and recommends the kotlin-spring plugin."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (admired, desired, web frameworks, tools)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Android Developers, Kotlin",
+   "url": "https://developer.android.com/kotlin",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Android Developers, Android's Kotlin-first approach",
+   "url": "https://developer.android.com/kotlin/first",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Kotlin docs, Kotlin release process",
+   "url": "https://kotlinlang.org/docs/releases.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Kotlin docs, comparison to Java",
+   "url": "https://kotlinlang.org/docs/comparison-to-java.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Kotlin docs, null safety",
+   "url": "https://kotlinlang.org/docs/null-safety.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Spring Boot 4.2.1, Kotlin support",
+   "url": "https://docs.spring.io/spring-boot/reference/features/kotlin.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Spring Boot 4.2.1, system requirements",
+   "url": "https://docs.spring.io/spring-boot/system-requirements.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Eclipse Adoptium, Temurin support timeline",
+   "url": "https://adoptium.net/support/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Computer Language Benchmarks Game, index",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/index.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Bug fixing",
+   "href": "/hire/bug-fixing"
+  },
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  }
+ ]
+}

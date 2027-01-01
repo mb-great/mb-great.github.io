@@ -1,0 +1,201 @@
+{
+ "slug": "typescript-vs-python",
+ "aliases": [
+  "python-vs-typescript"
+ ],
+ "group": "Languages",
+ "title": "TypeScript vs Python, type safety and speed in numbers",
+ "desc": "TypeScript vs Python for a product team: how each checks types, Benchmarks Game speed, TypeScript 7 build times and survey numbers, with every source listed.",
+ "h1": "TypeScript vs Python, where each one wins",
+ "lead": "Both promise types now. In one the type checker is the compiler, in the other it's an optional extra tool. That difference, plus a wide gap in raw speed, is what I'd weigh before picking one for a product.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "TypeScript",
+   "tag": "Typed JavaScript, compiler now written in Go",
+   "stat": "7.0",
+   "label": "released Jul 8 2026"
+  },
+  {
+   "name": "Python",
+   "tag": "Language, new version every October",
+   "stat": "3.15",
+   "label": "newest branch, Oct 9 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "TypeScript",
+   "Python"
+  ],
+  "rows": [
+   [
+    "Language used last year, SO 2026",
+    "43.8%",
+    "58.0%"
+   ],
+   [
+    "Admired, SO 2026",
+    "53.0%",
+    "50.6%"
+   ],
+   [
+    "Want to use it next year, SO 2026",
+    "27.5%",
+    "33.4%"
+   ],
+   [
+    "JetBrains 2026",
+    "First on the Language Promise Index",
+    "Most used language, 65%"
+   ],
+   [
+    "Who checks the types",
+    "The compiler, tsc",
+    "A separate checker you pick, hints are optional"
+   ],
+   [
+    "Hints used often or always, typing survey 2026",
+    "n/a",
+    "85.5%"
+   ],
+   [
+    "n-body, seconds",
+    "8.55",
+    "372.41"
+   ],
+   [
+    "spectral-norm, seconds",
+    "1.60",
+    "90.37"
+   ],
+   [
+    "binary-trees, seconds",
+    "8.61",
+    "33.37"
+   ],
+   [
+    "k-nucleotide, seconds",
+    "15.99",
+    "46.55"
+   ],
+   [
+    "reverse-complement, seconds",
+    "15.53",
+    "4.18"
+   ],
+   [
+    "n-body memory, KB",
+    "67,244",
+    "12,198"
+   ]
+  ],
+  "note": "The Benchmarks Game has no TypeScript entry. TypeScript compiles to JavaScript, so the speed rows are JavaScript on Node.js v23.8.0 against CPython 3.13.0, fastest program per language, elapsed seconds, on a quad-core 3.0GHz Intel i5-3330 with 15.8 GiB RAM, Ubuntu 24.04. binary-trees is marked contentious there. The typing survey, published on Meta's engineering blog, is a self-selected sample of 1,794 Python developers, so read 85.5% as people who care about typing, not all Python users. SO 2026 languages n=14,099. JetBrains surveyed 28,945 developers."
+ },
+ "wins": [
+  {
+   "name": "TypeScript",
+   "points": [
+    "About 43x faster than CPython on n-body, 8.55 seconds to 372.41",
+    "Admired by 53.0%, a bit above Python at 50.6%",
+    "Types are part of the build",
+    "TypeScript 7 builds the vscode repo in 10.6s, down from 125.7s",
+    "Same language in the browser and on the server"
+   ]
+  },
+  {
+   "name": "Python",
+   "points": [
+    "58.0% used it last year, and JetBrains puts it first at 65%",
+    "Won reverse-complement, 4.18 seconds to 15.53",
+    "About a fifth of the memory on n-body",
+    "85.5% of typing survey respondents use hints often or always",
+    "Data, ML and scraping libraries"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "types",
+   "h2": "Types built in on one side, bolted on the other",
+   "html": "<p>In TypeScript the type checker is the compiler. You run tsc, it reads every file and tells you where the types don't line up. TypeScript 7.0 shipped Jul 8 2026 with that compiler rewritten in Go. Microsoft's post has the vscode codebase going from 125.7 seconds to build on TypeScript 6 down to 10.6. Sentry dropped from 139.8 to 15.7.</p><p>Python's hints are optional. The interpreter ignores them when the code runs, and you choose a separate checker. In the 2026 Python typing survey, 85.5% of 1,794 respondents said they use hints often or always. Keen crowd. Their top complaint, picked by 65.1%, was third party libraries with no types. And 49.9% run two or more checkers. Two! The tooling clearly hasn't settled.</p><p>So TypeScript gives you one agreed answer to whether the code is typed right. Python gives you a good answer too, once you set it up and the libraries play along.</p>"
+  },
+  {
+   "id": "speed",
+   "h2": "The speed gap is wide",
+   "html": "<p>The Benchmarks Game doesn't test TypeScript directly. It compiles to JavaScript, so I'm using the Node.js numbers. On the same quad-core i5, n-body took 8.55 seconds in Node and 372.41 in CPython. spectral-norm was 1.60 against 90.37. binary-trees, 8.61 against 33.37.</p><p>Python won reverse-complement, 4.18 seconds to 15.53. It's lean too. On n-body it used 12,198 KB to Node's 67,244.</p><p>For an API that mostly waits on Postgres, none of this decides much. It starts to matter when the request does real work, like parsing big files or crunching numbers without NumPy. Then you see it on the server bill.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>For a product backend, TypeScript on Node.js. One language with the frontend, types the whole team has to respect, and far faster on CPU work. TypeScript 7 also makes builds on big repos a lot quicker.</p><p>Python stays in my toolbox for scripts and scraping. And if the product is mostly ML or data work, I'd flip the pick. The libraries live there, and the speed problem mostly goes away because they run in C.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is TypeScript faster than Python?",
+   "a": "TypeScript runs as JavaScript. In the Benchmarks Game, Node.js v23.8.0 took 8.55 seconds on n-body against 372.41 for CPython 3.13.0. Python won reverse-complement and used less memory."
+  },
+  {
+   "q": "Does Python have types like TypeScript?",
+   "a": "It has optional type hints that a separate checker reads, and the interpreter doesn't enforce them. In the 2026 Python typing survey, 85.5% of respondents used hints often or always."
+  },
+  {
+   "q": "Is TypeScript or Python more popular?",
+   "a": "Python has more users, 58.0% against 43.8% in Stack Overflow's 2026 survey. TypeScript is a little more admired, 53.0% against 50.6%."
+  },
+  {
+   "q": "How much faster is TypeScript 7?",
+   "a": "Microsoft's release post shows the vscode codebase building in 10.6 seconds on TypeScript 7, down from 125.7 on TypeScript 6, with the default four checkers."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (frameworks, admired and desired)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "JetBrains, State of Developer Ecosystem 2026",
+   "url": "https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "TypeScript blog, Announcing TypeScript 7.0",
+   "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7.0/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Engineering at Meta, Python typing survey 2026",
+   "url": "https://engineering.fb.com/2026/10/27/developer-tools/python-typing-survey-2026-ai-tools-checker-landscape/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, Python 3 vs JavaScript (Node.js)",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/fastest/python3-node.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, how programs are measured",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/how-programs-are-measured.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  },
+  {
+   "text": "Web scraping in Python",
+   "href": "/hire/web-scraping"
+  }
+ ]
+}

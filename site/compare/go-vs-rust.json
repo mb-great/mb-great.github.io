@@ -1,0 +1,217 @@
+{
+ "slug": "go-vs-rust",
+ "aliases": [
+  "rust-vs-go"
+ ],
+ "group": "Languages",
+ "title": "Go vs Rust, speed, memory and compile time numbers",
+ "desc": "Go vs Rust with Benchmarks Game times and memory, Rust's own compile time survey, Stack Overflow 2026 usage and how often you'll upgrade each one.",
+ "h1": "Go vs Rust, where each one wins",
+ "lead": "JetBrains says these are the two languages developers most want to adopt next. They don't solve the same problem though. Rust buys you speed and memory. Go buys you quick builds and a calmer upgrade rhythm.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Go",
+   "tag": "Compiled, garbage collected",
+   "stat": "1.27.5",
+   "label": "latest release, Dec 8 2026"
+  },
+  {
+   "name": "Rust",
+   "tag": "Compiled, no garbage collector",
+   "stat": "13.3x",
+   "label": "faster on binary-trees"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Go",
+   "Rust"
+  ],
+  "rows": [
+   [
+    "Used last year, SO 2026",
+    "16.5%",
+    "18.0%"
+   ],
+   [
+    "Admired, SO 2026",
+    "49.5%",
+    "67.4%"
+   ],
+   [
+    "Want to use next year, SO 2026",
+    "17.7%",
+    "26.3%"
+   ],
+   [
+    "binary-trees, secs",
+    "14.21",
+    "1.07"
+   ],
+   [
+    "binary-trees, peak mem (page units)",
+    "635,613",
+    "139,121"
+   ],
+   [
+    "mandelbrot, secs",
+    "3.77",
+    "0.95"
+   ],
+   [
+    "k-nucleotide, secs",
+    "7.58",
+    "2.57"
+   ],
+   [
+    "n-body, secs",
+    "6.39",
+    "3.46"
+   ],
+   [
+    "fannkuch-redux, secs",
+    "8.36",
+    "6.94"
+   ],
+   [
+    "pidigits, secs",
+    "1.15",
+    "0.71"
+   ],
+   [
+    "Newest release",
+    "1.27.5, Dec 8 2026",
+    "1.101.0, Dec 24 2026"
+   ],
+   [
+    "Support per version",
+    "until two newer majors ship, about a year",
+    "latest stable only, new one every six weeks"
+   ]
+  ],
+  "note": "Run times are the fastest elapsed seconds per language among entries without the * flag (possible hand-written vector instructions, unsafe code or naked FFI) on the Benchmarks Game Rust vs Go page: Benchmarks Game 25.03, Rust 1.84.1, go1.23.1, quad-core 3.0GHz Intel i5-3330, 15.8 GiB RAM, Ubuntu 24.04. Memory is the peak figure for those same two binary-trees entries, as the page lists it. The page doesn't name the unit. SO 2026 languages n=14,099. Rust's support rule is from endoflife.date, a secondary source, and its release dates from the Rust blog."
+ },
+ "wins": [
+  {
+   "name": "Go",
+   "points": [
+    "Fast builds are a design goal. The FAQ aims for a large executable in at most a few seconds",
+    "About a year of fixes per major, instead of six weeks",
+    "Close on fannkuch-redux, 8.36 s vs 6.94 s, and n-body is under 2x"
+   ]
+  },
+  {
+   "name": "Rust",
+   "points": [
+    "13.3x faster on binary-trees, 1.07 s vs 14.21 s, without unsafe code",
+    "About 4.6x less peak memory on that same test",
+    "Admired by 67.4%, against 49.5% for Go",
+    "Used by 18.0% last year, a little ahead of Go's 16.5%"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "speed",
+   "h2": "Rust wins on speed, and allocation decides by how much",
+   "html": "<p>I only counted entries without the unsafe or hand-written SIMD flag. Safe Rust against plain Go.</p><p>The widest gap is binary-trees, which allocates and frees a huge number of small objects. Rust did it in 1.07 seconds. Go took 14.21 and peaked at about 4.6 times the memory. That's the garbage collector's bill showing up.</p><p>On straight arithmetic it's a lot closer. n-body was 3.46 against 6.39 and fannkuch-redux 6.94 against 8.36. So if your service mostly shuffles JSON between a database and a client, don't expect a rewrite to feel 13 times faster. It won't.</p>"
+  },
+  {
+   "id": "builds",
+   "h2": "What Rust costs you in build time",
+   "html": "<p>The Rust project's own 2025 compiler performance survey got over 3,700 responses. 55% said they wait more than ten seconds for a rebuild of their most frustrating project. The average rating for build performance was 6 out of 10. And about 45% of people who had stopped using Rust named long compile times as at least one reason.</p><p>Go went the other way on purpose. Its FAQ says building a large executable should take at most a few seconds, and the compiler rejects unused imports partly to keep builds quick. I couldn't find a neutral test that builds the same project in both, so this is a stated goal against a survey, not a benchmark. It does line up with what Rust users themselves complain about.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>If it's only these two, Go for a client's network service. Builds stay quick, upgrades come about once a year and the speed is plenty for something that mostly waits on a database.</p><p>Rust for the piece where memory or latency is the product. A parser, an image pipeline, a worker on a small box with little RAM. The binary-trees numbers make a real case there.</p><p>One surprise if you're hiring. In Stack Overflow's 2026 data Rust was used by 18.0% of respondents and Go by 16.5%. I expected it the other way round.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Rust faster than Go?",
+   "a": "Yes, on every test I compared. Using Benchmarks Game entries without unsafe code, the gap ran from about 1.2x on fannkuch-redux to 13.3x on binary-trees."
+  },
+  {
+   "q": "Does Rust use less memory than Go?",
+   "a": "On binary-trees the fastest safe Rust entry peaked at 139,121 against 635,613 for Go, in the page's own units. On small arithmetic tests like n-body both sit around 3,000."
+  },
+  {
+   "q": "Are Rust compile times really slow?",
+   "a": "Plenty of Rust users think so. In the Rust project's 2025 compiler survey, 55% waited more than ten seconds for a rebuild and the average satisfaction score was 6 out of 10."
+  },
+  {
+   "q": "How often do I need to upgrade Go and Rust?",
+   "a": "Go supports each major until two newer ones ship, about a year. Rust patches only the latest stable and releases a new one every six weeks."
+  },
+  {
+   "q": "Is it easier to hire Go or Rust developers?",
+   "a": "They're close. Stack Overflow 2026 has Rust at 18.0% and Go at 16.5% for past year use, and Rust is more admired, 67.4% against 49.5%."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Benchmarks Game, Rust vs Go",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/fastest/rust-go.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, how programs are measured",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/how-programs-are-measured.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (admired, desired, web frameworks)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Rust compiler performance survey 2025 results",
+   "url": "https://blog.rust-lang.org/2025/09/10/rust-compiler-performance-survey-2025-results",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Go FAQ",
+   "url": "https://go.dev/doc/faq",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Go release history",
+   "url": "https://go.dev/doc/devel/release",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Rust blog, release announcements",
+   "url": "https://blog.rust-lang.org/releases",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "endoflife.date, Rust (secondary source)",
+   "url": "https://endoflife.date/rust",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "JetBrains, State of Developer Ecosystem 2026",
+   "url": "https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  },
+  {
+   "text": "AWS deployment",
+   "href": "/hire/aws-deployment"
+  }
+ ]
+}

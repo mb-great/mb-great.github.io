@@ -1,0 +1,200 @@
+{
+ "slug": "typescript-vs-javascript",
+ "aliases": [
+  "javascript-vs-typescript"
+ ],
+ "group": "Languages",
+ "title": "TypeScript vs JavaScript, what the bug data says",
+ "desc": "TypeScript vs JavaScript with real numbers: two bug studies, survey usage, TypeScript 7 build times and Node type stripping. Where each one wins.",
+ "h1": "TypeScript vs JavaScript, where each one wins",
+ "lead": "The pitch for TypeScript is always fewer bugs. There are two decent studies on that and they don't line up as neatly as the pitch suggests. Here's what they found, plus who's actually using what.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "TypeScript",
+   "tag": "Typed JavaScript, compiles to JS",
+   "stat": "7.0",
+   "label": "Go based compiler, Jul 8 2026"
+  },
+  {
+   "name": "JavaScript",
+   "tag": "Runs as is in browsers and Node",
+   "stat": "62.0%",
+   "label": "used it last year, SO 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "TypeScript",
+   "JavaScript"
+  ],
+  "rows": [
+   [
+    "Used last year, SO 2026",
+    "43.8%",
+    "62.0%"
+   ],
+   [
+    "Admired, SO 2026",
+    "53.0%",
+    "42.0%"
+   ],
+   [
+    "Want to use it next year, SO 2026",
+    "27.5%",
+    "27.8%"
+   ],
+   [
+    "Write only this, State of JS 2025",
+    "39.9% (4,367 of 10,934)",
+    "6.0% (661 of 10,934)"
+   ],
+   [
+    "Fixed bugs a type checker flags, Gao et al. 2017",
+    "60 of 400 (15%) with TS 2.0",
+    "Baseline, no checker"
+   ],
+   [
+    "Projects studied, Bogner and Merkel 2022",
+    "305",
+    "299"
+   ],
+   [
+    "Bug fix commit ratio, same study",
+    "0.206",
+    "0.126"
+   ],
+   [
+    "Mean days to fix a bug, same study",
+    "33.04",
+    "31.86"
+   ],
+   [
+    "Full build, VS Code codebase",
+    "10.6 s on TS 7, 125.7 s on TS 6",
+    "No build step"
+   ],
+   [
+    "Editor open to first error, VS Code codebase",
+    "Under 1.3 s on TS 7, about 17.5 s on TS 6",
+    "No type errors to wait for"
+   ],
+   [
+    "Runs in Node.js without a build",
+    "Yes, type stripping stable from v24.12.0, no type check",
+    "Yes"
+   ]
+  ],
+  "note": "SO 2026 rows are shares of 14,099 respondents. State of JS 2025 asked how people split their time between JS and TS, and the shares are worked out from the published counts. Gao, Bird and Barr took 400 fixed bugs from public JavaScript projects and checked whether TypeScript 2.0 or Flow 0.30 would have flagged them (Flow also caught 60). Bogner and Merkel compared 604 GitHub projects with over 16M lines of code. A higher bug fix commit ratio means more of a project's commits were bug fixes. Build and editor times are Microsoft's own, default 4 checkers, hardware not named."
+ },
+ "wins": [
+  {
+   "name": "TypeScript",
+   "points": [
+    "TypeScript 2.0 would have flagged 15% of 400 real, already fixed JavaScript bugs",
+    "Admired by 53.0% on SO 2026, against 42.0% for JavaScript",
+    "TS projects scored better on code quality and understandability in the 604 project study",
+    "TS 7 builds the VS Code codebase in 10.6 s, down from 125.7 s",
+    "Node runs .ts files directly now"
+   ]
+  },
+  {
+   "name": "JavaScript",
+   "points": [
+    "More people use it, 62.0% against 43.8%",
+    "No compile step and no tsconfig to argue about",
+    "In the 604 project study the JS side didn't have more bug fixes, 0.126 against 0.206",
+    "Bugs there closed a bit faster too, 31.86 days vs 33.04",
+    "Fine for small scripts and glue code"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "bugs",
+   "h2": "Does TypeScript actually cut bugs",
+   "html": "<p>The study everyone cites is Gao, Bird and Barr from 2017. They took 400 bugs that had already been fixed in public JavaScript projects, went back to the code right before each fix, added type annotations and checked if a type checker would complain. TypeScript 2.0 flagged 60 of them. Flow flagged 60 too. That's 15%.</p><p>15% sounds small. Think about what one of those costs once it's in production and it stops sounding small.</p><p>Then there's Bogner and Merkel in 2022, 604 GitHub projects. TypeScript projects came out ahead on code quality and understandability. But their mean bug fix commit ratio was 0.206 against 0.126 for JavaScript, and their bugs took slightly longer to close, 33.04 days against 31.86. The authors say bug proneness and fix time in the TS sample weren't lower in any meaningful way. Less use of any went with better scores on everything they measured except bug proneness.</p><p>My read? Types catch a real slice of careless mistakes. They don't fix bad design, and a codebase full of any gets very little out of them.</p>"
+  },
+  {
+   "id": "speed",
+   "h2": "The build step got cheap",
+   "html": "<p>The old complaint was that tsc is slow. TypeScript 7 moved the compiler to Go and shipped on Jul 8 2026. By Microsoft's numbers, a full build of the VS Code codebase went from 125.7 s to 10.6 s, and opening it in the editor to the first error dropped from about 17.5 s to under 1.3 s.</p><p>Node.js runs .ts files directly now as well. Type stripping has been on by default since v22.18.0 and is marked stable from v24.12.0. It doesn't type check, and it won't take enums or namespaces with runtime code. So tsc still runs in CI.</p><pre><code>node server.ts\nnpx tsc --noEmit</code></pre>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>TypeScript, on anything a client pays for. It's my default for Node backends and I don't start a new one without it. That 15% alone pays for the setup on a project that lives longer than a few months.</p><p>Plain JavaScript still has a place. A 40 line script, a quick browser snippet, a config file. I'm not adding a tsconfig for that. And if a team writes TypeScript with any everywhere, honestly, they'd be better off admitting it's JavaScript.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does TypeScript reduce bugs?",
+   "a": "In one study of 400 fixed JavaScript bugs, TypeScript 2.0 would have flagged 15% of them. A 2022 study of 604 GitHub projects didn't find fewer bug fixes in the TypeScript projects."
+  },
+  {
+   "q": "Is TypeScript more popular than JavaScript?",
+   "a": "More people use JavaScript, 62.0% against 43.8% in Stack Overflow's 2026 survey. TypeScript is more admired, 53.0% against 42.0%."
+  },
+  {
+   "q": "Can Node.js run TypeScript without a build step?",
+   "a": "Yes. Type stripping is on by default from Node v22.18.0 and v23.6.0 and stable from v24.12.0. It removes types without checking them."
+  },
+  {
+   "q": "How much faster is TypeScript 7?",
+   "a": "Microsoft reports 8x to 12x on full builds. The VS Code codebase went from 125.7 s to 10.6 s."
+  },
+  {
+   "q": "Should a small project use TypeScript?",
+   "a": "For a script under a hundred lines I skip it. For anything with more than one developer or a long life, I'd use it."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (web frameworks, admired and desired)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "State of JavaScript 2025, usage",
+   "url": "https://2025.stateofjs.com/en-US/usage/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Gao, Bird and Barr, To Type or Not to Type: Quantifying Detectable Bugs in JavaScript (2017)",
+   "url": "https://discovery-pp.ucl.ac.uk/id/eprint/10064729/1/typestudy.pdf",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Bogner and Merkel, To Type or Not to Type? JavaScript vs TypeScript quality on GitHub (2022)",
+   "url": "https://arxiv.org/abs/2203.11115v1",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "TypeScript blog, Announcing TypeScript 7.0",
+   "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7.0/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Node.js docs, Modules: TypeScript",
+   "url": "https://nodejs.org/api/typescript.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  },
+  {
+   "text": "Bug fixing",
+   "href": "/hire/bug-fixing"
+  }
+ ]
+}

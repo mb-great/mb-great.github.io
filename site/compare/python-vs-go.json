@@ -1,0 +1,203 @@
+{
+ "slug": "python-vs-go",
+ "aliases": [
+  "go-vs-python"
+ ],
+ "group": "Languages",
+ "title": "Python vs Go for backends, speed and hiring numbers",
+ "desc": "Python vs Go measured: Benchmarks Game run times, Stack Overflow 2026 usage, support windows and free-threading overhead. Where each wins, all sourced.",
+ "h1": "Python vs Go, where each one wins",
+ "lead": "Python is slow. Everybody knows that. What people don't check is how slow, on which kind of work, and whether it matters once you count who you can hire. So I pulled the numbers.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Python",
+   "tag": "Interpreted, new branch every October",
+   "stat": "58.0%",
+   "label": "used it last year, SO 2026"
+  },
+  {
+   "name": "Go",
+   "tag": "Compiled, majors in February and August",
+   "stat": "1.27.5",
+   "label": "latest release, Dec 8 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Python",
+   "Go"
+  ],
+  "rows": [
+   [
+    "Used last year, SO 2026",
+    "58.0%",
+    "16.5%"
+   ],
+   [
+    "Admired, SO 2026",
+    "50.6%",
+    "49.5%"
+   ],
+   [
+    "Want to use next year, SO 2026",
+    "33.4%",
+    "17.7%"
+   ],
+   [
+    "n-body, secs",
+    "372.41",
+    "6.39"
+   ],
+   [
+    "spectral-norm, secs",
+    "90.37",
+    "1.43"
+   ],
+   [
+    "mandelbrot, secs",
+    "182.94",
+    "3.77"
+   ],
+   [
+    "k-nucleotide, secs",
+    "46.55",
+    "7.58"
+   ],
+   [
+    "binary-trees, secs",
+    "33.37",
+    "14.21"
+   ],
+   [
+    "regex-redux, secs",
+    "1.41 (flagged *)",
+    "3.23"
+   ],
+   [
+    "Newest release",
+    "3.15, Oct 9 2026",
+    "1.27.5, Dec 8 2026"
+   ],
+   [
+    "Support per version",
+    "about 5 years (3.14: Oct 2025 to Oct 2030)",
+    "until two newer majors ship, about a year"
+   ]
+  ],
+  "note": "Run times are the fastest elapsed seconds per language on the Benchmarks Game Python 3 vs Go page (Benchmarks Game 25.03, Python 3.13.0, go1.23.1), measured on a quad-core 3.0GHz Intel i5-3330 with 15.8 GiB RAM on Ubuntu 24.04. Lower is better. The * flag is the site's mark for possible hand-written vector instructions, unsafe code or naked FFI. Several Python entries use more than one process. SO 2026 languages n=14,099. Python dates are from the devguide, where future end dates are scheduled ones. Go's support rule is from go.dev release history."
+ },
+ "wins": [
+  {
+   "name": "Python",
+   "points": [
+    "Hiring reach. 58.0% used Python last year, 16.5% used Go",
+    "33.4% want to use it next year, almost double Go's 17.7%",
+    "Each branch gets about five years of fixes. 3.14 runs to Oct 2030",
+    "Won regex-redux, 1.41 s to 3.23 s, with an entry that hands the regex work to native code"
+   ]
+  },
+  {
+   "name": "Go",
+   "points": [
+    "58x faster on n-body, 6.39 s vs 372.41 s",
+    "63x on spectral-norm, about 48x on mandelbrot",
+    "Still 2.3x ahead on binary-trees, the allocation heavy test",
+    "Builds one executable you copy to the server"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "gap",
+   "h2": "The speed gap depends on the work",
+   "html": "<p>On pure number crunching Go crushes Python. n-body took 372.41 seconds in Python and 6.39 in Go. That's 58 times. spectral-norm is 63 times and mandelbrot about 48.</p><p>Now look at the bottom half of the table. k-nucleotide, which is mostly hashing strings, shrinks the gap to about 6x. binary-trees, which allocates like crazy, is 2.3x. And regex-redux goes to Python, 1.41 s against 3.23 s, because the fastest Python entry hands the regex work to native code. The site flags it for exactly that.</p><p>A scraper or an API that spends its life waiting on the network looks a lot more like the bottom of that table than the top. It's why I still write my scrapers in Python. The slow part is the site on the other end, not the interpreter.</p>"
+  },
+  {
+   "id": "threads",
+   "h2": "The GIL is finally optional",
+   "html": "<p>Python's old excuse for poor multicore use was the global interpreter lock. Since 3.13 CPython has a free-threaded build with the lock turned off. It isn't free. On the pyperformance suite the docs put the average single thread overhead at about 1% on macOS aarch64 and about 8% on x86-64 Linux.</p><p>Go never had this problem. A new goroutine starts with a few kilobytes of stack, and the Go FAQ says hundreds of thousands of them in one address space is practical. If your service holds tens of thousands of open connections, Go is still the calmer pick.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Python for scripts, scrapers, data jobs and anything a data person has to read next month. The pool is more than three times bigger, and a branch gets two years of bug fixes plus security fixes until year five. No upgrade treadmill.</p><p>Go when the service itself is the hot path. A proxy, a CPU heavy queue worker, a websocket fan-out. Budget for upgrades though. A Go major is supported until two newer ones are out, and with two majors a year that's roughly one upgrade a year.</p><p>For a typical client backend I'd honestly reach for Node.js and TypeScript before either. But between these two, that's where I draw the line.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Go faster than Python?",
+   "a": "On CPU heavy work, by a lot. In the Benchmarks Game Go ran n-body in 6.39 s against Python's 372.41 s. On allocation and string heavy tests the gap drops to 2 to 6 times, and Python won regex-redux with an entry flagged for using native code."
+  },
+  {
+   "q": "Is it easier to hire Python or Go developers?",
+   "a": "Python. 58.0% of Stack Overflow's 2026 respondents used it last year, against 16.5% for Go."
+  },
+  {
+   "q": "Does Python still have the GIL?",
+   "a": "The default build does. Since 3.13 CPython also has a free-threaded build without it, with an average single thread overhead of about 1% to 8% on pyperformance depending on the platform."
+  },
+  {
+   "q": "How long is a Python version supported compared to Go?",
+   "a": "A Python branch gets about five years, two of bug fixes and then security fixes only. A Go major is supported until two newer majors ship, roughly one year."
+  },
+  {
+   "q": "Should I rewrite a Python service in Go?",
+   "a": "Only the part you've measured as CPU bound. If it's waiting on a database or an API, a rewrite buys you very little."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Benchmarks Game, Python 3 vs Go",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/fastest/python3-go.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, how programs are measured",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/how-programs-are-measured.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (admired, desired, web frameworks)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Python devguide, status of Python versions",
+   "url": "https://devguide.python.org/versions/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Python docs, free threading howto",
+   "url": "https://docs.python.org/3/_sources/howto/free-threading-python.rst.txt",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Go release history",
+   "url": "https://go.dev/doc/devel/release",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Go FAQ",
+   "url": "https://go.dev/doc/faq",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Web scraping in Python",
+   "href": "/hire/web-scraping"
+  },
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  }
+ ]
+}

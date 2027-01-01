@@ -1,0 +1,208 @@
+{
+ "slug": "nodejs-vs-java",
+ "aliases": [
+  "java-vs-nodejs"
+ ],
+ "group": "Languages",
+ "title": "Node.js vs Java for backends, speed and team size",
+ "desc": "Node.js vs Java: Java faster on 8 of 10 benchmarks, Node.js with a far bigger backend pool, and how long each LTS is patched. Every number sourced.",
+ "h1": "Node.js vs Java, from someone who picks Node",
+ "lead": "I should say it up front. I build backends in Node.js and TypeScript, so I'm biased. That's why this page is mostly numbers, and some of them don't go my way.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Node.js",
+   "tag": "JavaScript runtime, new LTS line every year",
+   "stat": "46.4%",
+   "label": "used it as a web framework, SO 2026"
+  },
+  {
+   "name": "Java",
+   "tag": "JVM, LTS every two years",
+   "stat": "8 of 10",
+   "label": "Benchmarks Game tests won vs Node.js"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Node.js",
+   "Java"
+  ],
+  "rows": [
+   [
+    "Language used last year, SO 2026",
+    "JavaScript 62.0%, TypeScript 43.8%",
+    "27.6%"
+   ],
+   [
+    "Backend framework used, SO 2026",
+    "Node.js 46.4%, NestJS 5.8%",
+    "Spring Boot 12.8%"
+   ],
+   [
+    "Admired, SO 2026",
+    "Node.js 46.1%, TypeScript 53.0%",
+    "Java 38.5%, Spring Boot 50.2%"
+   ],
+   [
+    "Newest LTS",
+    "v26.15.1 (v26 line out May 5 2026)",
+    "Java 25 (Sep 2025)"
+   ],
+   [
+    "That LTS is patched until",
+    "Apr 30 2029",
+    "at least Sep 2033 (Temurin)"
+   ],
+   [
+    "k-nucleotide, secs (KB)",
+    "15.99 (448,524)",
+    "4.94 (459,260)"
+   ],
+   [
+    "reverse-complement, secs (KB)",
+    "15.53 (763,048)",
+    "3.20 (2,103,058)"
+   ],
+   [
+    "binary-trees, secs (KB)",
+    "8.61 (1,275,720)",
+    "2.62 (1,778,696)"
+   ],
+   [
+    "regex-redux, secs (KB)",
+    "4.35 (840,503)",
+    "1.60 (386,425)"
+   ],
+   [
+    "spectral-norm, secs (KB)",
+    "1.60 (116,212)",
+    "1.61 (62,812)"
+   ],
+   [
+    "Faster on, out of 10 tests",
+    "2",
+    "8"
+   ],
+   [
+    "Used less memory, out of 10 tests",
+    "3",
+    "7"
+   ]
+  ],
+  "note": "Speed rows are from the Computer Language Benchmarks Game 25.03 side by side page: elapsed seconds for the fastest listed program per language, memory in KB in brackets. The page doesn't describe the hardware. Some of the fastest programs are flagged there for possible hand-written vector instructions, unsafe code or naked FFI. Versions there: Node.js v23.8.0 and Java 23 HotSpot. These are CPU tests, not web server tests. SO 2026: languages n=14,099, web frameworks n=10,281 (the survey lists Node.js as a web framework). Node dates are from nodejs/release on GitHub and marked subject to change. Java dates are Eclipse Temurin's minimum end dates."
+ },
+ "wins": [
+  {
+   "name": "Node.js",
+   "points": [
+    "46.4% used Node.js as a web framework last year. Spring Boot was at 12.8%",
+    "Same language as the frontend, so one team can own both ends",
+    "TypeScript is admired by 53.0%, Java by 38.5%",
+    "Level with Java on spectral-norm and mandelbrot"
+   ]
+  },
+  {
+   "name": "Java",
+   "points": [
+    "Faster on 8 of 10 tests. k-nucleotide in 4.94 secs, Node took 15.99",
+    "binary-trees more than 3 times faster, 2.62 secs against 8.61",
+    "Less memory on 7 of 10",
+    "Java 25 is patched to at least Sep 2033. Node 26 ends Apr 30 2029"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "cpu",
+   "h2": "Java is faster, and by more than I'd like",
+   "html": "<p>I'll take the bad news first. In the Benchmarks Game, Java's fastest programs beat Node's on 8 of 10 tests. On k-nucleotide, which is mostly hash table work, Java took 4.94 secs and Node took 15.99. reverse-complement was 3.20 against 15.53.</p><p>Node held its own on the pure math ones. spectral-norm was 1.60 to 1.61 and mandelbrot 4.05 to 4.16, both to Node. V8's JIT is good at tight numeric loops.</p><p>So if your backend does heavy CPU work per request, say parsing big files or crunching reports, Java gives you more per core. Node would need worker threads or a separate service for that.</p>"
+  },
+  {
+   "id": "team",
+   "h2": "The team you can hire matters more",
+   "html": "<p>Most backends I see wait on the database far more than they compute. For those, what hurts is hiring and handoffs.</p><p>62.0% of Stack Overflow's 2026 respondents used JavaScript and 43.8% used TypeScript. 27.6% used Java. For frameworks it's Node.js at 46.4% against Spring Boot at 12.8%. That's a lot more people who can open your repo on day one.</p><p>And with TypeScript on both ends, the person fixing a form can also fix the API behind it. One language, one set of types, fewer tickets bouncing between teams. For a startup that's a big deal.</p><p>Java's real edge is support. Java 25 gets Temurin builds to at least Sep 2033. Node 26 reaches end of life Apr 30 2029, and from Node 27 every line gets 36 months total. Budget for a Node major bump every couple of years.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Node.js with TypeScript, for nearly every client backend. Bigger hiring pool, one language from browser to database, and fast enough for I/O heavy work, which is most work.</p><p>I'd point a client at Java in two cases. The company already runs a JVM shop with Java people on payroll. Or the service is CPU bound and measured as the bottleneck. Then the benchmark gap is worth paying for.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Java faster than Node.js?",
+   "a": "On most CPU benchmarks, yes. In the Benchmarks Game 25.03 Java beat Node.js on 8 of 10 tests. Node was level or slightly ahead on spectral-norm and mandelbrot."
+  },
+  {
+   "q": "Is it easier to hire Node.js or Java developers?",
+   "a": "Node.js has the bigger pool. 62.0% of Stack Overflow's 2026 respondents used JavaScript and 27.6% used Java. For web frameworks, Node.js was at 46.4% and Spring Boot at 12.8%."
+  },
+  {
+   "q": "How long is a Node.js LTS supported?",
+   "a": "Node 26 runs to Apr 30 2029. From Node 27 on, each line gets 36 months from first release to end of life."
+  },
+  {
+   "q": "Should I move my Node.js backend to Java?",
+   "a": "Only if a CPU bound part is measured as the bottleneck. If the time goes into database calls, fix the queries and indexes first."
+  },
+  {
+   "q": "Which Java version does Spring Boot need?",
+   "a": "Spring Boot 4.2.1 needs at least Java 17 and works up to Java 27."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (admired, desired, web frameworks, tools)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Computer Language Benchmarks Game, index",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/index.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, Java vs Node.js",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/fastest/javavm-node.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Node.js releases",
+   "url": "https://nodejs.org/en/about/releases/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "nodejs/release on GitHub, release schedule",
+   "url": "https://github.com/nodejs/release",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Eclipse Adoptium, Temurin support timeline",
+   "url": "https://adoptium.net/support/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Spring Boot 4.2.1, system requirements",
+   "url": "https://docs.spring.io/spring-boot/system-requirements.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  },
+  {
+   "text": "Bug fixing",
+   "href": "/hire/bug-fixing"
+  }
+ ]
+}

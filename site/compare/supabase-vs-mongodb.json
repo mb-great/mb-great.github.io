@@ -1,0 +1,214 @@
+{
+ "slug": "supabase-vs-mongodb",
+ "aliases": [
+  "mongodb-vs-supabase"
+ ],
+ "group": "Databases",
+ "title": "Supabase vs MongoDB Atlas for a new app backend",
+ "desc": "Supabase vs MongoDB Atlas for a new product: what each plan includes, what you'd still have to build, and launch costs from both pages on Jan 1 2027.",
+ "h1": "Supabase vs MongoDB, backend or database",
+ "lead": "On price alone, Atlas wins the first month. Then you notice Supabase came with login, file storage and functions, and Atlas came with a database. What you're comparing is what's left for you to build.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Supabase",
+   "tag": "Postgres with auth, storage, functions",
+   "stat": "100,000",
+   "label": "MAU included on Pro"
+  },
+  {
+   "name": "MongoDB Atlas",
+   "tag": "Document database, Flex tier",
+   "stat": "$8",
+   "label": "Flex base a month, 5 GB"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Supabase",
+   "MongoDB Atlas"
+  ],
+  "rows": [
+   [
+    "Used it, SO 2026",
+    "7.7%",
+    "19.0%"
+   ],
+   [
+    "Admired, SO 2026",
+    "41.3%",
+    "38.5%"
+   ],
+   [
+    "Desired, SO 2026",
+    "5.8%",
+    "11.4%"
+   ],
+   [
+    "Free storage",
+    "500 MB per project",
+    "0.5 GB"
+   ],
+   [
+    "Free tier catch",
+    "Pauses after 1 week idle",
+    "Capped at 100 ops a second"
+   ],
+   [
+    "Cheapest paid",
+    "Pro, $25 a month, 8 GB disk",
+    "Flex, $8 to $30 a month, 5 GB max"
+   ],
+   [
+    "Connections on that tier",
+    "60 direct, 200 pooled (Micro)",
+    "500"
+   ],
+   [
+    "Backups on that tier",
+    "Daily, kept 7 days",
+    "1 daily snapshot, no point-in-time"
+   ],
+   [
+    "Auth",
+    "50,000 MAU free, 100,000 on Pro",
+    "App Services auth removed"
+   ],
+   [
+    "Largest single record",
+    "1 GB per field",
+    "16 MiB per document"
+   ],
+   [
+    "Joins",
+    "SQL joins",
+    "$lookup, left outer join in the same database"
+   ]
+  ],
+  "note": "Prices in USD as the pages showed them on Jan 1 2027. Supabase from supabase.com/pricing. Atlas from mongodb.com/pricing and the Flex cost docs, no region named. Field size is the PostgreSQL limit Supabase runs on. Survey: Stack Overflow 2026, n = 12,061."
+ },
+ "wins": [
+  {
+   "name": "Supabase",
+   "points": [
+    "Auth, 100 GB file storage, 2M edge function calls and realtime inside the $25 Pro plan",
+    "Admired by 41.3% of users vs 38.5% for MongoDB",
+    "Daily backups kept 7 days on its cheapest paid plan",
+    "SQL joins and 1 GB fields, no 16 MiB document ceiling"
+   ]
+  },
+  {
+   "name": "MongoDB",
+   "points": [
+    "Flex starts at $8 a month, a third of Supabase Pro",
+    "19.0% of developers use it, more than twice Supabase's 7.7%",
+    "500 connections on Flex vs 60 direct on Supabase Micro",
+    "Even the free tier takes up to 500 connections"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "launch-bill",
+   "h2": "What launch month really costs",
+   "html": "<p>Picture a new SaaS: 5 GB of data, 20,000 monthly users, well under 100 database ops a second.</p><div class=\"tbl\"><table><thead><tr><th scope=\"col\"></th><th scope=\"col\">Supabase Pro</th><th scope=\"col\">Atlas Flex</th></tr></thead><tbody><tr><th scope=\"row\">Database</th><td>$25, includes 8 GB disk and Micro compute</td><td>$8, base tier, 5 GB</td></tr><tr><th scope=\"row\">Login for 20,000 users</th><td>Included, up to 100,000</td><td>Separate service, not priced here</td></tr><tr><th scope=\"row\">File uploads</th><td>100 GB included</td><td>Separate service, not priced here</td></tr><tr><th scope=\"row\">API layer</th><td>Edge functions, 2M calls included</td><td>Your own server</td></tr><tr><th scope=\"row\">Total on the pricing pages</th><td>$25</td><td>$8 plus whatever you add</td></tr></tbody></table></div><p>$8 vs $25 looks like a clear win. It isn't, once you list the rest. MongoDB's own deprecation page says App Services authentication and user management are no longer available, and the Data API and HTTPS endpoints are deprecated too. So on Atlas you're picking an auth provider, a file store and a server on day one. I didn't price those because there are a dozen options and I won't guess.</p><p>Also note the Flex ceiling. 5 GB of storage and 500 ops a second, then you're on Dedicated from $56.94 a month. Supabase Pro just bills $0.125 per extra GB of disk.</p>"
+  },
+  {
+   "id": "data-shape",
+   "h2": "Does your data want documents or tables",
+   "html": "<p>MongoDB is good when each record really is one self-contained blob, like a product with nested variants. Documents go up to 16 MiB and 100 levels deep. It does joins too, $lookup is a left outer join, but only to a collection in the same database.</p><p>Most SaaS data is users, teams, invoices and permissions pointing at each other. That's tables. Postgres under Supabase gives you real joins and foreign keys, and a single field can hold up to 1 GB, jsonb included, so the half-structured bits fit too.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Supabase. I build on it, and for a product with logins and billing I'd rather pay $25 and start on features than spend the first week wiring auth and storage around a database.</p><p>MongoDB still makes sense if you already run a Node.js API, your data is document-shaped, and you want the cheapest database line. I take on MongoDB fixes for clients too. Just budget for the pieces Atlas doesn't include anymore.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Supabase cheaper than MongoDB Atlas?",
+   "a": "Not for the database alone. Atlas Flex starts at $8 a month and Supabase Pro at $25. But Pro includes auth for 100,000 MAU, 100 GB of file storage and edge functions, which Atlas doesn't."
+  },
+  {
+   "q": "Does MongoDB Atlas have authentication?",
+   "a": "Not anymore. MongoDB's App Services deprecation page says authentication and user management are no longer available, so you need a separate auth service."
+  },
+  {
+   "q": "What are the free tier limits of Supabase and Atlas?",
+   "a": "Supabase Free gives 500 MB of database per project and pauses after a week idle. Atlas Free gives 0.5 GB, 100 ops a second and 500 connections."
+  },
+  {
+   "q": "Can Supabase store JSON like MongoDB?",
+   "a": "Yes. It runs Postgres, which has jsonb, and a single field can hold up to 1 GB. MongoDB documents max out at 16 MiB."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Supabase pricing",
+   "url": "https://supabase.com/pricing",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Supabase docs, database backups",
+   "url": "https://supabase.com/docs/guides/platform/backups",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL docs, limits",
+   "url": "https://www.postgresql.org/docs/current/limits.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB Atlas pricing",
+   "url": "https://www.mongodb.com/pricing",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB Atlas docs, Flex cluster costs",
+   "url": "https://www.mongodb.com/docs/atlas/billing/atlas-flex-costs/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB Atlas docs, Flex cluster limits",
+   "url": "https://www.mongodb.com/docs/atlas/reference/flex-limitations/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB Atlas docs, Free cluster limits",
+   "url": "https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB manual, limits and thresholds",
+   "url": "https://www.mongodb.com/docs/manual/reference/limits/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB manual, $lookup",
+   "url": "https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB docs, App Services deprecation",
+   "url": "https://www.mongodb.com/docs/app-services-deprecation/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends on Supabase and Node.js",
+   "href": "/hire"
+  },
+  {
+   "text": "MongoDB and database fixes",
+   "href": "/hire/bug-fixing"
+  }
+ ]
+}

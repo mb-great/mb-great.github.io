@@ -1,0 +1,209 @@
+{
+ "slug": "cassandra-vs-mongodb",
+ "aliases": [
+  "mongodb-vs-cassandra"
+ ],
+ "group": "Databases",
+ "title": "Cassandra vs MongoDB for write-heavy apps, in numbers",
+ "desc": "Cassandra vs MongoDB on write paths, failover time, consistency levels, size limits and how many devs know each, all sourced. When Cassandra is worth it.",
+ "h1": "Cassandra vs MongoDB, where each one wins",
+ "lead": "Cassandra shows up in architecture diagrams far more often than in job posts. Only 2.5% of survey respondents used it last year. When you're the one hiring, that number matters as much as any benchmark.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Cassandra",
+   "tag": "5.0.9, out Aug 7 2026",
+   "stat": "2.5%",
+   "label": "of devs use it, SO 2026"
+  },
+  {
+   "name": "MongoDB",
+   "tag": "Document store",
+   "stat": "19.0%",
+   "label": "of devs use it, SO 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Cassandra",
+   "MongoDB"
+  ],
+  "rows": [
+   [
+    "DB-Engines rank, Dec 2026",
+    "10",
+    "5"
+   ],
+   [
+    "DB-Engines score, Dec 2026",
+    "95.61",
+    "366.21"
+   ],
+   [
+    "Used it, SO 2026",
+    "2.5%",
+    "19.0%"
+   ],
+   [
+    "Admired, SO 2026",
+    "30.0%",
+    "38.5%"
+   ],
+   [
+    "Desired, SO 2026",
+    "3.8%",
+    "11.4%"
+   ],
+   [
+    "Who takes writes",
+    "Sent to all replicas, no single primary",
+    "One primary per replica set"
+   ],
+   [
+    "Node failure",
+    "Coordinator waits on the replicas the consistency level asks for",
+    "Election after 10 s, median new primary within 12 s"
+   ],
+   [
+    "Consistency choices",
+    "9 levels, set per operation",
+    "Write concern, default w: majority"
+   ],
+   [
+    "Largest value",
+    "2 GB per column, 1 MB recommended",
+    "16 MiB per document"
+   ],
+   [
+    "Multi-record writes",
+    "Lightweight transactions on Paxos",
+    "Multi-document, 60 s default lifetime"
+   ]
+  ],
+  "note": "Survey rows: Stack Overflow 2026 Developer Survey, all respondents, n = 12,061 for databases. DB-Engines rows: the December 2026 ranking, the latest one on Jan 1 2027. Cassandra release from endoflife.date, a secondary source. Consistency levels from the Cassandra Dynamo architecture page. Cassandra's 2 GB column figure is from DataStax's CQL limits page for HCD, a Cassandra-based product. MongoDB failover and write concern from the MongoDB manual, default settings. I found no independent head-to-head benchmark, so none is quoted."
+ },
+ "wins": [
+  {
+   "name": "Cassandra",
+   "points": [
+    "No single primary. Each write goes to every replica",
+    "Pick consistency per operation, from ONE to ALL",
+    "LOCAL_QUORUM keeps reads and writes inside one datacenter",
+    "Replication factor set per datacenter with NetworkTopologyStrategy"
+   ]
+  },
+  {
+   "name": "MongoDB",
+   "points": [
+    "19.0% of devs use it. Cassandra, 2.5%",
+    "5th on DB-Engines, Cassandra 10th",
+    "Multi-document transactions with rollback",
+    "Safe default: w: majority, journaled on disk",
+    "Add a query later with an index, up to 64 per collection"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "write-path",
+   "h2": "One primary or no primary",
+   "html": "<p>This is the whole decision, really. In a MongoDB replica set one node is the primary, and it receives every write. If it stops talking to the others for longer than electionTimeoutMillis, 10 seconds by default, a secondary calls an election. MongoDB says the median time to a new primary shouldn't typically go past 12 seconds. For most apps a few seconds of failed writes, once in a while, is fine.</p><p>Cassandra has no primary. Writes are always sent to all replicas, and the consistency level decides how many the coordinator waits for. QUORUM is a majority. LOCAL_QUORUM is a majority in the coordinator's own datacenter, which is the one you want across regions. When the write and read sets overlap, W plus R greater than the replication factor, an acknowledged write is visible to the next read.</p><p>So ask one question. Is a 12 second write pause in one region a real business problem? If yes, Cassandra's model fits. If not, you'd be paying for a property you don't need.</p>"
+  },
+  {
+   "id": "data-model",
+   "h2": "Partitions, documents and the modeling tax",
+   "html": "<p>Cassandra wants tables designed around queries. The docs set a hard limit of 2 billion cells per partition, then warn you'll likely hit performance trouble long before that. A partition also has to fit on a single node. Pick the wrong partition key and you're rebuilding the table.</p><p>MongoDB is looser. A document can be 16 MiB and nest 100 levels, a collection takes up to 64 indexes, and a new query usually means a new index, not a new table. Multi-document transactions exist, with a 60 second default lifetime.</p><p>Cassandra's version of transactions is lightweight transactions built on Paxos, with linearizable consistency. Great for insert-if-not-exists. I wouldn't build a multi-row money flow on them.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>MongoDB, for nearly every product I'd be asked to build. I take on MongoDB fixes for clients, it's much easier to hire for, and its failover is fine for a normal app.</p><p>Cassandra only makes sense with a write-heavy workload spread over datacenters and a team that already runs it. At 2.5% usage, that team is hard to find. If that's you, model the queries first and test partition sizes before launch. If it isn't, skip it and don't feel bad.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Cassandra faster than MongoDB?",
+   "a": "I didn't find an independent head-to-head benchmark I'd trust, so I won't quote one. The real difference is the write path. Cassandra sends each write to all replicas with no primary. MongoDB sends writes through one primary per replica set."
+  },
+  {
+   "q": "How long does MongoDB failover take?",
+   "a": "An election starts after electionTimeoutMillis, 10 seconds by default. MongoDB says the median time to elect a new primary shouldn't typically exceed 12 seconds with default settings."
+  },
+  {
+   "q": "What is LOCAL_QUORUM in Cassandra?",
+   "a": "A consistency level where a majority of replicas in the coordinator's datacenter must respond. Reads and writes don't wait on a remote region."
+  },
+  {
+   "q": "How big can a Cassandra partition get?",
+   "a": "The hard limit is 2 billion cells per partition, and a partition has to fit on one node. The Cassandra docs warn that performance suffers well before that."
+  },
+  {
+   "q": "Which Cassandra versions are supported?",
+   "a": "The latest three lines. On Jan 1 2027 that's 5.0, 4.1 and 4.0, per endoflife.date. 3.11 and 3.0 lost support on Sep 5 2024."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Apache Cassandra docs, Dynamo architecture and consistency levels",
+   "url": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Apache Cassandra docs, guarantees",
+   "url": "https://cassandra.apache.org/doc/latest/cassandra/architecture/guarantees.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Apache Cassandra 4.0 docs, refining a data model",
+   "url": "https://cassandra.apache.org/doc/4.0/cassandra/data_modeling/data_modeling_refining.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DataStax docs, CQL limits (HCD, a Cassandra-based product)",
+   "url": "https://docs.datastax.com/en/cql/hcd/reference/cql-limits.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "endoflife.date, Apache Cassandra (secondary source)",
+   "url": "https://endoflife.date/apache-cassandra",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB manual, replication",
+   "url": "https://www.mongodb.com/docs/manual/replication/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB manual, write concern",
+   "url": "https://www.mongodb.com/docs/manual/reference/write-concern/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MongoDB manual, limits and thresholds",
+   "url": "https://www.mongodb.com/docs/manual/reference/limits/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "MongoDB and backend bug fixes",
+   "href": "/hire/bug-fixing"
+  },
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  }
+ ]
+}

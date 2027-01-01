@@ -7,7 +7,7 @@ import { esc, SITE } from "@/site/page";
 export type Item = { name: string; tag: string; stat: string; label: string };
 export type Compare = {
   slug: string; title: string; desc: string; h1: string; lead: string; group: string;
-  published: string; modified: string; aliases?: string[];
+  published: string; modified: string; aliases?: string[]; category?: string;
   items: Item[];
   table: { cols: string[]; rows: string[][]; note?: string };
   wins: { name: string; points: string[] }[];
@@ -18,6 +18,15 @@ export type Compare = {
 };
 
 const DIR = join(process.cwd(), "site", "compare");
+
+// The blog's categories. A category shows on /blog once it has a post. Comparisons are the first one.
+export const CATEGORIES = [
+  { id: "compare", name: "Tech comparisons", path: "blog/compare", blurb: "Languages, runtimes, databases and tools side by side, with sourced numbers and where each one wins." },
+  { id: "guides", name: "Guides", path: "blog/guides", blurb: "How I set up payments, databases and deploys, step by step." },
+  { id: "case-studies", name: "Case studies", path: "blog/case-studies", blurb: "Client work: the problem, what I built and how it went." },
+  { id: "notes", name: "Notes", path: "blog/notes", blurb: "Short notes from the work." },
+];
+export const catOf = (c: Compare) => CATEGORIES.find((k) => k.id === (c.category || "compare"))!;
 export const all = (): Compare[] =>
   readdirSync(DIR).filter((f) => f.endsWith(".json")).sort()
     .map((f) => JSON.parse(readFileSync(join(DIR, f), "utf8")) as Compare)
@@ -66,7 +75,7 @@ export function body(c: Compare): string {
   return [
     `<!-- title: ${c.title} -->`, `<!-- desc: ${c.desc} -->`, `<!-- name: ${c.h1} -->`, `<!-- pic: hire -->`, `<!-- type: article -->`,
     `<style>${CSS}</style>`,
-    `<header class="wrap open"><p class="crumb"><a href="/blog">Blog</a></p><h1>${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p>`,
+    `<header class="wrap open"><p class="crumb"><a href="/blog">Blog</a> / <a href="/${catOf(c).path}">${esc(catOf(c).name)}</a></p><h1>${esc(c.h1)}</h1><p class="lead">${esc(c.lead)}</p>`,
     `<p class="by">Moksh Budhiraja, updated <time datetime="${c.modified}">${day(c.modified)}</time></p>`,
     `<ul class="cards">${cards}</ul><nav aria-label="On this page"><ul class="jump">${jumps.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join("")}</ul></nav></header>`,
     `<section class="wrap" id="numbers"><h2>The numbers</h2><div class="tbl"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>${c.table.note ? `<p class="note">${esc(c.table.note)}</p>` : ""}</section>`,

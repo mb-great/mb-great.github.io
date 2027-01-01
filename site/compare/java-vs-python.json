@@ -1,0 +1,200 @@
+{
+ "slug": "java-vs-python",
+ "aliases": [
+  "python-vs-java"
+ ],
+ "group": "Languages",
+ "title": "Java vs Python, the speed gap vs the hiring gap",
+ "desc": "Java vs Python in numbers: Java over 50x faster on some CPU benchmarks, Python used by twice as many developers, plus support windows. All sourced.",
+ "h1": "Java vs Python, and when the speed gap matters",
+ "lead": "Java beats Python by 30 to 56 times on pure number crunching. Python has twice the people. Both numbers are true, and which one matters depends on what your backend spends its time doing.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Java",
+   "tag": "JVM, LTS every two years",
+   "stat": "6.92 s",
+   "label": "n-body, fastest Java program"
+  },
+  {
+   "name": "Python",
+   "tag": "Language, new version every October",
+   "stat": "58.0%",
+   "label": "used it last year, SO 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Java",
+   "Python"
+  ],
+  "rows": [
+   [
+    "Used last year, SO 2026",
+    "27.6%",
+    "58.0%"
+   ],
+   [
+    "Admired, SO 2026",
+    "38.5%",
+    "50.6%"
+   ],
+   [
+    "Want to use next year, SO 2026",
+    "13.1%",
+    "33.4%"
+   ],
+   [
+    "Top web framework, used and admired, SO 2026",
+    "Spring Boot 12.8%, 50.2%",
+    "FastAPI 18.5%, 51.3%"
+   ],
+   [
+    "Support per release",
+    "LTS: at least 4 years (Java 25 to Sep 2033)",
+    "5 years (3.14: Oct 2025 to Oct 2030)"
+   ],
+   [
+    "n-body, secs",
+    "6.92",
+    "372.41"
+   ],
+   [
+    "spectral-norm, secs",
+    "1.61",
+    "90.37"
+   ],
+   [
+    "fannkuch-redux, secs",
+    "10.48",
+    "311.18"
+   ],
+   [
+    "binary-trees, secs",
+    "2.62",
+    "33.37"
+   ],
+   [
+    "reverse-complement, secs",
+    "3.20",
+    "4.18"
+   ],
+   [
+    "pidigits, secs",
+    "0.84",
+    "1.35"
+   ],
+   [
+    "regex-redux, secs",
+    "1.60",
+    "1.41"
+   ]
+  ],
+  "note": "Speed rows are from the Computer Language Benchmarks Game 25.03 side by side page: elapsed seconds for the fastest listed program per language, memory in KB in brackets. The page doesn't describe the hardware. Some of the fastest programs are flagged there for possible hand-written vector instructions, unsafe code or naked FFI. Several of the fastest pidigits and regex-redux entries carry that flag, so those two rows mostly measure libraries. Versions there: Java 23 HotSpot and Python 3.13.0, so newer Python releases aren't measured. SO 2026: languages n=14,099, web frameworks n=10,281. Java support is Eclipse Temurin's minimum. Python dates are from the devguide and future ones are scheduled."
+ },
+ "wins": [
+  {
+   "name": "Java",
+   "points": [
+    "n-body in 6.92 secs. Python took 372.41, about 54 times longer",
+    "Faster on 9 of 10 Benchmarks Game tests",
+    "Static types across the whole codebase, checked by the compiler",
+    "Java 25 LTS builds planned to at least Sep 2033"
+   ]
+  },
+  {
+   "name": "Python",
+   "points": [
+    "58.0% used it last year. Java: 27.6%",
+    "33.4% want to use it next year, against 13.1% for Java",
+    "JetBrains puts it first at 65%, ahead of JavaScript for the first time",
+    "Won regex-redux, 1.41 secs to 1.60",
+    "Scripts, scraping, data work and ML"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "speed",
+   "h2": "How big the speed gap really is",
+   "html": "<p>Big. On n-body, pure floating point math, Java's fastest program took 6.92 secs and Python's took 372.41. spectral-norm was 1.61 against 90.37. That's over 50 times.</p><p>Now look at the bottom of the table. reverse-complement was 3.20 against 4.18. pidigits 0.84 against 1.35. regex-redux went to Python. Those tests lean on I/O or on libraries written in C, and the gap mostly disappears.</p><p>A typical web backend looks a lot more like the bottom rows than the top ones. It parses a request, asks Postgres something, waits, formats JSON. The language isn't doing math most of the time.</p>"
+  },
+  {
+   "id": "people",
+   "h2": "The hiring gap runs the other way",
+   "html": "<p>58.0% of Stack Overflow's 2026 respondents used Python last year. 27.6% used Java. JetBrains surveyed 28,945 developers and had Python in first place at 65%.</p><p>The desire numbers are starker. 33.4% want to work with Python next year. 13.1% want Java. So the pool for Python is bigger today and growing, and Java's is big but people aren't lining up to join it.</p><p>Support windows are closer than you'd expect. Every Python release gets five years. Temurin plans at least eight for Java 25, but Java gets that by skipping the non-LTS releases, which only last about six months.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>For the backend service itself, Java, if those were my only two options. When traffic grows, CPU time turns into servers and Java just needs fewer of them. And the compiler catches a class of mistakes Python only finds in production.</p><p>Python stays in my toolbox for scripts and scraping. A job that pulls pages, cleans data and drops it into Postgres? Python every time. And if the product is mostly data science or ML, flip the answer.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "How much faster is Java than Python?",
+   "a": "On CPU heavy Benchmarks Game tests, about 13 to 56 times. n-body took 6.92 secs in Java and 372.41 in Python 3.13. On I/O and library heavy tests the gap is small."
+  },
+  {
+   "q": "Is Python more popular than Java?",
+   "a": "Yes. 58.0% of Stack Overflow's 2026 respondents used Python last year, 27.6% used Java."
+  },
+  {
+   "q": "How long is a Python version supported?",
+   "a": "Five years. Two years of bug fixes, then security fixes only."
+  },
+  {
+   "q": "Is Python fast enough for a backend?",
+   "a": "For most I/O bound web apps, yes, because the time goes into waiting on the database. For CPU heavy work, the benchmarks show a 13x to 56x gap."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (admired, desired, web frameworks, tools)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "JetBrains, State of Developer Ecosystem 2026",
+   "url": "https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Computer Language Benchmarks Game, index",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/index.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, Python 3 vs Java",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/fastest/python.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Python Developer's Guide, status of Python versions",
+   "url": "https://devguide.python.org/versions/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Eclipse Adoptium, Temurin support timeline",
+   "url": "https://adoptium.net/support/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Web scraping in Python",
+   "href": "/hire/web-scraping"
+  },
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  }
+ ]
+}

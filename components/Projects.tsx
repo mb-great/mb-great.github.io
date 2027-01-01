@@ -18,7 +18,7 @@ const CLIENT_PROJECTS = [
     outcome: "Built the landing page and handled all the domain and DNS setup.",
     img: "/luxentra_logo.jpg",
     tags: ["Next.js", "React", "Vercel", "DNS"],
-    link: "https://luxentrahomes.com",
+    link: "https://luxentrahomes.in",
   },
   {
     title: "Trydent",
