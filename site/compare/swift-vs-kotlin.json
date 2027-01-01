@@ -1,0 +1,219 @@
+{
+ "slug": "swift-vs-kotlin",
+ "aliases": [
+  "kotlin-vs-swift"
+ ],
+ "group": "Languages",
+ "title": "Swift vs Kotlin for mobile apps, with real numbers",
+ "desc": "Swift vs Kotlin for a mobile product: iOS and Android share in India, the US and worldwide, hiring pool, release pace and cross-platform status. All sourced.",
+ "h1": "Swift vs Kotlin, where each one wins",
+ "lead": "This one isn't really about the languages. Swift means iPhone users first and Kotlin means Android first. So the better question is where your users are, and that answer swings hard by country.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Swift",
+   "tag": "Apple's language, two releases in 2026",
+   "stat": "6.4.4",
+   "label": "current on swift.org"
+  },
+  {
+   "name": "Kotlin",
+   "tag": "JetBrains' language, a language release every 6 months",
+   "stat": "2.5.0",
+   "label": "language release, Dec 2 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Swift",
+   "Kotlin"
+  ],
+  "rows": [
+   [
+    "Mobile OS share worldwide, Dec 2026",
+    "iOS 26.98%",
+    "Android 72.99%"
+   ],
+   [
+    "Mobile OS share India, Sep 2026",
+    "iOS 6.05%",
+    "Android 93.89%"
+   ],
+   [
+    "Mobile OS share US, Dec 2026",
+    "iOS 55.89%",
+    "Android 44.09%"
+   ],
+   [
+    "Language used last year, SO 2026",
+    "5.9%",
+    "10.8%"
+   ],
+   [
+    "Admired, SO 2026",
+    "48.5%",
+    "43.1%"
+   ],
+   [
+    "Want to use it next year, SO 2026",
+    "5.3%",
+    "9.4%"
+   ],
+   [
+    "Releases in 2026",
+    "6.3 on Mar 24, 6.4 on Sep 15",
+    "2.3.20 Mar 16, 2.4.0 Jun 3, 2.4.20 Sep 7, 2.5.0 Dec 2"
+   ],
+   [
+    "Code on the other platform",
+    "Swift SDK for Android, first official release in 6.3",
+    "Kotlin Multiplatform, Stable on iOS"
+   ],
+   [
+    "Shared UI on the other platform",
+    "None listed in the 6.3 release post",
+    "Compose Multiplatform, Stable on iOS"
+   ],
+   [
+    "Share of pro Android developers",
+    "n/a",
+    "Over 60%, per Google"
+   ]
+  ],
+  "note": "Mobile share figures are Statcounter's. The India table was from Sep 2026, the worldwide and US ones from Dec 2026. SO 2026 languages n=14,099. The Computer Language Benchmarks Game doesn't list Kotlin, and I couldn't find another current independent Swift vs Kotlin speed test, so there are no speed rows. Kotlin dates and stability levels come from kotlinlang.org, Swift dates from swift.org posts, the Android figure from developer.android.com, all read Jan 1 2027."
+ },
+ "wins": [
+  {
+   "name": "Swift",
+   "points": [
+    "iOS holds 55.89% of US mobile share, so a US consumer app usually starts here",
+    "Admired by 48.5% of the people using it, above Kotlin's 43.1%",
+    "An official Android SDK since Swift 6.3, Mar 24 2026",
+    "Installs on macOS, Linux and Windows from swift.org"
+   ]
+  },
+  {
+   "name": "Kotlin",
+   "points": [
+    "Android is 93.89% of mobile share in India and 72.99% worldwide",
+    "About twice the users on SO, 10.8% to 5.9%",
+    "Over 60% of professional Android developers use it, says Google",
+    "Kotlin Multiplatform and Compose Multiplatform are both Stable on iOS",
+    "A language release every 6 months, tooling release 3 months later"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "users",
+   "h2": "Your users pick the language",
+   "html": "<p>Worldwide, Statcounter has Android at 72.99% of mobile share and iOS at 26.98%. India is lopsided. 93.89% Android in September 2026, 6.05% iOS. In the US it flips, iOS 55.89% and Android 44.09%.</p><p>So a product for Indian users that ships iOS first leaves most of them out. A US consumer app that skips iOS does the same in reverse. Settle the market question before anyone argues about syntax.</p><p>One catch. Share of users isn't share of revenue, and I don't have a sourced spend per platform figure to put here. If you sell subscriptions, find that number for your own category first.</p>"
+  },
+  {
+   "id": "crossover",
+   "h2": "Both languages reach the other phone now",
+   "html": "<p>This changed in 2026 and plenty of older advice hasn't caught up. Swift 6.3, out Mar 24 2026, shipped the first official Swift SDK for Android. Kotlin got there first from the other side. Kotlin's supported platforms page lists Kotlin Multiplatform as Stable on iOS, and Compose Multiplatform, its shared UI toolkit, as Stable there too.</p><p>So the real choice is which side your shared code lives on. Kotlin has the head start with a shared UI marked Stable. The Swift 6.3 post talks about the Android SDK and says nothing about a shared UI layer.</p><p>Hiring has the same shape. 10.8% of Stack Overflow's 2026 respondents used Kotlin and 5.9% used Swift. Both pools are small next to the web languages, so give the search time.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>For an India-first product, Kotlin, and I'd look hard at Kotlin Multiplatform so an iOS app can share the business logic later. With 93.89% of phones on Android it isn't close.</p><p>For a US consumer app, Swift first. iOS has 55.89% of that market and Swift developers like their language, 48.5% admired.</p><p>Either way the backend stays one service. I'd build it in Node.js and TypeScript and have both apps call the same API, so the mobile pick doesn't leak into everything else.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Kotlin or Swift faster?",
+   "a": "I couldn't find a current independent head-to-head. The Computer Language Benchmarks Game doesn't list Kotlin, so I'm not putting a number on it."
+  },
+  {
+   "q": "Can Swift build Android apps?",
+   "a": "Yes. Swift 6.3, released Mar 24 2026, included the first official release of the Swift SDK for Android."
+  },
+  {
+   "q": "Can Kotlin build iOS apps?",
+   "a": "Yes. Kotlin's supported platforms page lists Kotlin Multiplatform and Compose Multiplatform as Stable on iOS."
+  },
+  {
+   "q": "Should an Indian startup build for Android or iOS first?",
+   "a": "Android, in most cases. Statcounter had Android at 93.89% of mobile share in India in September 2026 and iOS at 6.05%."
+  },
+  {
+   "q": "Are there more Kotlin or Swift developers?",
+   "a": "Kotlin has more. 10.8% of Stack Overflow's 2026 respondents used Kotlin last year and 5.9% used Swift."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Statcounter, mobile OS market share worldwide",
+   "url": "https://gs.statcounter.com/os-market-share/mobile/worldwide",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Statcounter, mobile OS market share in India",
+   "url": "https://gs.statcounter.com/os-market-share/mobile/india",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Statcounter, mobile OS market share in the United States",
+   "url": "https://gs.statcounter.com/os-market-share/mobile/united-states-of-america",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (frameworks, admired and desired)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Kotlin releases",
+   "url": "https://kotlinlang.org/docs/releases.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Kotlin Multiplatform, supported platforms",
+   "url": "https://kotlinlang.org/docs/multiplatform/supported-platforms.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Android Developers, Kotlin",
+   "url": "https://developer.android.com/kotlin",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Swift 6.3 Released",
+   "url": "https://swift.org/blog/swift-6.3-released/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Swift blog (Swift 6.4 Released, Sep 15 2026)",
+   "url": "https://www.swift.org/blog/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Swift, install",
+   "url": "https://www.swift.org/install/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, language list",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/index.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  },
+  {
+   "text": "AWS deployment for your API",
+   "href": "/hire/aws-deployment"
+  }
+ ]
+}

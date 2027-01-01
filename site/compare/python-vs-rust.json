@@ -1,0 +1,202 @@
+{
+ "slug": "python-vs-rust",
+ "aliases": [
+  "rust-vs-python"
+ ],
+ "group": "Languages",
+ "title": "Python vs Rust, the real speed gap and when to mix them",
+ "desc": "Python vs Rust with Benchmarks Game times (no unsafe or SIMD entries), Stack Overflow 2026 data and support windows. And why the answer is often both.",
+ "h1": "Python vs Rust, where each one wins",
+ "lead": "Comparing these two feels a bit unfair. One is what you write first, the other is what you rewrite the slow bit in. Teams still ask, so here's how far apart they actually are.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Python",
+   "tag": "Interpreted, about five years of fixes per branch",
+   "stat": "3.15",
+   "label": "newest branch, Oct 9 2026"
+  },
+  {
+   "name": "Rust",
+   "tag": "Compiled, new stable every six weeks",
+   "stat": "1.101.0",
+   "label": "latest stable, Dec 24 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Python",
+   "Rust"
+  ],
+  "rows": [
+   [
+    "Used last year, SO 2026",
+    "58.0%",
+    "18.0%"
+   ],
+   [
+    "Admired, SO 2026",
+    "50.6%",
+    "67.4%"
+   ],
+   [
+    "Want to use next year, SO 2026",
+    "33.4%",
+    "26.3%"
+   ],
+   [
+    "n-body, secs",
+    "372.41",
+    "3.46"
+   ],
+   [
+    "spectral-norm, secs",
+    "90.37",
+    "0.72"
+   ],
+   [
+    "mandelbrot, secs",
+    "182.94",
+    "0.95"
+   ],
+   [
+    "binary-trees, secs",
+    "33.37",
+    "1.07"
+   ],
+   [
+    "k-nucleotide, secs",
+    "46.55",
+    "2.57"
+   ],
+   [
+    "regex-redux, secs",
+    "8.96",
+    "1.21"
+   ],
+   [
+    "Versions getting fixes now",
+    "3.11 to 3.15, five branches",
+    "only the latest stable"
+   ]
+  ],
+  "note": "Run times are the fastest elapsed seconds per language among entries without the Benchmarks Game * flag (possible hand-written vector instructions, unsafe code or naked FFI), so this is plain code against plain code. Python numbers come from the Python 3 vs Go page and Rust numbers from the Rust vs Go page, same site and same machine: quad-core 3.0GHz Intel i5-3330, 15.8 GiB RAM, Ubuntu 24.04, Python 3.13.0, Rust 1.84.1. The direct Python vs Rust page wouldn't load for me. SO 2026 languages n=14,099. Rust's support rule is from endoflife.date, a secondary source."
+ },
+ "wins": [
+  {
+   "name": "Python",
+   "points": [
+    "Three times the users. 58.0% used it last year, 18.0% used Rust",
+    "A branch is patched for about five years. Rust patches only the newest stable",
+    "More people want to pick it up next year, 33.4% vs 26.3%"
+   ]
+  },
+  {
+   "name": "Rust",
+   "points": [
+    "193x faster on mandelbrot, 0.95 s vs 182.94 s, with no unsafe or SIMD tricks",
+    "125x on spectral-norm and about 108x on n-body",
+    "Even on regex-redux, Python's friendliest test, Rust is 7.4x ahead",
+    "Admired by 67.4% of its users, against 50.6% for Python"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "gap",
+   "h2": "How big the gap is without tricks",
+   "html": "<p>I filtered out every entry the Benchmarks Game flags for hand-written vector code, unsafe blocks or calling straight into C. What's left is ordinary Python against ordinary Rust.</p><p>It's brutal. mandelbrot ran in 182.94 seconds in Python and 0.95 in Rust. spectral-norm, 90.37 against 0.72. The closest it gets is regex-redux, and that's still 8.96 against 1.21.</p><p>Here's the catch. Those are tight loops. Lots of real Python code spends its time inside libraries that are already native, or just waiting on I/O. The table shows what happens when Python itself does the work, which is exactly the part you'd think about moving out.</p>"
+  },
+  {
+   "id": "mix",
+   "h2": "The Python tools that got fast are written in Rust",
+   "html": "<p>uv, the package manager, says on its own docs that it's written in Rust and 10 to 100 times faster than pip. That's the vendor's number, shown on a chart of installing Trio's dependencies with a warm cache, so read it as marketing with a graph attached. The pattern is still worth noticing. People keep Python as the language they write in and push the inner loop into Rust.</p><p>That's the model I'd copy. Keep the scraper, the API glue and the data cleanup in Python. If one function sits at the top of the profiler every single run, that one function is your Rust candidate. Not the app.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Python, nearly every time. I use it for scripts and scraping and I don't see a reason to switch. It's easy to hire for and a branch gets about five years of fixes.</p><p>Rust when the profiler proves it. Think about upkeep first though. Rust only patches the latest stable and ships a new one every six weeks, 1.100.0 on Nov 12 and 1.101.0 on Dec 24 2026. Fine if someone keeps the toolchain current. A real headache if nobody owns it.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "How much faster is Rust than Python?",
+   "a": "In the Benchmarks Game, with flagged entries removed, Rust ran between about 7 and 193 times faster than Python on the tests I compared. mandelbrot was 0.95 s against 182.94 s."
+  },
+  {
+   "q": "Should I rewrite my Python app in Rust?",
+   "a": "Usually not. Move the one hot function if profiling points at it. Most app time goes to I/O or to libraries that are already native."
+  },
+  {
+   "q": "Is Rust harder to hire for than Python?",
+   "a": "Yes. 18.0% of Stack Overflow's 2026 respondents used Rust last year, against 58.0% for Python. Rust users like it more though, 67.4% admired against 50.6%."
+  },
+  {
+   "q": "Which Python versions get fixes right now?",
+   "a": "3.11 through 3.15, per the Python devguide. 3.14 and 3.15 get bug fixes, 3.11 to 3.13 get security fixes only."
+  },
+  {
+   "q": "How often does Rust release?",
+   "a": "Every six weeks, and only the newest stable gets patches. Rust 1.101.0 came out on Dec 24 2026."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Benchmarks Game, Python 3 vs Go",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/fastest/python3-go.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, Rust vs Go",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/fastest/rust-go.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, how programs are measured",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/how-programs-are-measured.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (admired, desired, web frameworks)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Python devguide, status of Python versions",
+   "url": "https://devguide.python.org/versions/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Rust blog, release announcements",
+   "url": "https://blog.rust-lang.org/releases",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "endoflife.date, Rust (secondary source)",
+   "url": "https://endoflife.date/rust",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "uv documentation",
+   "url": "https://docs.astral.sh/uv/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Web scraping in Python",
+   "href": "/hire/web-scraping"
+  },
+  {
+   "text": "Bug fixes",
+   "href": "/hire/bug-fixing"
+  }
+ ]
+}

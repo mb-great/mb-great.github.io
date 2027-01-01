@@ -1,0 +1,214 @@
+{
+ "slug": "php-vs-nodejs",
+ "aliases": [
+  "nodejs-vs-php"
+ ],
+ "group": "Languages",
+ "title": "PHP vs Node.js for web backends, benchmarks and support",
+ "desc": "PHP vs Node.js with sourced numbers: share of websites, benchmark times on the same machine, support windows and framework scores. Plus when a rewrite pays off.",
+ "h1": "PHP vs Node.js, where each one wins",
+ "lead": "Most people asking me this already have a PHP site that works. What they really want to know is whether moving it to Node.js is worth the money. Here's what the numbers say before anyone signs off on a rewrite.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "PHP",
+   "tag": "Server language, new branch every November",
+   "stat": "8.6",
+   "label": "newest branch, Nov 19 2026"
+  },
+  {
+   "name": "Node.js",
+   "tag": "JavaScript runtime, new LTS line every year",
+   "stat": "v26.15.1",
+   "label": "latest LTS, Dec 17 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "PHP",
+   "Node.js"
+  ],
+  "rows": [
+   [
+    "Websites using it, W3Techs Jan 2027",
+    "67.2%",
+    "9.6%"
+   ],
+   [
+    "Language used last year, SO 2026",
+    "17.7%",
+    "JavaScript 62.0%, TypeScript 43.8%"
+   ],
+   [
+    "Backend framework used, SO 2026",
+    "WordPress 13.3%, Laravel 7.6%, Symfony 4.0%",
+    "Node.js 46.4%, Express 15.6%, NestJS 5.8%"
+   ],
+   [
+    "Framework admired, SO 2026",
+    "Laravel 45.2%, Symfony 44.3%, WordPress 26.5%",
+    "NestJS 46.3%, Node.js 46.1%, Express 39.8%"
+   ],
+   [
+    "Support per release",
+    "4 years, 2 active then 2 security only",
+    "About 3 years per LTS line"
+   ],
+   [
+    "Newest line, release to end of life",
+    "8.6: Nov 19 2026 to Dec 31 2030",
+    "v26: May 5 2026 to Apr 30 2029"
+   ],
+   [
+    "n-body, seconds",
+    "204.10",
+    "8.55"
+   ],
+   [
+    "spectral-norm, seconds",
+    "18.29",
+    "1.60"
+   ],
+   [
+    "mandelbrot, seconds",
+    "68.29",
+    "4.05"
+   ],
+   [
+    "k-nucleotide, seconds",
+    "25.77",
+    "15.99"
+   ],
+   [
+    "regex-redux, seconds",
+    "1.88",
+    "4.35"
+   ],
+   [
+    "n-body memory, KB",
+    "16,425",
+    "67,244"
+   ]
+  ],
+  "note": "Benchmark rows are the fastest program per language in the Computer Language Benchmarks Game, elapsed seconds, lower is better. PHP 8.4.1 with OPcache against Node.js v23.8.0, on a quad-core 3.0GHz Intel i5-3330 with 15.8 GiB RAM, Ubuntu 24.04. There's no PHP vs Node.js page on that site, so the numbers come from each language's own measurements page. regex-redux is marked contentious there because programs use different regex libraries. W3Techs counts sites whose server-side language it can detect, and one site can use more than one. SO 2026: languages n=14,099, web frameworks n=10,281 (the survey lists Node.js as a framework). Support dates from php.net and nodejs/release on GitHub, read Jan 1 2027. Node marks its dates as subject to change."
+ },
+ "wins": [
+  {
+   "name": "PHP",
+   "points": [
+    "Runs 67.2% of the websites W3Techs can identify. Node.js is at 9.6%",
+    "Four years of fixes per branch, about a year more than a Node LTS line",
+    "Quicker on regex-redux and pidigits, both library heavy",
+    "A quarter of the memory on n-body",
+    "Laravel is admired by 45.2%, above Express at 39.8%"
+   ]
+  },
+  {
+   "name": "Node.js",
+   "points": [
+    "About 24x faster on n-body, 8.55 seconds to 204.10",
+    "17x on mandelbrot",
+    "Node.js is at 46.4% in the SO framework question, Laravel at 7.6%",
+    "Same language as the frontend, so one team can own both"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "rewrite",
+   "h2": "Before you rewrite a working PHP site",
+   "html": "<p>PHP runs 67.2% of the websites W3Techs can identify. Node.js runs 9.6%. A big chunk of that PHP share is WordPress, which 13.3% of Stack Overflow's 2026 web framework respondents used last year. So if your site is PHP you're in very normal company, and finding someone to patch it isn't hard.</p><p>Rewrites are where budgets go to die. You pay to rebuild features that already work, then you pay again for bugs the old code had fixed years ago. I'd only do it for a reason I can name. Real time features, say, or a team that's all JavaScript and keeps tripping over PHP.</p><p>Support won't force your hand either. PHP 8.6 came out Nov 19 2026 and gets security fixes until Dec 31 2030. Node 26 came out May 5 2026 and reaches end of life Apr 30 2029.</p>"
+  },
+  {
+   "id": "speed",
+   "h2": "Where Node.js is faster, and where it isn't",
+   "html": "<p>On CPU heavy toy programs Node.js wins by a mile. The Benchmarks Game runs both on the same quad-core i5 box. n-body took 8.55 seconds in Node and 204.10 in PHP. mandelbrot was 4.05 against 68.29. That's the V8 JIT earning its keep.</p><p>It isn't a clean sweep though. PHP was quicker on regex-redux, 1.88 seconds to 4.35, and on pidigits, 1.01 to 1.15. Both lean on libraries and the site flags them as contentious. PHP also sipped memory, 16,425 KB on n-body against 67,244 KB for Node.</p><p>And most web requests spend their time waiting on a database or an API, not crunching planets. If your pages are slow, check the queries first. A missing index usually costs more than the language does.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>New backend from zero? Node.js with TypeScript. Same language as the frontend, 46.4% of framework respondents already use it, and it's much faster on CPU work.</p><p>An existing PHP site that makes money? Keep it. Move it to a supported branch, fix what's broken and pull out only the piece that needs Node, like a websocket service, into its own small app. It's the reason I take PHP and WordPress bug fixes. Most of these sites need a repair. Not a rebuild.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Node.js faster than PHP?",
+   "a": "On CPU heavy tests in the Benchmarks Game, yes. n-body took 8.55 seconds on Node.js v23.8.0 and 204.10 on PHP 8.4.1. PHP was quicker on regex-redux and pidigits and used less memory."
+  },
+  {
+   "q": "Should I rewrite my PHP site in Node.js?",
+   "a": "Only for a reason you can name, like real time features. A working PHP site on a supported branch can keep running for years. PHP 8.6 gets security fixes until Dec 31 2030."
+  },
+  {
+   "q": "How long is a PHP version supported?",
+   "a": "Four years. Two years of active support, then two years of security fixes only, per php.net."
+  },
+  {
+   "q": "How many websites use PHP?",
+   "a": "W3Techs puts PHP at 67.2% of websites whose server-side language it can detect, as of Jan 1 2027. Node.js is at 9.6%."
+  },
+  {
+   "q": "Is Laravel or Express better liked?",
+   "a": "In Stack Overflow's 2026 survey, 45.2% of Laravel users wanted to keep using it. Express got 39.8% and NestJS 46.3%."
+  }
+ ],
+ "sources": [
+  {
+   "name": "W3Techs, usage of server-side programming languages",
+   "url": "https://w3techs.com/technologies/overview/programming_language",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (frameworks, admired and desired)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PHP, supported versions",
+   "url": "https://www.php.net/supported-versions.php",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Node.js releases",
+   "url": "https://nodejs.org/en/about/releases/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "nodejs/release on GitHub, release schedule",
+   "url": "https://github.com/nodejs/release",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, PHP measurements",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/measurements/php.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, JavaScript (Node.js) measurements",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/measurements/node.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, how programs are measured",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/how-programs-are-measured.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "PHP and WordPress bug fixes",
+   "href": "/hire/bug-fixing"
+  },
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  }
+ ]
+}

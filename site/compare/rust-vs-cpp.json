@@ -1,0 +1,199 @@
+{
+ "slug": "rust-vs-cpp",
+ "aliases": [
+  "cpp-vs-rust"
+ ],
+ "group": "Languages",
+ "title": "Rust vs C++, a benchmark tie and the memory safety data",
+ "desc": "Rust vs C++ is close to a tie on the Benchmarks Game, so I compared what isn't: memory safety bug data from Android and Chromium, hiring numbers, standards status.",
+ "h1": "Rust vs C++, where each one wins",
+ "lead": "If you came to find out which one is faster, the honest answer is neither, not by much. Across eight Benchmarks Game tests the totals land about 5% apart. The real argument is about bugs.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Rust",
+   "tag": "Compiled, memory safe by default",
+   "stat": "12.64 s",
+   "label": "8 tests, fastest entries summed"
+  },
+  {
+   "name": "C++",
+   "tag": "Compiled, ISO standard, C++23 current",
+   "stat": "12.02 s",
+   "label": "same 8 tests, summed"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Rust",
+   "C++"
+  ],
+  "rows": [
+   [
+    "fannkuch-redux, secs",
+    "3.81",
+    "3.33"
+   ],
+   [
+    "n-body, secs",
+    "2.19",
+    "2.15"
+   ],
+   [
+    "spectral-norm, secs",
+    "0.72",
+    "0.72"
+   ],
+   [
+    "mandelbrot, secs",
+    "0.95",
+    "0.89"
+   ],
+   [
+    "k-nucleotide, secs",
+    "2.57",
+    "2.02"
+   ],
+   [
+    "binary-trees, secs",
+    "1.07",
+    "1.01"
+   ],
+   [
+    "reverse-complement, secs",
+    "0.55",
+    "0.76"
+   ],
+   [
+    "regex-redux, secs",
+    "0.78",
+    "1.14"
+   ],
+   [
+    "Used last year, SO 2026",
+    "18.0%",
+    "24.3%"
+   ],
+   [
+    "Admired, SO 2026",
+    "67.4%",
+    "45.8%"
+   ],
+   [
+    "Want to use next year, SO 2026",
+    "26.3%",
+    "15.8%"
+   ]
+  ],
+  "note": "Run times are the fastest elapsed seconds per language on the Benchmarks Game Rust vs C++ g++ page, flagged or not, because most winners on both sides carry the * flag for possible hand-written vector instructions, unsafe code or naked FFI. Benchmarks Game 25.03, Rust 1.84.1 with LLVM 19.1.5, g++ 14.2.0, quad-core 3.0GHz Intel i5-3330, 15.8 GiB RAM, Ubuntu 24.04. The page marks binary-trees and regex-redux as contentious. SO 2026 languages n=14,099."
+ },
+ "wins": [
+  {
+   "name": "Rust",
+   "points": [
+    "Android's team says Rust changes get rolled back less than half as often as C++ changes",
+    "Memory safety bugs fell from 76% of Android vulnerabilities in 2019 to 24% in 2024 as new code moved to memory safe languages",
+    "Faster on reverse-complement and regex-redux, 0.55 s vs 0.76 s and 0.78 s vs 1.14 s",
+    "Admired by 67.4%, against 45.8% for C++"
+   ]
+  },
+  {
+   "name": "C++",
+   "points": [
+    "Bigger pool. 24.3% used it last year, 18.0% used Rust",
+    "Won 5 of the 8 speed tests, the widest by 0.55 s on k-nucleotide",
+    "About 5% less total time across those 8 tests",
+    "An ISO standard, with C++26's technical work done again as of Nov 2026"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "tie",
+   "h2": "Speed is a wash",
+   "html": "<p>C++ took five of the eight tests I compared. Rust took two. spectral-norm was a dead heat at 0.72 seconds each. The biggest C++ lead was k-nucleotide, 2.02 against 2.57, and the biggest Rust lead was regex-redux, 0.78 against 1.14.</p><p>Add them up and it's 12.02 seconds for C++ and 12.64 for Rust. A compiler upgrade or a smarter algorithm could flip any single row. Nobody should choose between these two on speed.</p>"
+  },
+  {
+   "id": "safety",
+   "h2": "The bug numbers are not a wash",
+   "html": "<p>Chromium's security team went through 912 high or critical severity bugs since 2015 and found around 70% were memory unsafety problems. Pointer mistakes in C and C++, in a browser built by some very good C++ engineers.</p><p>Android is the more useful case, because it changed course. Its team started moving new development to memory safe languages around 2019. Google reports memory safety issues were 76% of Android vulnerabilities in 2019 and 24% in 2024. The same post says the rollback rate of Rust changes is less than half that of C++. Fewer rollbacks is a shipping speed number, not only a security one.</p><p>And they didn't rewrite everything. The post says 5-year-old code had between 3.4x and 7.4x lower vulnerability density than new code, so the bet was on what you write next.</p><p>C++ isn't standing still. C++26's technical work was recompleted at the November 2026 meeting and is headed for a second approval ballot. As of today, though, C++23 is still the latest published standard.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>For anything new, Rust. I don't write C++ or Rust for clients, so read this as a buyer's view. When speed comes out even, the language that rules out a whole class of bugs at compile time wins.</p><p>C++ still makes sense when you're extending a big C++ codebase, or when the library you need only exists there. And if you need five hires next month, the 24.3% to 18.0% gap is real. Just go in knowing what the bug data says.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Rust as fast as C++?",
+   "a": "Close enough that it shouldn't decide anything. On the Benchmarks Game tests I compared, C++ won five, Rust won two and one tied. The totals were 12.02 s for C++ and 12.64 s for Rust."
+  },
+  {
+   "q": "Is Rust safer than C++?",
+   "a": "Google's Android data points that way. Memory safety issues fell from 76% of Android vulnerabilities in 2019 to 24% in 2024 as new code moved to memory safe languages, and Rust changes are rolled back less than half as often as C++ changes."
+  },
+  {
+   "q": "Are there more C++ or Rust developers?",
+   "a": "More C++. 24.3% of Stack Overflow's 2026 respondents used C++ last year and 18.0% used Rust. Rust is more admired, 67.4% against 45.8%."
+  },
+  {
+   "q": "What is the latest C++ standard?",
+   "a": "C++23 is the latest published one. C++26's technical work was recompleted at the November 2026 meeting, with a second approval ballot planned before ISO publishes it."
+  },
+  {
+   "q": "Should I rewrite C++ code in Rust?",
+   "a": "Rarely all of it. Android's approach was new code in memory safe languages and leaving old code to age, since its data shows 5-year-old code with 3.4x to 7.4x lower vulnerability density than new code."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Benchmarks Game, Rust vs C++ g++",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/fastest/rust-gpp.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, how programs are measured",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/how-programs-are-measured.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (admired, desired, web frameworks)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Google Security Blog, eliminating memory safety vulnerabilities at the source (Android)",
+   "url": "https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Chromium, memory safety",
+   "url": "https://chromium.org/Home/chromium-security/memory-safety",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "isocpp.org, current status of the standard",
+   "url": "https://isocpp.org/std/status",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Herb Sutter, November 2026 ISO C++ meeting trip report",
+   "url": "https://herbsutter.com/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  }
+ ]
+}
