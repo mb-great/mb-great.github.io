@@ -55,17 +55,25 @@ const ld = (slug: string, title: string, desc: string, crumbs: [string, string][
   }).replace(/</g, "\\u003c");
 
 export function page(slug: string, fill: Record<string, string> = {}, crumbs: [string, string][] = [], extra: object[] = []): Response {
-  let src = read(slug);
+  return pageFrom(read(slug), slug, fill, crumbs, extra);
+}
+
+/** the same as page(), for a page whose text is built in code (the comparisons under /blog) */
+export function pageFrom(src: string, slug: string, fill: Record<string, string> = {}, crumbs: [string, string][] = [], extra: object[] = []): Response {
   // marks in the text first, so that a title can hold a number from the list as well
   for (const k of Object.keys(fill)) src = src.split(`{{${k}}}`).join(fill[k]);
   const head = (k: string) => new RegExp(`<!-- ${k}: (.*?) -->`).exec(src)?.[1] ?? "";
   const css = take(src, "style");
   const js = take(src, "script");
-  const body = src.replace(/<!-- (title|desc|name|pic): .*? -->\n/g, "").replace(css.all, "").replace(js.all, "").trim();
+  const body = src.replace(/<!-- (title|desc|name|pic|canonical|refresh|type): .*? -->\n/g, "").replace(css.all, "").replace(js.all, "").trim();
   const title = head("title");
   const desc = head("desc");
   if (!title || !desc) throw new Error(`site/${slug}.html: title or description is missing`);
-  const all: Record<string, string> = { body, title, desc, slug, css: css.inner, script: js.all, pic: head("pic") || slug, ld: ld(slug, title, desc, [...crumbs, [head("name"), slug]], extra) };
+  // a page that repeats another (Rust vs Blood and Blood vs Rust) names the real one, so search engines count one page
+  const canon = head("canonical") || slug;
+  const to = head("refresh");
+  const headx = to ? `<meta http-equiv="refresh" content="0; url=/${esc(to)}">` : "";
+  const all: Record<string, string> = { body, title, desc, slug, canon, headx, type: head("type") || "website", css: css.inner, script: js.all, pic: head("pic") || slug, ld: ld(canon, title, desc, [...crumbs, [head("name"), canon]], extra) };
   let html = Object.keys(all).reduce((h, k) => h.split(`{{${k}}}`).join(all[k]), read("shell"));
   // on /contact a Contact link in the header points to itself, so that spot links to the services instead
   if (slug === "contact") html = html.replace('<a href="/contact">Contact</a></nav>', '<a href="/hire">Services</a></nav>');

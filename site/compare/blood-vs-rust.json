@@ -1,0 +1,190 @@
+{
+ "slug": "blood-vs-rust",
+ "aliases": [
+  "rust-vs-blood"
+ ],
+ "group": "Languages",
+ "title": "Blood vs Rust compared with real numbers",
+ "desc": "Blood vs Rust side by side: search speed, build times, Wasm size and maturity, each number sourced. Where Blood wins, where Rust wins, and which to use.",
+ "h1": "Blood vs Rust, where each one wins",
+ "lead": "Blood came out in December 2026 and the line everyone repeats is that it beats Rust. Some numbers say yes. Some say the opposite. Here are all of them in one place, with where each came from.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Blood",
+   "tag": "Early pre-alpha, by Anomaly",
+   "stat": "0.0.22",
+   "label": "version in the Dec 24 test"
+  },
+  {
+   "name": "Rust",
+   "tag": "Stable, new release every 6 weeks",
+   "stat": "1.101.0",
+   "label": "latest, Dec 24 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Blood",
+   "Rust"
+  ],
+  "rows": [
+   [
+    "Status",
+    "Early pre-alpha, no backward compatibility before 1.0",
+    "Stable"
+   ],
+   [
+    "Memory",
+    "Ownership, no garbage collector, no lifetime annotations",
+    "Ownership and borrowing, no garbage collector, lifetimes written where needed"
+   ],
+   [
+    "Side effects in types",
+    "Yes: needs and provide",
+    "No"
+   ],
+   [
+    "Search, 50 MB log",
+    "53 ms (bgrep)",
+    "28 ms (ripgrep)"
+   ],
+   [
+    "Search, 472 MB log",
+    "106 ms (bgrep)",
+    "209 ms (ripgrep)"
+   ],
+   [
+    "Search, 2,212 source files",
+    "65 ms (bgrep)",
+    "44 ms (ripgrep)"
+   ],
+   [
+    "Startup",
+    "37 ms (bgrep)",
+    "1 ms (ripgrep)"
+   ],
+   [
+    "Wasm module after gzip",
+    "70,195 bytes",
+    "95,585 bytes"
+   ],
+   [
+    "Clean build, Ratatui port",
+    "3.03 s",
+    "9.79 s"
+   ],
+   [
+    "Rebuild, same port",
+    "380 ms",
+    "328 ms"
+   ],
+   [
+    "Outside pull requests",
+    "Not accepted",
+    "Accepted"
+   ],
+   [
+    "License",
+    "MIT",
+    "MIT or Apache 2.0"
+   ]
+  ],
+  "note": "Search and startup rows: bgrep (written in Blood) vs ripgrep (written in Rust), medians of 7 to 11 runs on an 8 core AMD EPYC Linux VM, Blood 0.0.22 and ripgrep 15.1.0, tested Dec 24 2026 by Bitdoze. Wasm row is Anomaly's own number. Build rows come from Orhun Parmaksiz's Ratatui port, as reported by Bitdoze."
+ },
+ "wins": [
+  {
+   "name": "Blood",
+   "points": [
+    "Big files: about 2x faster than ripgrep on a 472 MB log in the independent test",
+    "Wasm output 25 to 27% smaller than the Rust build, by Anomaly's numbers",
+    "Clean build of one ported app took 3.03 s against 9.79 s",
+    "No lifetime annotations to write",
+    "Effects in the type system, so swapping in a fake for a test is one line"
+   ]
+  },
+  {
+   "name": "Rust",
+   "points": [
+    "Startup in 1 ms, where bgrep took 37 ms",
+    "Faster on small and medium searches in the same test, 1.5x to 1.9x",
+    "Rebuilds after a small change were a little faster in the Ratatui port",
+    "Eleven years of stable releases since 1.0",
+    "Libraries, jobs and production use that Blood won't have for years"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "claims",
+   "h2": "Anomaly's numbers vs an independent test",
+   "html": "<p>Anomaly's site says Blood searched a 50 MB log in 36.3 ms against ripgrep's 86.2 ms. That's the 2.37x everyone quotes. When Bitdoze ran the same kind of search on a Linux VM, it flipped: ripgrep 28 ms, bgrep 53 ms.</p><p>bgrep only won on the big file, 472 MB, where it took 106 ms to ripgrep's 209. Different machines, different ripgrep versions (14 in Anomaly's chart, 15.1.0 in the test). So nobody lied. But \"faster than Rust\" holds for some jobs and not others, and startup cost is where Blood loses the most.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>For anything a client pays for this year, Rust. Blood's own README calls it early pre-alpha, says the ownership checker has known gaps, and warns that its crypto and TLS code isn't audited. That's a lot of red flags for a backend.</p><p>Blood is worth a weekend though. A one-line change in its own 3.6 million line codebase checks in about 0.2 seconds, per the README. If that holds up, it's the feature people will switch for.</p>"
+  },
+  {
+   "id": "try",
+   "h2": "Trying Blood in five minutes",
+   "html": "<p>From the README, on macOS 15 or newer on Apple silicon, or Linux on x86-64 or arm64. Windows is experimental.</p><pre><code>curl -fsSL https://blood-lang.org/install.sh | sh\nexport PATH=\"$HOME/.blood/bin:$PATH\"\nblood new hello &amp;&amp; cd hello\nblood test\nblood run</code></pre>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Blood faster than Rust?",
+   "a": "Sometimes. In an independent test bgrep, written in Blood, beat ripgrep on a 472 MB log but lost on a 50 MB log, on 2,212 source files and on startup."
+  },
+  {
+   "q": "Is Blood ready for production?",
+   "a": "No. Anomaly calls it early pre-alpha, promises no backward compatibility before 1.0 and says its crypto and TLS code is unaudited."
+  },
+  {
+   "q": "Does Blood have lifetimes like Rust?",
+   "a": "Not ones you write. The compiler still checks that a borrowed view can't outlive the value it came from."
+  },
+  {
+   "q": "Is Blood open source?",
+   "a": "Yes, it's MIT licensed on GitHub. The repo doesn't accept pull requests from outside the team."
+  },
+  {
+   "q": "Does Blood run on Windows?",
+   "a": "Windows 10 and 11 support is experimental. macOS 15 or newer on Apple silicon and Linux on x86-64 or arm64 are the supported platforms."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Blood, official site",
+   "url": "https://blood-lang.org",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "anomalyco/blood on GitHub, README",
+   "url": "https://github.com/anomalyco/blood",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Bitdoze, Blood programming language test (Dec 24 2026)",
+   "url": "https://www.bitdoze.com/blood-programming-language/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Rust blog, releases",
+   "url": "https://blog.rust-lang.org/releases",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  },
+  {
+   "text": "Free developer tools",
+   "href": "/tools"
+  }
+ ]
+}

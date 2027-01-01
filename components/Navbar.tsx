@@ -13,6 +13,7 @@ export default function Navbar() {
           <a href="#proof" className={`${link} max-sm:hidden`}>Work</a>
           <a href="#career" className={`${link} max-sm:hidden`}>Career</a>
           <a href="/tools" className={link}>Tools</a>
+          <a href="/blog" className={`${link} max-sm:hidden`}>Blog</a>
           <a
             href="/contact"
             aria-label="Contact. Open for work"
