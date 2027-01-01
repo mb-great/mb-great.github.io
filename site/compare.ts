@@ -47,7 +47,7 @@ export const CSS = `
 .wins{display:grid;gap:12px;margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .wins div{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:14px 16px}
 .wins h3{font-size:18px}.wins ul{margin:8px 0 0 20px}.wins li{padding:3px 0}
-.prose p{max-width:66ch}.prose ul{margin:12px 0 0 22px}.prose li{padding:3px 0;max-width:64ch}
+.prose p{max-width:66ch}.prose pre{overflow-x:auto;margin-top:14px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;font:14px/1.5 var(--mono)}.prose ul{margin:12px 0 0 22px}.prose li{padding:3px 0;max-width:64ch}
 .faq dt{font-weight:600;margin-top:16px}.faq dt:first-child{margin-top:0}.faq dd{max-width:66ch}
 ol.src{margin:0 0 0 22px}ol.src li{padding:3px 0}ol.src span{color:var(--muted);font-size:15px}
 .me{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-width:66ch}
@@ -73,7 +73,7 @@ export function body(c: Compare): string {
     `<section class="wrap" id="wins"><h2>Where each wins</h2><div class="wins">${wins}</div></section>`,
     ...c.sections.map((s) => `<section class="wrap prose" id="${s.id}"><h2>${esc(s.h2)}</h2>${s.html}</section>`),
     `<section class="wrap" id="faq"><h2>Questions</h2><dl class="faq">${c.faq.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("")}</dl></section>`,
-    `<section class="wrap" id="sources"><h2>Sources</h2><ol class="src">${c.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a> <span>read ${day(s.read)}</span></li>`).join("")}</ol></section>`,
+    `<section class="wrap" id="sources"><h2>Sources</h2><ol class="src">${c.sources.map((s) => `<li><p><a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a> <span>read ${day(s.read)}</span></p></li>`).join("")}</ol></section>`,
     `<section class="wrap"><h2>Who wrote this</h2><div class="me"><p>I'm Moksh, a full stack developer in Delhi. I build backends in Node.js and TypeScript and fix apps for clients in India and abroad.</p>${(c.services || []).length ? `<ul class="more">${c.services!.map((s) => `<li><a href="${esc(s.href)}">${esc(s.text)}</a></li>`).join("")}</ul>` : ""}<a class="cta" href="/contact">Tell me what you're building</a></div></section>`,
     others.length ? `<section class="wrap"><h2>More comparisons</h2><ul class="more">${others.map((o) => `<li><a href="/blog/${o.slug}">${esc(o.h1)}</a></li>`).join("")}</ul></section>` : "",
   ].join("\n");
