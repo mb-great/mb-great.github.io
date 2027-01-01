@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{desc}}">
-<link rel="canonical" href="https://www.mokshbudhiraja.com/{{slug}}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.mokshbudhiraja.com/{{slug}}">
+<link rel="canonical" href="https://www.mokshbudhiraja.com/{{canon}}">
+<meta property="og:type" content="{{type}}">
+<meta property="og:url" content="https://www.mokshbudhiraja.com/{{canon}}">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{desc}}">
 <meta property="og:site_name" content="Moksh Budhiraja">
@@ -17,6 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="index,follow,max-image-preview:large">
+{{headx}}
 <script type="application/ld+json">{{ld}}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -54,10 +55,11 @@ footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 24px;margin:10px 0 0
 footer li a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
 footer li a:hover{color:var(--accent)}
 @media(max-width:480px){.wrap{padding-left:18px;padding-right:18px}section.wrap::before{left:18px;right:18px}.top a{padding:0 8px;font-size:11px;letter-spacing:.06em}.top .home{margin-left:-8px}.top nav{margin-right:-8px}.open{padding-top:34px;padding-bottom:22px}}
+@media(max-width:380px){.top nav a[href="/"]{display:none}}
 {{css}}</style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="home" href="/">MB</a><nav aria-label="Site"><a href="/tools">All tools</a><a href="/">Portfolio</a><a href="/contact">Contact</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="home" href="/">MB</a><nav aria-label="Site"><a href="/tools">All tools</a><a href="/blog">Blog</a><a href="/">Portfolio</a><a href="/contact">Contact</a></nav></div></header>
 <main>
 {{body}}
 </main>

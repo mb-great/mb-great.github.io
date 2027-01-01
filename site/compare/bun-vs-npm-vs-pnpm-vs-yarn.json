@@ -1,0 +1,182 @@
+{
+ "slug": "bun-vs-npm-vs-pnpm-vs-yarn",
+ "group": "Package managers",
+ "title": "Bun vs npm vs pnpm vs Yarn install speed in 2027",
+ "desc": "Bun vs npm vs pnpm vs Yarn install times and memory, from Bun's and pnpm's own benchmarks, side by side. Where each wins and which one to use in CI.",
+ "h1": "Bun vs npm vs pnpm vs Yarn, install times compared",
+ "lead": "Every package manager has a benchmark page and every one of them wins its own benchmark. So I put Bun's numbers next to pnpm's. The one thing both agree on: npm comes last.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Bun",
+   "tag": "v1.5.0",
+   "stat": "104 ms",
+   "label": "CI, warm cache"
+  },
+  {
+   "name": "pnpm",
+   "tag": "v12.25.1",
+   "stat": "126 ms",
+   "label": "CI, warm cache"
+  },
+  {
+   "name": "Yarn",
+   "tag": "v1.22.22",
+   "stat": "2.21 s",
+   "label": "CI, warm cache"
+  },
+  {
+   "name": "npm",
+   "tag": "v12.2.1",
+   "stat": "6.02 s",
+   "label": "CI, warm cache"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Bun",
+   "pnpm",
+   "Yarn",
+   "npm"
+  ],
+  "rows": [
+   [
+    "First install ever",
+    "845 ms",
+    "1.34 s",
+    "18.18 s",
+    "7.43 s"
+   ],
+   [
+    "Fresh checkout, warm cache",
+    "109 ms",
+    "253 ms",
+    "2.24 s",
+    "6.63 s"
+   ],
+   [
+    "CI, no cache, lockfile",
+    "855 ms",
+    "1.34 s",
+    "17.20 s",
+    "6.80 s"
+   ],
+   [
+    "CI, warm cache",
+    "104 ms",
+    "126 ms",
+    "2.21 s",
+    "6.02 s"
+   ],
+   [
+    "node_modules there, cache cleared",
+    "6 ms",
+    "13 ms",
+    "238 ms",
+    "351 ms"
+   ],
+   [
+    "Nothing to do",
+    "6 ms",
+    "14 ms",
+    "231 ms",
+    "348 ms"
+   ],
+   [
+    "Peak memory, CI warm cache",
+    "13 MB",
+    "182 MB",
+    "211 MB",
+    "760 MB"
+   ]
+  ],
+  "note": "Bun's benchmark: a T3 Next.js app with 25 direct dependencies, medians of 5 runs on a 16 vCPU AMD EPYC Linux machine. The Yarn tested is 1.22.22 (Yarn classic), not Yarn 4."
+ },
+ "wins": [
+  {
+   "name": "Bun",
+   "points": [
+    "Fastest in every row of its own test",
+    "13 MB peak memory on a warm CI install, pnpm used 182 MB",
+    "Reads package-lock, yarn.lock and pnpm lockfiles, so switching is one command",
+    "Works in Node.js projects, not only Bun ones"
+   ]
+  },
+  {
+   "name": "pnpm",
+   "points": [
+    "Within 22 ms of Bun on a warm CI install in Bun's own test",
+    "About 10x faster than npm on a clean install in pnpm's test, 4.45 s vs 43.6 s",
+    "Can install and switch Node.js versions too, 1.14 s for Node 24 on a clean machine"
+   ]
+  },
+  {
+   "name": "Yarn",
+   "points": [
+    "Beats npm on every warm run in Bun's test",
+    "Note the tested version is classic 1.22, not modern Yarn"
+   ]
+  },
+  {
+   "name": "npm",
+   "points": [
+    "Already there with Node.js, nothing to install",
+    "The safe default when a tool only documents npm"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "pnpm-test",
+   "h2": "pnpm's own test, npm vs pnpm",
+   "html": "<p>pnpm's page compares only npm and pnpm configs. Same story from another angle.</p><div class=\"tbl\"><table><thead><tr><th scope=\"col\"></th><th scope=\"col\">npm 12.2.3</th><th scope=\"col\">pnpm 12.31.0</th></tr></thead><tbody><tr><th scope=\"row\">Clean, nothing cached</th><td>43.6 s</td><td>4.45 s</td></tr><tr><th scope=\"row\">CI first install, lockfile</th><td>10.2 s</td><td>3.32 s</td></tr><tr><th scope=\"row\">Cache, no lockfile</th><td>7.37 s</td><td>980 ms</td></tr><tr><th scope=\"row\">Cache and lockfile</th><td>4.58 s</td><td>722 ms</td></tr><tr><th scope=\"row\">Everything warm</th><td>612 ms</td><td>16 ms</td></tr><tr><th scope=\"row\">One dependency bumped</th><td>2.88 s</td><td>843 ms</td></tr></tbody></table></div><p class=\"note\">pnpm's alotta-files project, fastest of 3 runs, 50 ms latency and 200 Mbps emulated link. Bun and Yarn aren't in this test.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I pick",
+   "html": "<p>pnpm for Node.js projects. This site builds with pnpm in GitHub Actions and a warm install is basically free. Bun's numbers are better on paper, and if you already run Bun, use its installer. For a team on npm today, the jump to either one pays off on the first CI run.</p><p>One caution. Both tests are run by the people who make the tool. Treat them as a ranking, not a promise for your repo.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Bun faster than pnpm?",
+   "a": "In Bun's own benchmark, yes, in every scenario. The gap is small on warm installs (104 ms vs 126 ms) and bigger on a first install (845 ms vs 1.34 s)."
+  },
+  {
+   "q": "Is pnpm faster than npm?",
+   "a": "Yes, in both benchmarks. pnpm's test shows 4.45 s against 43.6 s for a clean install of a project with many small packages."
+  },
+  {
+   "q": "Can I use bun install in a Node.js project?",
+   "a": "Yes. Bun's page says it works in any project with a package.json, whether the app runs on Node.js or Bun."
+  },
+  {
+   "q": "Which Yarn version was tested?",
+   "a": "Bun's benchmark used Yarn 1.22.22, the classic line. Modern Yarn wasn't in either test."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Bun, package manager benchmark",
+   "url": "https://bun.com/package-manager",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "pnpm, benchmarks",
+   "url": "https://pnpm.io/benchmarks",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "AWS deployment and CI for Node.js",
+   "href": "/hire/aws-deployment"
+  },
+  {
+   "text": "Bug fixes in Node.js and Next.js",
+   "href": "/hire/bug-fixing"
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "slug": "blood-vs-nodejs",
+ "aliases": [
+  "nodejs-vs-blood"
+ ],
+ "group": "Languages",
+ "title": "Blood vs Node.js for backend work, compared",
+ "desc": "Blood vs Node.js: release status, support windows, output size and who uses them, with sources. Where Blood wins, where Node.js wins, and what to ship today.",
+ "h1": "Blood vs Node.js, where each one wins",
+ "lead": "Since Blood dropped, I keep getting asked if it's coming for Node. Not this year. Here's what the release pages and the one independent test actually show, so you can judge for yourself.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Blood",
+   "tag": "Compiled language, early pre-alpha",
+   "stat": "0.0.22",
+   "label": "version in the Dec 24 test"
+  },
+  {
+   "name": "Node.js",
+   "tag": "JavaScript runtime, LTS",
+   "stat": "v26.15.1",
+   "label": "latest LTS, Dec 17 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Blood",
+   "Node.js"
+  ],
+  "rows": [
+   [
+    "What it is",
+    "A compiled language, native code and WebAssembly",
+    "A runtime for JavaScript"
+   ],
+   [
+    "Status",
+    "Early pre-alpha",
+    "v22, v24 and v26 are LTS, v27 is in Alpha"
+   ],
+   [
+    "Support promise",
+    "None before 1.0",
+    "LTS lines get about 30 months of critical fixes"
+   ],
+   [
+    "Release rhythm",
+    "Frequent 0.0.x releases",
+    "One major a year from v27: 6 months Alpha, 6 months Current, then LTS"
+   ],
+   [
+    "Memory",
+    "No garbage collector",
+    "Garbage collected"
+   ],
+   [
+    "Ships as",
+    "One native binary, a hello program is 102,272 bytes",
+    "Your code plus the Node.js runtime"
+   ],
+   [
+    "Hello program as Wasm",
+    "4,777 bytes",
+    "Not a compile target"
+   ],
+   [
+    "Share of developers",
+    "Too new for surveys",
+    "JavaScript: 62% of respondents, Stack Overflow 2026"
+   ],
+   [
+    "Windows",
+    "Experimental",
+    "Supported"
+   ]
+  ],
+  "note": "No side by side speed test of Blood and Node.js had been published as of Jan 1 2027, so this table has no speed rows. Sizes come from Bitdoze's test on Blood 0.0.22."
+ },
+ "wins": [
+  {
+   "name": "Blood",
+   "points": [
+    "A whole program ships as one small binary",
+    "No garbage collector",
+    "The compiler tracks side effects, so tests can swap real services for fakes",
+    "Tiny Wasm output for browser work"
+   ]
+  },
+  {
+   "name": "Node.js",
+   "points": [
+    "Three LTS lines today and about 30 months of fixes on each",
+    "62% of developers in the 2026 Stack Overflow survey write JavaScript, so hiring is easy",
+    "npm, pnpm, Yarn and Bun all install its packages",
+    "Runs on Windows without caveats",
+    "Years of production use behind it"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "for-node-devs",
+   "h2": "What a Node.js developer gets from Blood",
+   "html": "<p>Mostly compile-time checks you don't get in JavaScript, even with TypeScript: refinement types like a month that must be 1 to 12, and errors declared in the function signature. If you've ever shipped a Node service that crashed on a value TypeScript said was fine, you'll see the appeal.</p><p>What you give up is everything around the language. Blood's site mentions no package manager, and outside pull requests aren't accepted.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Node.js with TypeScript for every client backend I'd ship in 2027. I'd pick v26, the latest LTS. Blood goes on my list for a small CLI or a Wasm widget, where a crash costs nothing.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can Blood replace Node.js?",
+   "a": "Not yet. Blood is early pre-alpha with no compatibility promise before 1.0, while Node.js LTS lines get about 30 months of fixes."
+  },
+  {
+   "q": "Is Blood faster than Node.js?",
+   "a": "Nobody had published a side by side test as of Jan 1 2027. Blood compiles to native code, so expect it to win on raw compute, but that's a guess, not a measurement."
+  },
+  {
+   "q": "Which Node.js version should I use in 2027?",
+   "a": "v26 is the latest LTS. The Node.js release page says production apps should only use LTS releases."
+  },
+  {
+   "q": "Does Blood have a package manager like npm?",
+   "a": "Its official site doesn't mention one. It has a built-in test runner and project commands."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Node.js releases",
+   "url": "https://nodejs.org/en/about/releases/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Blood, official site",
+   "url": "https://blood-lang.org",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "anomalyco/blood on GitHub, README",
+   "url": "https://github.com/anomalyco/blood",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Bitdoze, Blood programming language test (Dec 24 2026)",
+   "url": "https://www.bitdoze.com/blood-programming-language/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow, 2026 developer survey results",
+   "url": "https://stackoverflow.blog/2026/12/29/the-results-of-the-2026-developer-survey-are-here/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Node.js backends and bug fixes",
+   "href": "/hire/bug-fixing"
+  },
+  {
+   "text": "AWS deployment for Node.js",
+   "href": "/hire/aws-deployment"
+  }
+ ]
+}
