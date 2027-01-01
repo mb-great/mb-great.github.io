@@ -1,0 +1,204 @@
+{
+ "slug": "php-vs-python",
+ "aliases": [
+  "python-vs-php"
+ ],
+ "group": "Languages",
+ "title": "PHP vs Python for web backends, speed and hiring numbers",
+ "desc": "PHP vs Python with sourced numbers: Benchmarks Game times, share of websites, who wants to use each next year and how long each release gets patched.",
+ "h1": "PHP vs Python, where each one wins",
+ "lead": "People assume Python is the modern pick and PHP is the slow old one. On raw speed that's backwards. On who wants to work in it next year, it isn't. Both matter when you're hiring.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "PHP",
+   "tag": "Server language, new branch every November",
+   "stat": "8.6",
+   "label": "newest branch, Nov 19 2026"
+  },
+  {
+   "name": "Python",
+   "tag": "Language, new version every October",
+   "stat": "3.15",
+   "label": "newest branch, Oct 9 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "PHP",
+   "Python"
+  ],
+  "rows": [
+   [
+    "Language used last year, SO 2026",
+    "17.7%",
+    "58.0%"
+   ],
+   [
+    "Want to use it next year, SO 2026",
+    "7.6%",
+    "33.4%"
+   ],
+   [
+    "Admired, SO 2026",
+    "35.7%",
+    "50.6%"
+   ],
+   [
+    "Backend framework used, SO 2026",
+    "WordPress 13.3%, Laravel 7.6%",
+    "FastAPI 18.5%, Flask 12.5%, Django 11.3%"
+   ],
+   [
+    "Websites using it, W3Techs Jan 2027",
+    "67.2%",
+    "1.3%"
+   ],
+   [
+    "Support per release",
+    "4 years",
+    "5 years"
+   ],
+   [
+    "fannkuch-redux, seconds",
+    "130.83",
+    "311.18"
+   ],
+   [
+    "n-body, seconds",
+    "204.10",
+    "372.41"
+   ],
+   [
+    "spectral-norm, seconds",
+    "18.29",
+    "90.37"
+   ],
+   [
+    "mandelbrot, seconds",
+    "68.29",
+    "182.94"
+   ],
+   [
+    "k-nucleotide, seconds",
+    "25.77",
+    "46.55"
+   ],
+   [
+    "reverse-complement, seconds",
+    "8.29",
+    "4.18"
+   ]
+  ],
+  "note": "Benchmark rows are the fastest program per language on the Computer Language Benchmarks Game's Python 3 vs PHP page, elapsed seconds, lower is better. PHP 8.4.1 with OPcache against CPython 3.13.0, on a quad-core 3.0GHz Intel i5-3330 with 15.8 GiB RAM, Ubuntu 24.04. Python's reverse-complement winner used about 2.4 GB of memory. SO 2026: languages n=14,099, web frameworks n=10,281. W3Techs counts sites whose server-side language it can detect. Support rules from php.net and the Python devguide, read Jan 1 2027."
+ },
+ "wins": [
+  {
+   "name": "PHP",
+   "points": [
+    "Beat CPython on 7 of the 10 Benchmarks Game programs",
+    "spectral-norm in 18.29 seconds. Python took 90.37",
+    "Runs 67.2% of the websites W3Techs can detect, Python 1.3%",
+    "WordPress and Laravel cover most content sites and shops"
+   ]
+  },
+  {
+   "name": "Python",
+   "points": [
+    "58.0% used it last year, more than three times PHP's 17.7%",
+    "33.4% want to use it next year. PHP gets 7.6%",
+    "Five years of patches per release, one more than PHP",
+    "FastAPI is admired by 51.3%",
+    "Scripts, scraping and anything near data"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "speed",
+   "h2": "PHP is the faster one, on this test at least",
+   "html": "<p>I didn't expect this the first time I looked. In the Computer Language Benchmarks Game, PHP 8.4 beat CPython 3.13 on seven of the ten programs. spectral-norm finished in 18.29 seconds for PHP and 90.37 for Python. mandelbrot, 68.29 against 182.94.</p><p>Python took three. reverse-complement in 4.18 seconds to PHP's 8.29, though that Python program ate about 2.4 GB of memory doing it. fasta, 27.95 to 31.10. And regex-redux, where the winning Python program is flagged for possibly using hand-written vector instructions or naked FFI.</p><p>Thing is, the Python that matters for speed usually isn't pure Python. NumPy and friends push the heavy loops into C. So this tells you about the two interpreters. It says very little about a data pipeline.</p>"
+  },
+  {
+   "id": "hiring",
+   "h2": "The hiring pull goes the other way",
+   "html": "<p>58.0% of Stack Overflow's 2026 respondents used Python last year. 17.7% used PHP. Ask who wants to use each next year and the gap widens, 33.4% for Python and 7.6% for PHP.</p><p>That second number is the one I'd watch. It's a rough read on who applies when you post a job.</p><p>Now look at where code actually runs. W3Techs finds PHP behind 67.2% of the websites it can identify and Python behind 1.3%. A huge installed base of PHP needs upkeep, and a much smaller crowd is excited to do it. If you own a PHP site, that's your real risk. Speed isn't.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>For a content site or a shop, PHP is fine. WordPress or Laravel on a supported branch and you're done. PHP 8.6 is patched until Dec 31 2030.</p><p>For anything with scripts, scraping or data in it, Python. It's what I open when a job needs to pull pages, clean them up and load them somewhere. It also gets five years of patches per release against PHP's four.</p><p>A fresh web backend with a product behind it? I'd pick neither, I'd go Node.js with TypeScript. But between these two, for a new team, Python. Easier to hire for.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is PHP faster than Python?",
+   "a": "In the Benchmarks Game, PHP 8.4.1 beat CPython 3.13.0 on 7 of 10 programs. spectral-norm took 18.29 seconds in PHP and 90.37 in Python. Python won reverse-complement, fasta and regex-redux."
+  },
+  {
+   "q": "Is Python replacing PHP for websites?",
+   "a": "Not by count. W3Techs puts PHP at 67.2% of the websites it can identify and Python at 1.3%, as of Jan 1 2027."
+  },
+  {
+   "q": "Which is easier to hire for, PHP or Python?",
+   "a": "Python. 58.0% of Stack Overflow's 2026 respondents used it last year against 17.7% for PHP, and 33.4% want to use it next year against 7.6%."
+  },
+  {
+   "q": "How long are PHP and Python versions supported?",
+   "a": "PHP gets four years per branch, two active and two security only. Python gets five, two years of bug fixes and then security fixes until year five."
+  },
+  {
+   "q": "Should I use Django or Laravel?",
+   "a": "They're close in Stack Overflow's 2026 survey. Django was used by 11.3% and Laravel by 7.6%, admired by 43.8% and 45.2%. Pick the language your team already knows."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Benchmarks Game, Python 3 vs PHP",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/fastest/python3-php.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, how programs are measured",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/how-programs-are-measured.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (frameworks, admired and desired)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "W3Techs, usage of server-side programming languages",
+   "url": "https://w3techs.com/technologies/overview/programming_language",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PHP, supported versions",
+   "url": "https://www.php.net/supported-versions.php",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Python Developer's Guide, status of Python versions",
+   "url": "https://devguide.python.org/versions/",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Web scraping in Python",
+   "href": "/hire/web-scraping"
+  },
+  {
+   "text": "PHP and WordPress bug fixes",
+   "href": "/hire/bug-fixing"
+  }
+ ]
+}

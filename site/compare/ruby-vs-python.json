@@ -1,0 +1,214 @@
+{
+ "slug": "ruby-vs-python",
+ "aliases": [
+  "python-vs-ruby"
+ ],
+ "group": "Languages",
+ "title": "Ruby vs Python for startups, speed and hiring in numbers",
+ "desc": "Ruby vs Python for a startup backend: hiring pool, Rails vs Django support windows, and Ruby with YJIT against CPython in the Benchmarks Game. All sourced.",
+ "h1": "Ruby vs Python, where each one wins",
+ "lead": "Rails built a lot of startups. Is Ruby still a safe pick in 2027, or did Python eat its lunch? Depends whether you're counting seconds or people.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Ruby",
+   "tag": "Language, new version every Dec 25",
+   "stat": "4.1",
+   "label": "released Dec 25 2026"
+  },
+  {
+   "name": "Python",
+   "tag": "Language, new version every October",
+   "stat": "3.15",
+   "label": "newest branch, Oct 9 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Ruby",
+   "Python"
+  ],
+  "rows": [
+   [
+    "Language used last year, SO 2026",
+    "5.8%",
+    "58.0%"
+   ],
+   [
+    "Want to use it next year, SO 2026",
+    "4.1%",
+    "33.4%"
+   ],
+   [
+    "Admired, SO 2026",
+    "42.4%",
+    "50.6%"
+   ],
+   [
+    "Main framework, used and admired, SO 2026",
+    "Rails 5.7%, 50.1%",
+    "FastAPI 18.5%, 51.3%. Django 11.3%, 43.8%"
+   ],
+   [
+    "Websites using it, W3Techs Jan 2027",
+    "7.6%",
+    "1.3%"
+   ],
+   [
+    "Language support per release",
+    "3.3: Dec 25 2023 to Mar 31 2027, expected",
+    "5 years, e.g. 3.11: Oct 24 2022 to Oct 2027"
+   ],
+   [
+    "Framework security fixes",
+    "Rails: 2 years per minor, 8.1 until Oct 10 2027",
+    "Django 5.2 LTS until Apr 2028"
+   ],
+   [
+    "fannkuch-redux, seconds",
+    "154.32",
+    "311.18"
+   ],
+   [
+    "n-body, seconds",
+    "166.67",
+    "372.41"
+   ],
+   [
+    "binary-trees, seconds",
+    "18.86",
+    "33.37"
+   ],
+   [
+    "k-nucleotide, seconds",
+    "87.55",
+    "46.55"
+   ],
+   [
+    "reverse-complement, seconds",
+    "6.01",
+    "4.18"
+   ]
+  ],
+  "note": "Benchmark rows are the fastest program per language on the Computer Language Benchmarks Game's Ruby vs Python 3 page, elapsed seconds, lower is better. Ruby is a 3.4.0 dev build with YJIT on, Python is CPython 3.13.0, on a quad-core 3.0GHz Intel i5-3330 with 15.8 GiB RAM, Ubuntu 24.04. binary-trees is marked contentious there. ruby-lang.org calls its branch list preliminary. Rails and Django dates from their own maintenance and download pages, Python from the devguide, read Jan 1 2027. SO 2026: languages n=14,099, web frameworks n=10,281. W3Techs counts sites whose server-side language it can detect."
+ },
+ "wins": [
+  {
+   "name": "Ruby",
+   "points": [
+    "With YJIT, n-body in 166.67 seconds, less than half of Python's 372.41",
+    "Won 5 of the 10 Benchmarks Game programs",
+    "Rails is admired by 50.1%, above Django at 43.8%",
+    "On 7.6% of the websites W3Techs can detect. Python is at 1.3%"
+   ]
+  },
+  {
+   "name": "Python",
+   "points": [
+    "Ten times the users, 58.0% to 5.8%",
+    "33.4% want to use it next year. Ruby gets 4.1%",
+    "Five years of patches per release",
+    "k-nucleotide in 46.55 seconds to Ruby's 87.55",
+    "FastAPI is admired by 51.3%, the top score on this page"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "hiring",
+   "h2": "The people gap is ten to one",
+   "html": "<p>5.8% of Stack Overflow's 2026 respondents used Ruby last year. 58.0% used Python. Exactly ten to one. Ask who wants to use it next year and it's 4.1% against 33.4%.</p><p>The people who do use Rails really like it though. 50.1% want to keep using it, above Django's 43.8% and just under FastAPI's 51.3%. And Ruby still turns up on 7.6% of the websites W3Techs can detect, against 1.3% for Python. That's a lot of live Rails apps.</p><p>So for a founder the trade looks like this. A small, happy pool, with plenty of existing apps competing for it. I'd expect your third Rails hire to take a while longer than your third Python one.</p>"
+  },
+  {
+   "id": "speed",
+   "h2": "Ruby with YJIT isn't the slow one anymore",
+   "html": "<p>The old joke was that Ruby is slow. In the Benchmarks Game, Ruby with YJIT and CPython 3.13 split the ten programs five each. Ruby ran n-body in 166.67 seconds to Python's 372.41, and fannkuch-redux in 154.32 to 311.18.</p><p>Python took the text and library heavy ones. k-nucleotide in 46.55 seconds to 87.55, reverse-complement in 4.18 to 6.01, and pidigits by a mile, 1.35 to 17.94. pidigits and regex-redux depend on which libraries each program calls, and the site flags both as contentious.</p><p>Call it a draw. I wouldn't pick either one for raw speed anyway.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>Between these two, for a new startup backend, Python with FastAPI. Ten times the hiring pool, five years of patches per release and the libraries for whatever data work turns up later.</p><p>Already running a healthy Rails app? Don't move. Keep Rails on a supported minor, since each one only gets security fixes for two years. Rails 8.0 stops getting them Jan 31 2027, so check which one you're on this month.</p><p>For a brand new product my own pick is neither, to be honest. I'd build it in Node.js with TypeScript. That's a different page.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Ruby faster than Python?",
+   "a": "In the Benchmarks Game, a Ruby 3.4 dev build with YJIT and CPython 3.13.0 each won five of ten programs. Ruby ran n-body in 166.67 seconds against Python's 372.41. Python won k-nucleotide, 46.55 to 87.55."
+  },
+  {
+   "q": "Is Ruby on Rails still used in 2027?",
+   "a": "Yes. 5.7% of Stack Overflow's 2026 web framework respondents used Rails and 50.1% of them want to keep using it. W3Techs finds Ruby on 7.6% of the websites it can detect."
+  },
+  {
+   "q": "How long is a Rails version supported?",
+   "a": "Each minor gets bug fixes for one year and security fixes for two. Rails 8.0 gets security fixes until Jan 31 2027 and 8.1 until Oct 10 2027."
+  },
+  {
+   "q": "Is it harder to hire Ruby developers than Python developers?",
+   "a": "The pool is much smaller. 5.8% of Stack Overflow's 2026 respondents used Ruby last year against 58.0% for Python."
+  },
+  {
+   "q": "How often does Ruby release a new version?",
+   "a": "Once a year on Dec 25. Ruby 4.1 came out Dec 25 2026."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (frameworks, admired and desired)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "W3Techs, usage of server-side programming languages",
+   "url": "https://w3techs.com/technologies/overview/programming_language",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Ruby, maintenance branches",
+   "url": "https://www.ruby-lang.org/en/downloads/branches/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Ruby on Rails, maintenance policy",
+   "url": "https://rubyonrails.org/maintenance",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Django, download and supported versions",
+   "url": "https://www.djangoproject.com/download/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Python Developer's Guide, status of Python versions",
+   "url": "https://devguide.python.org/versions/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, Ruby vs Python 3",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/fastest/ruby-python3.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, how programs are measured",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/how-programs-are-measured.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  },
+  {
+   "text": "Web scraping in Python",
+   "href": "/hire/web-scraping"
+  }
+ ]
+}

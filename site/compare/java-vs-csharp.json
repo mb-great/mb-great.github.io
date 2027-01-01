@@ -1,0 +1,204 @@
+{
+ "slug": "java-vs-csharp",
+ "aliases": [
+  "csharp-vs-java"
+ ],
+ "group": "Languages",
+ "title": "Java vs C# in 2027, hiring, speed and support windows",
+ "desc": "Java vs C#: an almost equal hiring pool, C# ahead on 7 of 10 benchmarks, and a big gap in how long each LTS stays patched. All numbers sourced.",
+ "h1": "Java vs C#, where each one wins",
+ "lead": "The hiring pools are basically the same size. 27.6% against 27.1%. So for once the survey can't make the call for you, and the decision comes down to speed, how people feel about the stack, and how often you'll be forced to upgrade.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Java",
+   "tag": "JVM, LTS every two years",
+   "stat": "Sep 2033",
+   "label": "Java 25 LTS free builds, at least"
+  },
+  {
+   "name": "C#",
+   "tag": ".NET, a new major every November",
+   "stat": "Nov 2028",
+   "label": ".NET 10 LTS end of support"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Java",
+   "C#"
+  ],
+  "rows": [
+   [
+    "Used last year, SO 2026",
+    "27.6%",
+    "27.1%"
+   ],
+   [
+    "Language admired, SO 2026",
+    "38.5%",
+    "50.0%"
+   ],
+   [
+    "Main web framework used, SO 2026",
+    "Spring Boot 12.8%",
+    "ASP.NET Core 19.9%"
+   ],
+   [
+    "Main web framework admired, SO 2026",
+    "Spring Boot 50.2%",
+    "ASP.NET Core 58.0%"
+   ],
+   [
+    "Build tool admired, SO 2026",
+    "Maven 39.4%, Gradle 35.6%",
+    "NuGet 49.5%"
+   ],
+   [
+    "Current LTS",
+    "Java 25, Sep 2025",
+    ".NET 10, Nov 11 2025"
+   ],
+   [
+    "Current LTS patched until",
+    "at least Sep 2033 (Temurin)",
+    "Nov 14 2028"
+   ],
+   [
+    "Short term release support",
+    "about 6 months (Java 27 to Mar 2027)",
+    "2 years (.NET 11 to Nov 14 2028)"
+   ],
+   [
+    "fannkuch-redux, secs (KB)",
+    "10.48 (62,661)",
+    "2.35 (33,559)"
+   ],
+   [
+    "reverse-complement, secs (KB)",
+    "3.20 (2,103,058)",
+    "0.68 (550,793)"
+   ],
+   [
+    "binary-trees, secs (KB)",
+    "2.62 (1,778,696)",
+    "6.40 (1,053,831)"
+   ],
+   [
+    "Faster on, out of 10 tests",
+    "2 (1 tie)",
+    "7 (1 tie)"
+   ]
+  ],
+  "note": "Speed rows are from the Computer Language Benchmarks Game 25.03 side by side page: elapsed seconds for the fastest listed program per language, memory in KB in brackets. The page doesn't describe the hardware. Some of the fastest programs are flagged there for possible hand-written vector instructions, unsafe code or naked FFI. C#'s fastest fannkuch-redux, spectral-norm, mandelbrot and reverse-complement programs carry that flag. Versions there: Java 23 HotSpot and .NET SDK 9.0.100. SO 2026: languages n=14,099, web frameworks n=10,281, build tools n=10,889. Java dates are Eclipse Temurin's minimum end dates. .NET dates are from Microsoft's support policy page."
+ },
+ "wins": [
+  {
+   "name": "Java",
+   "points": [
+    "An LTS stays patched far longer. Java 25 to at least Sep 2033, .NET 10 to Nov 14 2028",
+    "binary-trees in 2.62 secs, C# took 6.40",
+    "Free OpenJDK builds from Eclipse Temurin, paid support optional",
+    "Fractionally bigger pool, 27.6% vs 27.1%"
+   ]
+  },
+  {
+   "name": "C#",
+   "points": [
+    "Faster on 7 of 10 Benchmarks Game tests. fannkuch-redux in 2.35 secs against 10.48",
+    "Admired by 50.0% of its users, Java by 38.5%",
+    "ASP.NET Core is used by 19.9% and admired by 58.0%, both above Spring Boot",
+    "Lower memory on 9 of the 10 tests",
+    "Even a short term release gets 2 years of patches"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "mood",
+   "h2": "Same pool, very different mood",
+   "html": "<p>27.6% of Stack Overflow's 2026 respondents used Java last year and 27.1% used C#. That's a rounding error. You won't struggle to hire for either.</p><p>Ask whether they want to keep using it and the gap opens up. 50.0% of C# users do. 38.5% of Java users do. Frameworks show the same thing. ASP.NET Core is admired by 58.0%, Spring Boot by 50.2%. Even the build tools: NuGet 49.5%, Maven 39.4%, Gradle 35.6%.</p><p>I don't treat admired scores as gospel. But a team that likes its tools tends to stay, and churn is expensive.</p>"
+  },
+  {
+   "id": "support",
+   "h2": "The upgrade clock is where Java wins",
+   "html": "<p>.NET ships a major every November. Even numbers are LTS with three years of free patches. Odd numbers are STS and get two years. So .NET 10 LTS and .NET 11 STS both run out on Nov 14 2028. And .NET 8, which plenty of apps still run, went out of support on Nov 10 2026.</p><p>Java moves slower. A new LTS every two years, and Eclipse Temurin promises at least four years of builds for each. Java 25 is planned to at least Sep 2033, Java 21 to Sep 2031.</p><div class=\"tbl\"><table><tr><th>LTS</th><th>Out</th><th>Patched until</th></tr><tr><td>Java 21</td><td>Sep 2023</td><td>at least Sep 2031</td></tr><tr><td>Java 25</td><td>Sep 2025</td><td>at least Sep 2033</td></tr><tr><td>.NET 8</td><td>Nov 14 2023</td><td>Nov 10 2026</td></tr><tr><td>.NET 10</td><td>Nov 11 2025</td><td>Nov 14 2028</td></tr></table></div><p>If a system gets built once and then barely touched, like a lot of internal tools, that difference is real money.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>I build backends in Node.js and TypeScript, so I'm an outsider to both. If a client asked me to pick one for a new backend, I'd say C#. Faster on most of the benchmarks, happier developers, and ASP.NET Core scores higher than Spring Boot with the people who use them.</p><p>The condition: budget an upgrade every two to three years. If nobody will own that, or the company already runs on the JVM, pick Java and enjoy the long LTS.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is C# faster than Java?",
+   "a": "On most Benchmarks Game tests, yes. C#'s fastest programs beat Java's on 7 of 10, tied on 1. Some of the fastest C# programs are flagged for hand-written vector instructions or unsafe code."
+  },
+  {
+   "q": "Which has more developers, Java or C#?",
+   "a": "They're about equal. 27.6% of Stack Overflow's 2026 respondents used Java last year and 27.1% used C#."
+  },
+  {
+   "q": "How long is a .NET LTS supported?",
+   "a": "Three years of free patches. .NET 10 came out Nov 11 2025 and is supported until Nov 14 2028."
+  },
+  {
+   "q": "How long is a Java LTS supported?",
+   "a": "Eclipse Temurin promises at least four years per LTS. Java 25 is planned until at least Sep 2033."
+  },
+  {
+   "q": "Is .NET 8 still supported?",
+   "a": "No. Microsoft's policy page lists Nov 10 2026 as its end of support."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (admired, desired, web frameworks, tools)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Computer Language Benchmarks Game, index",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/index.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, Java vs C#",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/fastest/javavm-csharpcore.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": ".NET and .NET Core support policy",
+   "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Eclipse Adoptium, Temurin support timeline",
+   "url": "https://adoptium.net/support/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Oracle Java SE support roadmap",
+   "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  },
+  {
+   "text": "SQL and database work",
+   "href": "/hire/sql-database"
+  }
+ ]
+}

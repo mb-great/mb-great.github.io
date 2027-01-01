@@ -1,0 +1,209 @@
+{
+ "slug": "java-vs-go",
+ "aliases": [
+  "go-vs-java"
+ ],
+ "group": "Languages",
+ "title": "Java vs Go for backends, memory and support in numbers",
+ "desc": "Java vs Go: memory per benchmark, who wins on speed, how long each version is patched and how big the hiring pool is. Every number sourced.",
+ "h1": "Java vs Go, where each one wins",
+ "lead": "People frame this as old vs new. I think the real split is memory and upgrades. Go runs the same toy programs in a fraction of the RAM, and Java keeps a release patched for years longer. Which of those costs you more depends on your team.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "Java",
+   "tag": "JVM, a new LTS every two years",
+   "stat": "25 LTS",
+   "label": "free Temurin builds to at least Sep 2033"
+  },
+  {
+   "name": "Go",
+   "tag": "Compiled, majors in February and August",
+   "stat": "1.27.5",
+   "label": "latest, Dec 8 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "Java",
+   "Go"
+  ],
+  "rows": [
+   [
+    "Used last year, SO 2026",
+    "27.6%",
+    "16.5%"
+   ],
+   [
+    "Admired, SO 2026",
+    "38.5%",
+    "49.5%"
+   ],
+   [
+    "Want to use next year, SO 2026",
+    "13.1%",
+    "17.7%"
+   ],
+   [
+    "Newest release",
+    "Java 27, Sep 2026 (jdk-27.0.1.1 on Temurin, Nov 2026)",
+    "1.27.5, Dec 8 2026"
+   ],
+   [
+    "How long a release is patched",
+    "Java 25 LTS: Sep 2025 to at least Sep 2033",
+    "Go 1.25: Aug 12 2025 to Aug 19 2026"
+   ],
+   [
+    "fannkuch-redux, secs (KB)",
+    "10.48 (62,661)",
+    "8.36 (3,846)"
+   ],
+   [
+    "n-body, secs (KB)",
+    "6.92 (60,592)",
+    "6.39 (3,191)"
+   ],
+   [
+    "binary-trees, secs (KB)",
+    "2.62 (1,778,696)",
+    "14.21 (635,613)"
+   ],
+   [
+    "k-nucleotide, secs (KB)",
+    "4.94 (459,260)",
+    "7.58 (168,186)"
+   ],
+   [
+    "reverse-complement, secs (KB)",
+    "3.20 (2,103,058)",
+    "1.93 (1,277,608)"
+   ],
+   [
+    "Faster on, out of 10 tests",
+    "4",
+    "6"
+   ],
+   [
+    "Used less memory, out of 10 tests",
+    "0",
+    "10"
+   ]
+  ],
+  "note": "Speed rows are from the Computer Language Benchmarks Game 25.03 side by side page: elapsed seconds for the fastest listed program per language, memory in KB in brackets. The page doesn't describe the hardware. Some of the fastest programs are flagged there for possible hand-written vector instructions, unsafe code or naked FFI. Versions on that page: Java 23 HotSpot and Go 1.23.1, so both are older than today's releases. SO 2026 languages n=14,099. Java support dates are Eclipse Temurin's minimum end dates (free OpenJDK builds). Oracle lists Extended Support for Java 25 to Sep 2033 as well, for customers with a support contract. Go's rule: a major is supported until two newer majors ship."
+ },
+ "wins": [
+  {
+   "name": "Java",
+   "points": [
+    "binary-trees in 2.62 secs against Go's 14.21. Allocation heavy code is where the JVM's garbage collector earns its keep",
+    "Faster on k-nucleotide, regex-redux and fasta too",
+    "Java 25 gets free Temurin builds to at least Sep 2033",
+    "Bigger pool: 27.6% used it last year, 16.5% used Go"
+   ]
+  },
+  {
+   "name": "Go",
+   "points": [
+    "Used less memory on all 10 tests. fannkuch-redux ran in 3,846 KB, Java needed 62,661 KB",
+    "Faster on 6 of 10, including n-body and spectral-norm",
+    "Admired by 49.5% of its users, Java by 38.5%",
+    "JetBrains names it one of the two languages people most want to adopt next",
+    "One binary to ship. No JVM to install or tune"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "memory",
+   "h2": "The memory gap is the headline",
+   "html": "<p>Speed is close. Go won 6 of the 10 Benchmarks Game tests and Java won 4, and most of the wins are by a few tenths of a second. n-body was 6.39 secs for Go and 6.92 for Java. Nobody is picking a language over that.</p><p>Memory is a different story. On fannkuch-redux Go used 3,846 KB. Java used 62,661 KB, about 16 times more. On n-body it was 3,191 KB against 60,592 KB. Go used less on every single test.</p><p>Why care? Containers. If you run lots of small services, each JVM starts with a baseline you pay for in every pod. That adds up on a cloud bill in a way a 0.5 sec benchmark gap never will.</p><p>One honest catch. On binary-trees, which allocates and throws away millions of small objects, Java finished in 2.62 secs and Go took 14.21. If your service churns objects like that, the JVM wins and it isn't close.</p>"
+  },
+  {
+   "id": "upgrades",
+   "h2": "How often you're forced to upgrade",
+   "html": "<p>This is the part I'd put in front of a product manager. A Go major is supported until two newer majors ship. Go 1.25 came out Aug 12 2025 and stopped getting fixes when 1.27 landed Aug 19 2026. So about a year, every year.</p><p>Java works on LTS lines. Java 25 came out Sep 2025 and Eclipse Temurin plans free builds until at least Sep 2033. A new LTS comes every two years, so a team can jump LTS to LTS and ignore the six month releases in between.</p><ul><li>Go: small upgrades, often. Usually painless, but it's on the calendar every year</li><li>Java: big upgrades, rarely. Easy to put off until it isn't</li></ul>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>My default backend is Node.js with TypeScript, so neither of these is where I start. But between the two, for a new service a small team owns, I'd pick Go. Tiny memory, one binary, fast enough everywhere that matters. The yearly upgrade is cheap if you just do it.</p><p>If the company already runs on the JVM, with Java people and Java libraries, stay on Java. Rewriting working services to save RAM almost never pays back.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Go faster than Java?",
+   "a": "Slightly, on most toy benchmarks. In the Benchmarks Game 25.03 Go's fastest programs beat Java's on 6 of 10 tests. Java was much faster on binary-trees, 2.62 secs to 14.21."
+  },
+  {
+   "q": "Does Go use less memory than Java?",
+   "a": "Yes, on every test in that comparison. fannkuch-redux used 3,846 KB in Go and 62,661 KB in Java."
+  },
+  {
+   "q": "How long is a Java LTS supported?",
+   "a": "Java 25 gets free Eclipse Temurin builds until at least Sep 2033. Temurin promises at least four years for any LTS."
+  },
+  {
+   "q": "How long is a Go version supported?",
+   "a": "Until two newer majors ship. Majors come in February and August, so about a year."
+  },
+  {
+   "q": "Is it easier to hire Java or Go developers?",
+   "a": "Java has the bigger pool. 27.6% of Stack Overflow's 2026 respondents used Java last year, 16.5% used Go."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 survey, programming languages",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/languages",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, technology data (admired, desired, web frameworks, tools)",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "JetBrains, State of Developer Ecosystem 2026",
+   "url": "https://blog.jetbrains.com/research/2026/11/state-of-developer-ecosystem-2026/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Computer Language Benchmarks Game, index",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/index.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Benchmarks Game, Java vs Go",
+   "url": "https://benchmarksgame-team.pages.debian.net/benchmarksgame/fastest/javavm-go.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Go release history",
+   "url": "https://go.dev/doc/devel/release",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Eclipse Adoptium, Temurin support timeline",
+   "url": "https://adoptium.net/support/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Oracle Java SE support roadmap",
+   "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  },
+  {
+   "text": "AWS deployment",
+   "href": "/hire/aws-deployment"
+  }
+ ]
+}
