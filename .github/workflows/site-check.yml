@@ -1,0 +1,30 @@
+name: Site check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - name: Every indexable page is in the sitemap
+        run: node scripts/site/sitemap.test.cjs out
+      - name: Blog pages, metadata and sitemap
+        run: node scripts/site/blog.test.cjs
