@@ -31,7 +31,7 @@ export const CSS = `
 .crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
 .lead{margin-top:14px;font-size:19px;max-width:62ch}
 .by{margin-top:10px;color:var(--muted);font:13px var(--mono)}
-.cards{list-style:none;display:grid;gap:10px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.cards{list-style:none;display:grid;gap:10px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .cards li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .cards b{display:block;font-size:19px}.cards .tag{display:block;color:var(--muted);font-size:15px}
 .cards .stat{display:block;margin-top:10px;font:600 22px var(--mono)}.cards .lbl{display:block;color:var(--muted);font:12px var(--mono)}

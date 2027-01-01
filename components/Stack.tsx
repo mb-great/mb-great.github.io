@@ -11,6 +11,8 @@ const tiles: { name: string; use: string; href?: string }[] = [
   { name: "Razorpay", use: "Subscriptions and signed webhooks", href: "/hire/razorpay-integration" },
   { name: "AWS", use: "Node.js and Next.js deploys", href: "/hire/aws-deployment" },
   { name: "Next.js", use: "Sites and app front ends", href: "/hire/frontend-bug-fixing" },
+  { name: "Vercel", use: "Next.js hosting" },
+  { name: "Cloudflare", use: "DNS and routing" },
   { name: "PHP and WordPress", use: "Bug fixes on existing sites", href: "/hire/bug-fixing" },
 ];
 const tile = "block h-full rounded-[12px] border border-border bg-card p-4";
