@@ -8,6 +8,8 @@ const map = fs.readFileSync(P.join(ROOT, 'sitemap.xml'), 'utf8'), seen = {};
 const files = fs.readdirSync(DIR).filter(f => f.endsWith('.json'));
 ok(files.length > 0, 'at least one comparison');
 ok(fs.existsSync(P.join(ROOT, 'blog.html')) && map.includes(`<loc>${S}/blog</loc>`), '/blog is built and in the sitemap');
+ok(fs.existsSync(P.join(ROOT, 'blog/compare.html')) && map.includes(`<loc>${S}/blog/compare</loc>`), '/blog/compare is built and in the sitemap');
+ok(fs.readFileSync(P.join(ROOT, 'blog.html'), 'utf8').includes('href="/blog/compare"'), '/blog links the comparisons category');
 for (const f of files) {
   const c = JSON.parse(fs.readFileSync(P.join(DIR, f), 'utf8')), u = '/blog/' + c.slug;
   ok(f === c.slug + '.json', f + ': file name matches its slug');
@@ -25,7 +27,7 @@ for (const f of files) {
   const types = g ? g['@graph'].map(x => x['@type']) : [];
   ok(types.includes('Article') && types.includes('FAQPage') && types.includes('BreadcrumbList'), u + ': page data ' + types);
   ok(map.includes('<loc>' + S + u + '</loc>'), u + ' is in the sitemap');
-  ok(!/\{\{/.test(h), u + ': nothing left open'); ok(!/[^\x00-\x7e]/.test(h), u + ': plain characters only');
+  ok(!/\{\{/.test(h), u + ': nothing left open'); ok(h.includes('<a href="/blog/compare">Tech comparisons</a>'), u + ': crumb to its category'); ok(!/[^\x00-\x7e]/.test(h), u + ': plain characters only');
   ok(!/claude|anthropic/i.test(JSON.stringify(c)), u + ': no tool names in the words');
   ok(c.sources.every(s => h.includes(s.url.replace(/&/g, '&amp;'))), u + ': sources are linked on the page');
   for (const a of c.aliases || []) {
