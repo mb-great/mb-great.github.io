@@ -23,10 +23,12 @@
   if (!get('mb-egg')) setTimeout(function () { if (show('mb-egg', 'Still here? You would be a good client. <a href="/contact">Say hello</a>.', true)) put('mb-egg'); }, 240e3);
   var PAGE = { US: ['usa', 'the US'], GB: ['uk', 'the UK'], CA: ['canada', 'Canada'], AU: ['australia', 'Australia'] }, EU = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE';
   if (Date.now() - get('mb-where') < DAY || /^\/hire\/remote-developer-/.test(location.pathname)) return;
-  setTimeout(function () {
+  // The country line waits until the visitor has scrolled a third of the page, so it never covers the first screen.
+  var asked = false, where = function () { if (asked) return; var h = document.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight < 0.35) return; asked = true; removeEventListener('scroll', where);
     fetch('https://contact.mokshbudhiraja.workers.dev/cc').then(function (r) { return r.json(); }).then(function (j) {
       var p = PAGE[j.cc] || (EU.indexOf(j.cc) >= 0 && j.cc.length === 2 ? ['europe', 'the EU'] : null); if (!p) return;
       show('mb-where', 'Hiring from ' + p[1] + '? <a href="/hire/remote-developer-' + p[0] + '">See how I work with teams there</a>.', true);
     }).catch(function () {});
-  }, 8e3);
+  };
+  addEventListener('scroll', where, { passive: true });
 })();
