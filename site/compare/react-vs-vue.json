@@ -1,0 +1,178 @@
+{
+ "slug": "react-vs-vue",
+ "aliases": [
+  "vue-vs-react"
+ ],
+ "group": "Frontend",
+ "title": "React vs Vue in 2027, hiring pool and real numbers",
+ "desc": "React vs Vue with sourced numbers: survey usage, admired and desired scores, release pace and meta frameworks. What it means for hiring and my pick.",
+ "h1": "React vs Vue, where each one wins",
+ "lead": "People who use Vue like it about as much as React users like React. The survey says so. The real difference is how many of them there are, and that's the number a tech lead hiring in 2027 should look at.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "React",
+   "tag": "19.3.1 on npm, Jan 1 2027",
+   "stat": "41.5%",
+   "label": "of devs use it, SO 2026"
+  },
+  {
+   "name": "Vue",
+   "tag": "3.5.49 on npm, Jan 1 2027",
+   "stat": "17.2%",
+   "label": "of devs use it, SO 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "React",
+   "Vue"
+  ],
+  "rows": [
+   [
+    "Used it, SO 2026",
+    "41.5%",
+    "17.2%"
+   ],
+   [
+    "Respondents who used it",
+    "4,265",
+    "1,773"
+   ],
+   [
+    "Admired, SO 2026",
+    "46.7%",
+    "47.2%"
+   ],
+   [
+    "Desired, SO 2026",
+    "24.2%",
+    "13.4%"
+   ],
+   [
+    "Main meta framework, usage",
+    "Next.js 20.6%",
+    "Nuxt.js 4.4%"
+   ],
+   [
+    "Latest stable on npm",
+    "19.3.1",
+    "3.5.49"
+   ],
+   [
+    "Current minor line",
+    "19.3, out Sep 9 2026",
+    "3.5, 3.6 not stable yet"
+   ],
+   [
+    "Minor release pace",
+    "19.0 to 19.3 took 21 months",
+    "Every 3 to 6 months, per Vue's docs"
+   ],
+   [
+    "License",
+    "MIT",
+    "MIT"
+   ]
+  ],
+  "note": "Survey rows: Stack Overflow 2026 Developer Survey, web frameworks, all respondents, n = 10,281. Versions read from the npm registry on Jan 1 2027. React dates from react.dev/versions. Vue's pace line is from its releases page, which also says Vue has no fixed release cycle."
+ },
+ "wins": [
+  {
+   "name": "React",
+   "points": [
+    "41.5% of respondents use it, about 2.4x Vue's 17.2%",
+    "24.2% want it next year. Vue gets 13.4%",
+    "Next.js alone is used by 20.6%, more than Vue itself",
+    "Bigger hiring pool: 4,265 users in the survey vs 1,773"
+   ]
+  },
+  {
+   "name": "Vue",
+   "points": [
+    "Admired by 47.2% of its users, a hair above React's 46.7%",
+    "Minor releases every 3 to 6 months, each with a beta first",
+    "Used by 17.2%, ahead of Angular's 16.0%",
+    "No big version jump to plan for right now, 3.6 isn't stable yet"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "hiring",
+   "h2": "The hiring math for a tech lead",
+   "html": "<p>In the Stack Overflow 2026 survey, 4,265 people said they used React. 1,773 said Vue. That's a survey and not a job board, but it's the best public signal I've got for how big each pool is.</p><p>Satisfaction isn't the gap. 47.2% of Vue users want to keep using it, and React sits at 46.7%. So Vue isn't losing the people who try it. Fewer people try it.</p><p>The meta frameworks make it wider. Next.js is used by 20.6% of respondents. Nuxt.js, the Vue one, by 4.4%.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>React, usually with Next.js. More people can pick up the code after me, and that matters more to a client than which syntax I happen to like.</p><p>If your team already ships Vue, stay. The admired score says your devs are happy, and a rewrite buys you nothing. Honestly, the worst call here is switching a working app for popularity's sake.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is React more popular than Vue?",
+   "a": "Yes. 41.5% of Stack Overflow 2026 respondents used React and 17.2% used Vue."
+  },
+  {
+   "q": "Do developers like Vue more than React?",
+   "a": "About the same. Vue's admired score is 47.2% and React's is 46.7% in the same survey."
+  },
+  {
+   "q": "What are the latest versions of React and Vue?",
+   "a": "On Jan 1 2027 the npm registry lists React 19.3.1 and Vue 3.5.49."
+  },
+  {
+   "q": "Should I pick Vue for a new project?",
+   "a": "If your team knows Vue, yes. If you'll be hiring, React's pool is about 2.4 times bigger by the survey numbers."
+  },
+  {
+   "q": "Which meta framework is used more, Next.js or Nuxt?",
+   "a": "Next.js, at 20.6% of respondents. Nuxt.js is at 4.4%."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Stack Overflow 2026 survey, web frameworks",
+   "url": "https://survey.stackoverflow.co/2026/technology/data/web-framework",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "React versions",
+   "url": "https://react.dev/versions",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "npm registry, react latest",
+   "url": "https://registry.npmjs.org/react/latest",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "npm registry, vue latest",
+   "url": "https://registry.npmjs.org/vue/latest",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "Vue releases policy",
+   "url": "https://vuejs.org/about/releases",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "React and Vue bug fixes",
+   "href": "/hire/frontend-bug-fixing"
+  },
+  {
+   "text": "Full stack work",
+   "href": "/hire"
+  }
+ ]
+}

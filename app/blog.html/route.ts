@@ -11,7 +11,7 @@ export function GET() {
     "<!-- title: Blog: tech comparisons with real numbers, by Moksh Budhiraja -->",
     "<!-- desc: Side by side comparisons of languages, runtimes, databases and tools, with sourced numbers, tables and where each one wins. -->",
     "<!-- name: Blog -->", "<!-- pic: hire -->",
-    `<style>${CSS}.cards a{display:block;color:var(--text);text-decoration:none;min-height:44px}.cards a:hover b{color:var(--accent)}</style>`,
+    `<style>${CSS}.cards{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}.cards a{display:block;color:var(--text);text-decoration:none;min-height:44px}.cards a:hover b{color:var(--accent)}</style>`,
     `<header class="wrap open"><h1>Tech comparisons with real numbers</h1><p class="lead">Languages, runtimes, databases and tools, side by side. Every number links to where it came from.</p>`,
     groups.length > 1 ? `<nav aria-label="Groups"><ul class="jump">${groups.map((g) => `<li><a href="#${g.toLowerCase().replace(/\W+/g, "-")}">${esc(g)}</a></li>`).join("")}</ul></nav>` : "",
     `</header>`,

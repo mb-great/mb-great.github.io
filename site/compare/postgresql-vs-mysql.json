@@ -1,0 +1,204 @@
+{
+ "slug": "postgresql-vs-mysql",
+ "aliases": [
+  "mysql-vs-postgresql"
+ ],
+ "group": "Databases",
+ "title": "PostgreSQL vs MySQL in 2027, compared with real numbers",
+ "desc": "PostgreSQL vs MySQL with sourced numbers: survey usage, DB-Engines rank, support windows and JSON indexing. Where each wins and the one I'd pick.",
+ "h1": "PostgreSQL vs MySQL, where each one wins",
+ "lead": "MySQL still ranks above PostgreSQL on DB-Engines. Ask developers what they actually use and want, though, and it isn't close. Both numbers are real. They just measure different things.",
+ "published": "2027-01-01",
+ "modified": "2027-01-01",
+ "items": [
+  {
+   "name": "PostgreSQL",
+   "tag": "19.0, out Nov 19 2026",
+   "stat": "57.9%",
+   "label": "of devs use it, SO 2026"
+  },
+  {
+   "name": "MySQL",
+   "tag": "9.7 LTS and 26.10 Innovation",
+   "stat": "35.1%",
+   "label": "of devs use it, SO 2026"
+  }
+ ],
+ "table": {
+  "cols": [
+   "",
+   "PostgreSQL",
+   "MySQL"
+  ],
+  "rows": [
+   [
+    "DB-Engines rank, Dec 2026",
+    "4",
+    "2"
+   ],
+   [
+    "DB-Engines score, Dec 2026",
+    "689.23",
+    "812.88"
+   ],
+   [
+    "Used it, SO 2026",
+    "57.9%",
+    "35.1%"
+   ],
+   [
+    "Admired, SO 2026",
+    "62.3%",
+    "38.2%"
+   ],
+   [
+    "Desired, SO 2026",
+    "43.9%",
+    "15.3%"
+   ],
+   [
+    "Latest release",
+    "19.0, Nov 19 2026",
+    "26.10 Innovation, Oct 20 2026"
+   ],
+   [
+    "Long-term line",
+    "Every major, 19 supported to Nov 19 2031",
+    "9.7 LTS, premier to Apr 30 2031, extended to Apr 30 2034"
+   ],
+   [
+    "Support per release",
+    "5 years",
+    "LTS: 5 years premier + 3 extended. Innovation: until the next one"
+   ],
+   [
+    "Largest single value",
+    "1 GB per field",
+    "JSON capped by max_allowed_packet"
+   ],
+   [
+    "JSON indexing",
+    "GIN index right on a jsonb column",
+    "Index a generated column, or a multi-valued index on arrays"
+   ],
+   [
+    "Older line people still run",
+    "16, supported to Nov 9 2028",
+    "8.0, all support ended Apr 30 2026"
+   ]
+  ],
+  "note": "Survey rows: Stack Overflow 2026 Developer Survey, all respondents, n = 12,061 for databases. DB-Engines rows: the December 2026 ranking, the latest one on Jan 1 2027. MySQL version dates from endoflife.date, support terms from the MySQL 8.4 manual. PostgreSQL dates from postgresql.org."
+ },
+ "wins": [
+  {
+   "name": "PostgreSQL",
+   "points": [
+    "57.9% of survey respondents use it, against 35.1% for MySQL",
+    "Admired by 62.3% of its users. MySQL gets 38.2%",
+    "43.9% want it next year, MySQL 15.3%",
+    "GIN indexes go straight on a jsonb column, no generated column needed",
+    "One support rule for every major: 5 years"
+   ]
+  },
+  {
+   "name": "MySQL",
+   "points": [
+    "Ranks 2nd on DB-Engines with 812.88, PostgreSQL is 4th with 689.23",
+    "An LTS line gets 8 years of support in total, 5 premier and 3 extended",
+    "9.7 LTS is covered until Apr 30 2034",
+    "Innovation releases if you want new features about every 3 months, going by the release dates"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "rank-vs-survey",
+   "h2": "Why MySQL ranks higher but loses the survey",
+   "html": "<p>DB-Engines puts MySQL at number 2 for December 2026 with a score of 812.88. PostgreSQL sits at 4 with 689.23, a hair behind SQL Server. That's DB-Engines' own popularity score. It's not the same thing as what teams pick for a new project today.</p><p>The Stack Overflow 2026 survey asks a plainer question. Which database did you use this year? 57.9% said PostgreSQL. 35.1% said MySQL. Then it asks who wants to keep going with it, the admired score. PostgreSQL gets 62.3%, MySQL 38.2%. Desired is even more lopsided at 43.9% vs 15.3%.</p><p>So if you're hiring or starting fresh, watch the survey. MySQL's rank still matters if you're inheriting an app, because there's a lot of it out there.</p>"
+  },
+  {
+   "id": "json-upgrades",
+   "h2": "JSON and upgrades, the stuff that bites later",
+   "html": "<p>Both store JSON in a binary format. The difference shows up when you index it. PostgreSQL lets you put a GIN index right on a jsonb column and query it with containment, key-exists and jsonpath. MySQL doesn't index a JSON column directly. You pull one value out into a generated column and index that, or use a multi-valued index on an array.</p><p>Upgrades work differently too. PostgreSQL ships one major a year and supports each for 5 years. Simple. MySQL has two tracks now. LTS lines get 5 years of premier support plus 3 extended. Innovation releases are only supported until the next Innovation release, and you can't skip an LTS line on the way up.</p>"
+  },
+  {
+   "id": "verdict",
+   "h2": "Which one would I use",
+   "html": "<p>PostgreSQL. It's what I build on, mostly through Supabase, and jsonb with a GIN index covers the half-structured data that used to push people toward a second database.</p><p>I take on MySQL fixes for clients too, and I wouldn't migrate one that works just to switch. The real problem I'd look for is MySQL 8.0. Its extended support ended on Apr 30 2026. Get to 8.4 LTS first, then worry about anything else.</p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is PostgreSQL more popular than MySQL?",
+   "a": "Among developers, yes. 57.9% of respondents in the Stack Overflow 2026 survey used PostgreSQL and 35.1% used MySQL. DB-Engines still ranks MySQL higher, 2nd against PostgreSQL's 4th in December 2026."
+  },
+  {
+   "q": "How long is a PostgreSQL version supported?",
+   "a": "5 years from its first release. PostgreSQL 19 came out on Nov 19 2026 and gets fixes until Nov 19 2031."
+  },
+  {
+   "q": "Is MySQL 8.0 still supported?",
+   "a": "No. Premier support ended Apr 30 2025 and extended support ended Apr 30 2026. 8.4 and 9.7 are the LTS lines now."
+  },
+  {
+   "q": "Can MySQL index a JSON column?",
+   "a": "Not the column itself. You index a generated column that pulls out one value, or use a multi-valued index on a JSON array with InnoDB."
+  },
+  {
+   "q": "Which is better for a new SaaS?",
+   "a": "I'd pick PostgreSQL for a new build. More developers use it and want it, and jsonb indexing is simpler. MySQL is fine if your team already runs it well."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Stack Overflow 2026 Developer Survey, technology data",
+   "url": "https://survey.stackoverflow.co/2026/technology/data",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "DB-Engines ranking, December 2026",
+   "url": "https://db-engines.com/en/ranking",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL versioning policy",
+   "url": "https://www.postgresql.org/support/versioning/",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL docs, JSON types",
+   "url": "https://www.postgresql.org/docs/current/datatype-json.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MySQL 8.4 manual, MySQL releases: Innovation and LTS",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/mysql-releases.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "MySQL 8.4 manual, the JSON data type",
+   "url": "https://dev.mysql.com/doc/refman/8.4/en/json.html",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "endoflife.date, MySQL",
+   "url": "https://endoflife.date/mysql",
+   "read": "2027-01-01"
+  },
+  {
+   "name": "PostgreSQL docs, limits",
+   "url": "https://www.postgresql.org/docs/current/limits.html",
+   "read": "2027-01-01"
+  }
+ ],
+ "services": [
+  {
+   "text": "PostgreSQL and MySQL work",
+   "href": "/hire/sql-database"
+  },
+  {
+   "text": "Backends in Node.js and TypeScript",
+   "href": "/hire"
+  }
+ ]
+}
